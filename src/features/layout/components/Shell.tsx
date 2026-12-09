@@ -11,9 +11,6 @@ import { useAccessStore } from '../../../core/data/providers/AccessStoreProvider
 import { useI18n } from '../../../core/i18n/providers/I18nProvider';
 import { enabledRoutes } from '../../../core/routes/constants/routes.constants';
 import { UserTypeEnum } from '../../../core/authz/enums/user-type.enum';
-import { canSeePage } from '../../../core/authz/utils/page-access.util';
-import { userPermissions } from '../../../core/authz/services/permission.service';
-import { NavBadge } from '../../../core/routes/enums/nav-badge.enum';
 import { RouteArea } from '../../../core/routes/enums/route-area.enum';
 import { RoutePath } from '../../../core/routes/enums/route-path.enum';
 import type { AppRoute } from '../../../core/routes/interfaces/app-route.interface';
@@ -21,10 +18,9 @@ import { useSession } from '../../../core/session/providers/SessionProvider';
 import { cx, IconName, UiAvatar, UiAvatarSize, UiConfirmDialog, UiConfirmTone, UiSwalVariant, UiDialog, UiDialogPlacement, UiIcon, UiIconButton, UiItemButton } from '../../../shared/ui';
 import { AppearancePanel } from './AppearancePanel';
 import { ActingForSwitcher } from '../../portal/components/ActingForSwitcher';
-import { useApprovalAccess } from '../../admin/hooks/use-approval-access.hook';
 import '../styles/shell.scss';
 
-function NavList({ routes, counts, onNavigate, collapsed = false }: { routes: AppRoute[]; counts: Record<NavBadge, number>; onNavigate?: () => void; collapsed?: boolean }) {
+function NavList({ routes, onNavigate, collapsed = false }: { routes: AppRoute[]; onNavigate?: () => void; collapsed?: boolean }) {
   const { t } = useI18n();
   return (
     <ul className="nav__list">
@@ -34,9 +30,6 @@ function NavList({ routes, counts, onNavigate, collapsed = false }: { routes: Ap
             <NavLink to={path} end={nav.end} className="nav__link" onClick={onNavigate} title={collapsed ? t(nav.label) : undefined}>
               <UiIcon name={nav.icon} />
               <span className="nav__text">{t(nav.label)}</span>
-              {nav.badge && counts[nav.badge] > 0 && (
-                <span className="nav__count" aria-label={t('nav.waitingCount', { count: counts[nav.badge] })}>{counts[nav.badge]}</span>
-              )}
             </NavLink>
           </li>
         ) : null,
@@ -50,8 +43,7 @@ export function Shell({ children }: { children: ReactNode }) {
   const { t, lang, setLang, local } = useI18n();
   const { resolvedTheme, setTheme, sound, setSound } = useAppearance();
   const { person, signOut } = useSession();
-  const { approvals, settings } = useAccessStore();
-  const approvalAccess = useApprovalAccess();
+  const { settings } = useAccessStore();
   const navigate = useNavigate();
   const { pathname } = useLocation();
   const main = useRef<HTMLElement>(null);
@@ -70,17 +62,12 @@ export function Shell({ children }: { children: ReactNode }) {
   const closePanel = useCallback(() => setPanelOpen(false), []);
   const closeDrawer = useCallback(() => setDrawerOpen(false), []);
 
-  const area = !person ? null : person.userTypeId === UserTypeEnum.Internal ? RouteArea.Admin : RouteArea.Portal;
-  // Admin pages follow the SRS screen map (B.1): a page the person's admin role may not see is not in the menu.
-  // B-01: a staff member with no Access Management role sees no menu at all.
+  // This project is the public portal: only public users have a menu.
+  const area = person && person.userTypeId !== UserTypeEnum.Internal ? RouteArea.Portal : null;
   const routes = useMemo(
-    () => (area === RouteArea.Admin && userPermissions(person).length === 0 ? [] : enabledRoutes(settings.features)).filter((r) => r.nav && area && (r.area === RouteArea.Shared || (r.area === area && (r.area !== RouteArea.Admin || canSeePage(r.path, person))))),
-    [settings.features, area, person],
+    () => enabledRoutes(settings.features).filter((r) => r.nav && area && r.area === area),
+    [settings.features, area],
   );
-  const counts: Record<NavBadge, number> = {
-    // Same rule as the inbox "For me" tab: waiting at a step this person may decide now.
-    [NavBadge.WaitingApprovals]: approvals.filter((a) => approvalAccess.inScope(a) && approvalAccess.canDecide(a)).length,
-  };
   // A new page starts at the top, and keyboard and screen-reader users start reading from its content.
   useEffect(() => {
     if (firstRender.current) {
@@ -155,7 +142,7 @@ export function Shell({ children }: { children: ReactNode }) {
                 </span>
               </div>
             )}
-            <NavList routes={routes} counts={counts} collapsed={!railOpen} />
+            <NavList routes={routes} collapsed={!railOpen} />
             <UiItemButton className="nav__toggle" aria-expanded={railOpen} aria-label={t(railOpen ? 'shell.collapse' : 'shell.expand')} title={t(railOpen ? 'shell.collapse' : 'shell.expand')} onClick={toggleRail}>
               <UiIcon name={railOpen ? IconName.ArrowStart : IconName.ArrowEnd} />
               <span className="nav__text">{t('shell.collapse')}</span>
@@ -169,7 +156,7 @@ export function Shell({ children }: { children: ReactNode }) {
 
       <UiDialog open={drawerOpen} onClose={closeDrawer} placement={UiDialogPlacement.Start} title={t('shell.navigation')}>
         <nav className="nav" aria-label={t('shell.navigation')}>
-          <NavList routes={routes} counts={counts} onNavigate={closeDrawer} />
+          <NavList routes={routes} onNavigate={closeDrawer} />
         </nav>
       </UiDialog>
       <UiConfirmDialog

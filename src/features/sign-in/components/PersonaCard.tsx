@@ -1,10 +1,8 @@
 import { assuranceKey } from '../../../core/data/utils/assurance-label.util';
 import type { Person } from '../../../core/data/interfaces/person.interface';
 import { useI18n } from '../../../core/i18n/providers/I18nProvider';
-import { UiAvatar, UiAvatarSize, UiBadge, UiButton, UiButtonVariant, UiKeyValue, UiTag, UiTone } from '../../../shared/ui';
+import { UiAvatar, UiAvatarSize, UiButton, UiButtonVariant, UiKeyValue, UiTag } from '../../../shared/ui';
 import { PROVIDER_LABEL } from '../constants/sign-in-page.constants';
-import { ADMIN_ROLE_LABEL } from '../../../core/authz/constants/page-claims.constants';
-import { UserPopulation } from '../../../core/data/enums/user-population.enum';
 import type { PersonaCardProps } from '../interfaces/persona-card-props.interface';
 
 /** The token claims the services read (SRS-SS-IAMAUTH), shown so testers see what each persona carries. */
@@ -41,9 +39,6 @@ export function PersonaCard({ person, onSignIn }: PersonaCardProps) {
       <p className="persona__meta">
         <span>{t(PROVIDER_LABEL[person.provider])}</span>
         <UiTag>{t(assuranceKey(person.assurance))}</UiTag>
-        {person.population === UserPopulation.Staff && (
-          <UiBadge tone={person.adminRole ? UiTone.Info : UiTone.Neutral}>{t(person.adminRole ? ADMIN_ROLE_LABEL[person.adminRole] : 'adminRole.none')}</UiBadge>
-        )}
       </p>
       <Claims person={person} />
       <UiButton fullWidth variant={UiButtonVariant.Secondary} className="persona__go" onClick={() => onSignIn(person)}>{t('signIn.as', { name })}</UiButton>

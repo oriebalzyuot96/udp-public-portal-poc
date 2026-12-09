@@ -5,13 +5,11 @@ import { AccessStoreProvider, useAccessStore } from './core/data/providers/Acces
 import { I18nProvider, useI18n } from './core/i18n/providers/I18nProvider';
 import { RouteGuard } from './core/routes/components/RouteGuard';
 import { enabledRoutes } from './core/routes/constants/routes.constants';
-import { RouteArea } from './core/routes/enums/route-area.enum';
 import { RoutePath } from './core/routes/enums/route-path.enum';
 import type { AppRoute } from './core/routes/interfaces/app-route.interface';
 import { HttpProvider } from './core/http/providers/HttpProvider';
 import { SessionProvider } from './core/session/providers/SessionProvider';
 import { Shell } from './features/layout/components/Shell';
-import { AdminGate } from './features/admin/components/AdminGate';
 import { UiPageSkeleton, UiToastProvider } from './shared/ui';
 
 /** Builds the routes from routes.constants.ts and the feature switches. Bare routes (simulated identity pages) skip the app frame. */
@@ -20,9 +18,9 @@ function AppRoutes() {
   const { settings } = useAccessStore();
   const routes = useMemo(() => enabledRoutes(settings.features), [settings.features]);
 
-  const element = ({ area, path, page: Page }: AppRoute) => (
+  const element = ({ area, page: Page }: AppRoute) => (
     <RouteGuard area={area}>
-      {area === RouteArea.Admin ? <AdminGate path={path}><Page /></AdminGate> : <Page />}
+      <Page />
     </RouteGuard>
   );
   const skeleton = <UiPageSkeleton label={t('loader.page')} />;

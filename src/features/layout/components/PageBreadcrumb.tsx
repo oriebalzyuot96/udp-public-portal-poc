@@ -6,10 +6,7 @@ import { RoutePath } from '../../../core/routes/enums/route-path.enum';
 
 /** The first crumb: the part of UDP the page belongs to, as the wireframes start ("Access Management › …"). */
 const AREA_CRUMB: { prefix: string; label: TranslationKey; to: RoutePath }[] = [
-  { prefix: '/admin', label: 'crumb.admin', to: RoutePath.AdminHome },
   { prefix: '/portal', label: 'crumb.portal', to: RoutePath.Portal },
-  { prefix: '/scenarios', label: 'crumb.scenarios', to: RoutePath.Scenarios },
-  { prefix: '/api-console', label: 'crumb.apiConsole', to: RoutePath.ApiConsole },
 ];
 
 /**

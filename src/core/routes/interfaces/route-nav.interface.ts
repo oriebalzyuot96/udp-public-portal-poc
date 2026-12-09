@@ -1,11 +1,9 @@
 import type { TranslationKey } from '../../i18n/types/translation-key.type';
 import type { IconName } from '../../../shared/ui';
-import type { NavBadge } from '../enums/nav-badge.enum';
 
 export interface RouteNav {
   label: TranslationKey;
   icon: IconName;
-  /** Match the path exactly, so /admin is not active on /admin/people. */
+  /** Match the path exactly, so /portal is not active on /portal/my-data. */
   end?: boolean;
-  badge?: NavBadge;
 }

@@ -1,7 +1,7 @@
 {
   "app": {
     "name": "UDP Access Management",
-    "subtitle": "Proof of concept · SRS-SS-AUTHZ and SRS-SS-IAMAUTH",
+    "subtitle": "Public portal · proof of concept",
     "org": "Abu Dhabi Agriculture and Food Safety Authority"
   },
   "common": {
@@ -247,8 +247,8 @@
     }
   },
   "signIn": {
-    "title": "Choose who to sign in as",
-    "lead": "Each person signs in through their own identity provider, with its own assurance level.",
+    "title": "Sign in to the ADAFSA portal",
+    "lead": "Sign in with UAE PASS, or with the username and password of your existing application account (SRS-SS-IAMAUTH 5.14).",
     "pocNote": "This proof of concept calls no identity provider. Choosing a person sets the token claims that the real sign-in would give.",
     "kind": {
       "title": "Who are you?",
@@ -2638,7 +2638,7 @@
     "simulation": "Simulation: not a screen of the system",
     "reviewer": "Reviewer aid: not a screen of the system",
     "sample": "Sample: the documents name no such service",
-    "testOnly": "For testing only: in production staff go straight to DGE and customers to UAE PASS",
+    "testOnly": "For testing only: the test accounts below let a reviewer skip the sign-in steps",
     "proposal": "Proposal: waits for an ADAFSA–TAMM agreement",
     "enhancement": "Prototype extra: the FRS asks only for language and display preferences",
     "demo": "Demonstration: nothing is written to the system"

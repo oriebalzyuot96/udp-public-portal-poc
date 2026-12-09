@@ -1,8 +1,6 @@
 import { AidKind } from '../../layout/enums/aid-kind.enum';
 import { UaePassButton } from './UaePassButton';
 import { useState } from 'react';
-import { StorageKey } from '../../../core/appearance/enums/storage-key.enum';
-import { storage } from '../../../core/appearance/services/storage.service';
 import { useNavigate } from 'react-router';
 import { AuditKind } from '../../../core/data/enums/audit-kind.enum';
 import { StoreAction } from '../../../core/data/enums/store-action.enum';
@@ -11,20 +9,19 @@ import { nowIso, useAccessStore } from '../../../core/data/providers/AccessStore
 import { useI18n } from '../../../core/i18n/providers/I18nProvider';
 import { RoutePath } from '../../../core/routes/enums/route-path.enum';
 import { useSession } from '../../../core/session/providers/SessionProvider';
-import { IconName, UiAvatar, UiAvatarSize, UiButton, UiButtonVariant, UiChoiceCards, UiConfirmDialog, UiIcon, UiInlineAlert, UiKeyValue, UiSection } from '../../../shared/ui';
+import { IconName, UiAvatar, UiAvatarSize, UiButton, UiButtonVariant, UiConfirmDialog, UiIcon, UiKeyValue, UiSection } from '../../../shared/ui';
 import { Page } from '../../layout/components/Page';
 import { PageWidth } from '../../layout/enums/page-width.enum';
 import { assuranceKey } from '../../../core/data/utils/assurance-label.util';
-import { KIND_PROVIDERS, PERSONA_GROUPS, PROVIDER_LABEL } from '../constants/sign-in-page.constants';
-import { UserKind } from '../enums/user-kind.enum';
+import { PERSONA_GROUPS, PROVIDER_LABEL } from '../constants/sign-in-page.constants';
 import { useHomeAfterSignIn } from '../hooks/use-home-after-sign-in.hook';
 import { signInMemory } from '../services/sign-in-memory.service';
 import '../styles/sign-in.scss';
 import { PersonaCard } from './PersonaCard';
 
 /**
- * The way in. First the person says who they are: ADAFSA staff (internal, DGE Entra ID) or a customer or
- * partner (external, UAE PASS). Then they walk the real sign-in, or jump straight in as a test persona.
+ * The way in to the public portal (SRS-SS-IAMAUTH 5.14, FRS UC-14): UAE PASS, or the username and password of an
+ * existing application account. Below, test personas let a reviewer jump straight in. Staff use the private portal.
  */
 export function SignInPage() {
   const { t, local } = useI18n();
@@ -32,14 +29,6 @@ export function SignInPage() {
   const { data, dispatch } = useAccessStore();
   const navigate = useNavigate();
   const homeOf = useHomeAfterSignIn();
-  const [kind, setKind] = useState<UserKind | null>(() => {
-    const saved = storage.read<UserKind>(StorageKey.SignInKind);
-    return saved === UserKind.Internal || saved === UserKind.External ? saved : null;
-  });
-  const choose = (next: UserKind): void => {
-    setKind(next);
-    storage.write(StorageKey.SignInKind, next);
-  };
 
   // Asking first: a persona is a different person, with different power, so the choice is confirmed.
   const [pending, setPending] = useState<Person | null>(null);
@@ -54,24 +43,6 @@ export function SignInPage() {
 
   return (
     <Page aid={AidKind.TestOnly} title={t('signIn.title')} lead={t('signIn.lead')} source="SRS-SS-IAMAUTH 1.2" width={PageWidth.Wide}>
-      <section className="sign-in-kind" aria-labelledby="sign-in-kind-title">
-        <h2 id="sign-in-kind-title" className="sign-in-kind__title">{t('signIn.kind.title')}</h2>
-        <UiChoiceCards<UserKind>
-          label={t('signIn.kind.title')}
-          columns={2}
-          value={kind}
-          onChange={choose}
-          options={[
-            { value: UserKind.Internal, label: t('signIn.kind.internal'), hint: t('signIn.kind.internalHint'), art: <UiIcon name={IconName.Building} /> },
-            { value: UserKind.External, label: t('signIn.kind.external'), hint: t('signIn.kind.externalHint'), art: <UiIcon name={IconName.Users} /> },
-          ]}
-        />
-      </section>
-
-      {/* SRS-SS-IAMAUTH 1.2 · FRS UC-01: staff come in through DGE single sign-on; UDP shows them no sign-in screen. */}
-      {kind === UserKind.Internal && <UiInlineAlert icon={IconName.Shield}>{t('signIn.kind.internalNote')}</UiInlineAlert>}
-
-      {kind === UserKind.External && (
       <section className="sign-in-hero" aria-labelledby="sign-in-hero-title">
         <div className="sign-in-hero__text">
           <span className="sign-in-hero__eyebrow"><UiIcon name={IconName.Play} /> {t('signIn.hero.eyebrow')}</span>
@@ -89,9 +60,8 @@ export function SignInPage() {
           <li><span>4</span>{t('signIn.hero.step4')}</li>
         </ol>
       </section>
-      )}
 
-      {kind !== null && PERSONA_GROUPS.filter((group) => KIND_PROVIDERS[kind].includes(group.provider)).map((group) => {
+      {PERSONA_GROUPS.map((group) => {
         const people = data.people.filter((p) => p.provider === group.provider);
         if (people.length === 0) return null;
         return (

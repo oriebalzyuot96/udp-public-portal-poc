@@ -1,5 +1,4 @@
 import type { ReactNode } from 'react';
-import { ADMIN_ROLE_LABEL } from '../../../core/authz/constants/page-claims.constants';
 import { useI18n } from '../../../core/i18n/providers/I18nProvider';
 import { useSession } from '../../../core/session/providers/SessionProvider';
 import { AidLabel } from './AidLabel';
@@ -17,7 +16,7 @@ export function Page({ title, lead, source, actions, help, helpRefs, width = Pag
   const { t, local } = useI18n();
   const { person } = useSession();
   // The right end of the wireframe bar: "Fatima Al Ketbi, domain administrator" (B-02); a customer shows their type.
-  const who = person ? `${local(person.name)}${t('common.listSeparator')}${person.adminRole ? t(ADMIN_ROLE_LABEL[person.adminRole]) : local(person.title)}` : undefined;
+  const who = person ? `${local(person.name)}${t('common.listSeparator')}${local(person.title)}` : undefined;
   const reference = source ? localizeSource(source, t) : undefined;
   // Every page has help, closed by default: the page's own text, or its purpose and the requirement it follows.
   const helpButton = (

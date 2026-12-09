@@ -1,4 +1,4 @@
-import { AUDIT_MODE_LABEL } from '../../admin/constants/audit-mode-label.constants';
+import { AUDIT_MODE_LABEL } from '../constants/audit-mode-label.constants';
 import { AuditMode } from '../../../core/data/enums/audit-mode.enum';
 import type { AuditEvent } from '../../../core/data/interfaces/audit-event.interface';
 import type { Person } from '../../../core/data/interfaces/person.interface';
