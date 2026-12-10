@@ -12,7 +12,7 @@ export const REPRESENTATIVE_SERVICES: { value: string; label: TranslationKey }[]
 
 /**
  * Sample: the tasks the signatory’s own authority covers, as validated from the company records. A nomination beyond
- * them is not activated (FRS-UDP-UM V1.0 AC-UM-50).
+ * them is not activated (FRS-UDP-UM V1.0 AC-UM-51).
  */
 export const SIGNATORY_VALIDATED_SCOPE: string[] = ['lic.submit-permit', 'ah.view-farm'];
 

@@ -1,4 +1,3 @@
-import { REGION_LABEL } from '../../../core/authz/constants/labels.constants';
 import type { Decision } from '../../../core/authz/interfaces/decision.interface';
 import type { UdpRecord } from '../../../core/data/interfaces/udp-record.interface';
 import { useAccessStore } from '../../../core/data/providers/AccessStoreProvider';
@@ -46,7 +45,6 @@ export function PortalRecords({ items, caption }: { items: Row[]; caption: strin
         { id: 'record', header: t('portal.col.record'), rowHeader: true, primary: true, cell: (r) => local(r.record.title), sortValue: (r) => local(r.record.title) },
         { id: 'id', header: t('portal.col.id'), cell: (r) => <UiTag>{r.record.id}</UiTag>, sortValue: (r) => r.record.id },
         { id: 'type', header: t('portal.type'), cell: (r) => { const res = sel.findResource(r.record.resource); return res ? local(res.name) : r.record.resource; } },
-        { id: 'region', header: t('person.region'), cell: (r) => t(REGION_LABEL[r.record.region]) },
         { id: 'details', header: t('portal.col.details'), cell: details, unsortable: true },
       ]}
     />

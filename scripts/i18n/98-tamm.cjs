@@ -25,7 +25,6 @@ module.exports = [
 ['tamm.srs.ac14','A nightly job updates the status in TAMM with no user present, using its own service identity.','مهمة ليلية تحدّث الحالة في TAMM دون وجود مستخدم، بهوية الخدمة نفسها.'],
 ['tamm.not.title','What does not happen','ما لا يحدث'],
 ['tamm.not.token','No TAMM token is passed to UDP or accepted by it.','لا يُمرَّر رمز TAMM إلى UDP ولا يقبله.'],
-['tamm.not.decide','TAMM does not decide what you may do: your UAE PASS level and UDP roles do.','TAMM لا يقرّر ما يحق لك: مستوى UAE PASS وأدوارك في UDP هي التي تقرّر.'],
-['tamm.not.others','Staff and old application accounts do not come through TAMM.','الموظفون وأصحاب الحسابات القديمة لا يدخلون عبر TAMM.'],
-['portal.fromTamm','You came from TAMM. You are signed in with UAE PASS: TAMM only brought you here (DR-06).','وصلت من TAMM. أنت مسجّل الدخول عبر UAE PASS، وTAMM أوصلك فقط (DR-06).'],
+['tamm.not.decide','TAMM does not decide what you may do: your customer type and your rights to act for an establishment do.','TAMM لا يقرّر ما يحق لك: نوعك كمتعامل وحقوقك في التصرف عن منشأة هي التي تقرّر.'],
+['portal.fromTamm','You came from TAMM. You are signed in with UAE PASS: TAMM only brought you here.','وصلت من TAMM. أنت مسجّل الدخول عبر UAE PASS، وTAMM أوصلك فقط.'],
 ];

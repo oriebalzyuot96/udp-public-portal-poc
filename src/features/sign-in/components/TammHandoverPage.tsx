@@ -154,7 +154,6 @@ export function TammHandoverPage() {
           <ul className="tamm-not">
             <li><UiIcon name={IconName.XCircle} />{t('tamm.not.token')}</li>
             <li><UiIcon name={IconName.XCircle} />{t('tamm.not.decide')}</li>
-            <li><UiIcon name={IconName.XCircle} />{t('tamm.not.others')}</li>
           </ul>
         </aside>
       </div>

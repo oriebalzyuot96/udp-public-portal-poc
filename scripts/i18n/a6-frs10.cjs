@@ -2,7 +2,7 @@
 // suspension of a customer’s UDP access (UC-17), the four identifiers of a customer, and the previous owner of a farm.
 module.exports = [
 ['udpAccess.suspended.title','Your access to the UDP is suspended.','وصولك إلى UDP موقوف.'],
-['udpAccess.suspended.text','Your UAE PASS sign-in still works, but every protected operation is refused, acting for a company included. Your profile, records and history are kept. Contact ADAFSA customer service to know why and how to restore it.','ما زال دخولك عبر UAE PASS يعمل، لكن كل عملية محمية تُرفض، بما فيها التصرف عن شركة. ملفك وسجلاتك وتاريخك محفوظة. تواصل مع خدمة متعاملي الهيئة لمعرفة السبب وطريقة إعادة الوصول.'],
+['udpAccess.suspended.text','Your UAE PASS sign-in still works, but every protected operation is refused, acting for a company included. Your profile, records and history are kept.','ما زال دخولك عبر UAE PASS يعمل، لكن كل عملية محمية تُرفض، بما فيها التصرف عن شركة. ملفك وسجلاتك وتاريخك محفوظة.'],
 ['udpAccess.ended.title','Your access to the UDP has ended.','انتهى وصولك إلى UDP.'],
 ['udpAccess.ended.text','Protected operations stay unavailable. Your profile, records and history are kept under the ADAFSA retention policy; a new start follows an authorised process.','تبقى العمليات المحمية غير متاحة. ملفك وسجلاتك وتاريخك محفوظة وفق سياسة الاحتفاظ في الهيئة، وأي إعادة تفعيل تتبع إجراءً معتمدًا.'],
 ['udpAccess.recordsKept','Your records are kept. They are shown again when your access is restored.','سجلاتك محفوظة، وتظهر من جديد عند إعادة وصولك.'],
@@ -39,11 +39,10 @@ module.exports = [
 ['zadna.noSignIn','You are not signed in. This page shows published information only; it creates no profile and gives no right on anything else.','أنت لم تسجّل الدخول. تعرض هذه الصفحة المعلومات المنشورة فقط، ولا تُنشئ ملفًا ولا تمنح حقًا في أي شيء آخر.'],
 ['zadna.sampleNote','Sample establishments and grades. ZADNA Rating and its operations are named in the FRS (UC-16).','منشآت ودرجات نموذجية. تقييم زادنا وعملياته مذكورة في FRS ‏(UC-16).'],
 ['zadna.search.title','Find an establishment','البحث عن منشأة'],
-['zadna.search.label','Establishment name or area','اسم المنشأة أو المنطقة'],
-['zadna.search.placeholder','For example: Al Bustan, or Al Ain','مثلًا: البستان، أو العين'],
+['zadna.search.label','Establishment name','اسم المنشأة'],
+['zadna.search.placeholder','For example: Al Bustan','مثلًا: البستان'],
 ['zadna.search.none','No establishment matches.','لا توجد منشأة مطابقة.'],
 ['zadna.col.name','Establishment','المنشأة'],
-['zadna.col.area','Area','المنطقة'],
 ['zadna.col.action','Result','النتيجة'],
 ['zadna.show','Show the latest result','عرض آخر نتيجة'],
 ['zadna.result.title','{name}: latest published result','{name}: آخر نتيجة منشورة'],
@@ -76,7 +75,6 @@ module.exports = [
 
 ['myData.item.profileId','ADAFSA Profile ID (stable, not editable)','رقم الملف في الهيئة (ثابت ولا يُعدَّل)'],
 ['myData.item.identity','Identity evidence','إثبات الهوية'],
-['myData.item.subject','Identity provider subject','معرّف الحساب لدى مزوّد الهوية'],
 ['myData.item.signInIds','Sign-in identifiers','معرّفات تسجيل الدخول'],
 ['myData.item.alias','Former user name (alias)','اسم المستخدم السابق (اسم بديل)'],
 ['myData.alias.value','{name} ({app})','{name} ‏({app})'],

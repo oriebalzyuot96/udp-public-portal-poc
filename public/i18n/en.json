@@ -307,9 +307,9 @@
     "title": "Sign in to ADAFSA services",
     "lead": "One sign-in for permits, certificates, fees and your records.",
     "uaePass": "Sign in with UAE PASS",
-    "noUaePass": "No UAE PASS yet? Create one in the UAE PASS app; it takes a few minutes.",
+    "noUaePass": "No UAE PASS yet? Create one in the UAE PASS app.",
     "or": "or",
-    "legacyQuestion": "Did you use the Training, Supplier dashboard or Self-inspector application before?",
+    "legacyQuestion": "Did you use the Training, Supplier dashboard, Self-inspector or SCIME application before?",
     "legacyButton": "Sign in with email and password",
     "error": {
       "cancelled": "The sign-in was cancelled in UAE PASS. Nothing was saved. You can try again.",
@@ -381,7 +381,7 @@
       "icp": "Nationality confirmed with ICP",
       "classify": "Customer type worked out",
       "record": "Your UDP customer record found",
-      "recordNew": "First visit: your UDP customer record created",
+      "recordNew": "First visit: your customer profile is matched or registered through verification",
       "session": "Session opened"
     },
     "login": {
@@ -406,7 +406,7 @@
   "account": {
     "back": "Back to sign-in choices",
     "title": "Sign in with your existing account",
-    "lead": "Use the details of your Training, Supplier dashboard or Self-inspector account.",
+    "lead": "Use the details of your Training, Supplier dashboard, Self-inspector or SCIME account.",
     "email": "Email",
     "password": "Password",
     "showPassword": "Show password",
@@ -414,14 +414,14 @@
     "capsLock": "Caps Lock is on",
     "submit": "Sign in",
     "checking": "Checking…",
-    "newUser": "New here? Accounts are no longer created with a password: sign in with UAE PASS.",
+    "newUser": "New customers sign in with UAE PASS. Other routes exist only where ADAFSA approves them.",
     "error": {
       "email": "Enter an email address like name@example.com.",
       "password": "Enter your password.",
       "wrong": "The email or password is not right. Check both and try again.",
       "offline": "The sign-in service did not answer. Try again in a moment.",
       "code": "The code is wrong or has expired.",
-      "weak": "Use at least 8 characters.",
+      "weak": "The identity service sets the password rules: use at least 8 characters.",
       "identifier": "Enter your username, e-mail or mobile number.",
       "wrongAny": "These details are not right. Check them and try again.",
       "wrongLeft": "The password is not right. You have {count} tries left before you need to reset it.",
@@ -887,7 +887,6 @@
   "person": {
     "identity": "Identity",
     "provider": "Identity provider",
-    "region": "Region",
     "assurance": "Assurance",
     "identityNote": "Identity comes from DGE Entra ID and cannot be edited here.",
     "assignments": "Role assignments",
@@ -1513,7 +1512,7 @@
     "actingFor": "Act for",
     "self": "Myself",
     "records": "Records",
-    "recordsLead": "Checked one by one with the decision order (steps 3, 6 and 9).",
+    "recordsLead": "You see only the records you own, or that the establishment you act for owns.",
     "empty": "No records to show.",
     "type": "Type",
     "hidden": "Hidden",
@@ -1545,7 +1544,7 @@
       "establishmentCount": "You are linked to {count} establishments.",
       "actFor": "Choose establishment"
     },
-    "fromTamm": "You came from TAMM. You are signed in with UAE PASS: TAMM only brought you here (DR-06).",
+    "fromTamm": "You came from TAMM. You are signed in with UAE PASS: TAMM only brought you here.",
     "id": {
       "actingAs": "acting as: {who}",
       "signedIn": "Signed in",
@@ -2340,7 +2339,7 @@
     },
     "password": {
       "title": "Choose a new password",
-      "lead": "Use at least 8 characters. Do not reuse a password from another site.",
+      "lead": "The identity service sets the password rules: use at least 8 characters.",
       "confirm": "Type the new password again",
       "save": "Save the new password"
     },
@@ -2374,7 +2373,7 @@
     },
     "local": {
       "text": "Linking needs both identities in the same session. Start by signing in with your existing account.",
-      "notLocal": "You are signed in with UAE PASS. Linking is for accounts of the Training, Supplier dashboard and Self-inspector applications: sign out, then sign in with that account.",
+      "notLocal": "You are signed in with UAE PASS. Linking is for accounts of the Training, Supplier dashboard, Self-inspector and SCIME applications: sign out, then sign in with that account.",
       "signIn": "Sign in with my existing account"
     },
     "identify": {
@@ -2386,7 +2385,7 @@
     "linked": {
       "title": "UAE PASS is linked",
       "text": "You now have one account. Your application and records are kept, and you can sign in either way.",
-      "account": "Your account number (unchanged)",
+      "account": "Your ADAFSA Profile ID (unchanged)",
       "apps": "Applications kept",
       "methodLocal": "Sign in with password and code",
       "methodUaePass": "Sign in with UAE PASS",
@@ -2409,19 +2408,13 @@
   },
   "upgrade": {
     "title": "Upgrade your UAE PASS account to submit",
-    "text": "Your UAE PASS account is a basic account. You can browse and save drafts, but submitting needs a verified account. Upgrading takes a few minutes:",
-    "step1": "Open the UAE PASS app on your phone.",
-    "step2": "Choose \"Upgrade account\".",
-    "step3": "Verify your identity with your Emirates ID: in the app with a face check, or at a UAE PASS kiosk.",
-    "step4": "Sign in here again. Your draft is waiting for you.",
+    "text": "Your UAE PASS account is a basic account. You can browse and save drafts, but submitting needs a verified account.",
+    "how": "Open the UAE PASS app and upgrade your account by verifying your Emirates ID; then sign in again.",
     "other": {
       "label": "The same in Arabic",
       "title": "رقِّ حساب UAE PASS لتتمكن من التقديم",
-      "text": "حسابك في UAE PASS حساب أساسي. يمكنك التصفح وحفظ المسودات، لكن التقديم يتطلب حسابًا موثّقًا. الترقية تستغرق دقائق:",
-      "step1": "افتح تطبيق UAE PASS على هاتفك.",
-      "step2": "اختر \"ترقية الحساب\".",
-      "step3": "وثّق هويتك ببطاقة الهوية الإماراتية: في التطبيق بالتحقق من الوجه، أو في أحد أكشاك UAE PASS.",
-      "step4": "ادخل هنا مرة أخرى. مسودتك بانتظارك."
+      "text": "حسابك في UAE PASS حساب أساسي. يمكنك التصفح وحفظ المسودات، لكن التقديم يتطلب حسابًا موثّقًا.",
+      "how": "افتح تطبيق UAE PASS ورقِّ حسابك بتوثيق هويتك الإماراتية، ثم ادخل مرة أخرى."
     },
     "saveDraft": "Save as draft",
     "draftSaved": "Draft saved. Submit it after upgrading UAE PASS.",
@@ -2451,7 +2444,7 @@
     "switcher": "Acting for",
     "switched": "You are now acting for {name}.",
     "switchedIndividual": "You are now acting for yourself.",
-    "none": "You are not linked to any establishment yet. Ask its owner or administrator to give you a role in UDP.",
+    "none": "Ask the signatory of the establishment to nominate you.",
     "notVerified": "Acting for an establishment needs a verified UAE PASS account (SOP2 or SOP3).",
     "toPortal": "Go to my services"
   },
@@ -2503,7 +2496,7 @@
     },
     "est": {
       "title": "Acting for an establishment",
-      "list": "After sign-in you see the establishments you are linked to: as owner, partner or authorised person in the registers, or through a delegation granted in UDP.",
+      "list": "After sign-in you see the establishments you are linked to: as owner or authorised person in the registers, or through a delegation granted in UDP.",
       "switch": "You choose one, or stay as an individual, and can switch at any time from the header without signing in again.",
       "roles": "What you can do inside an establishment follows your role there: owner, establishment administrator, authorised signatory, or agent limited to some services and dates.",
       "stop": "If the delegation is revoked or the licence is no longer valid, access stops within 5 minutes.",
@@ -2619,8 +2612,7 @@
     "not": {
       "title": "What does not happen",
       "token": "No TAMM token is passed to UDP or accepted by it.",
-      "decide": "TAMM does not decide what you may do: your UAE PASS level and UDP roles do.",
-      "others": "Staff and old application accounts do not come through TAMM."
+      "decide": "TAMM does not decide what you may do: your customer type and your rights to act for an establishment do."
     }
   },
   "help": {
@@ -2738,11 +2730,9 @@
       "cid": "UDP customer number",
       "type": "Customer type",
       "loa": "Assurance level",
-      "region": "Region",
       "establishments": "Establishments you act for",
       "profileId": "ADAFSA Profile ID (stable, not editable)",
       "identity": "Identity evidence",
-      "subject": "Identity provider subject",
       "signInIds": "Sign-in identifiers",
       "alias": "Former user name (alias)"
     },
@@ -2757,9 +2747,9 @@
       "button": "Request correction",
       "elsewhere": "Corrected at the source",
       "title": "Correct “{item}”",
-      "lead": "Say what is wrong and what it should be. ADAFSA answers within 15 working days.",
+      "lead": "Say what is wrong and what it should be. Your request is sent to the source of this data: {source}.",
       "field": "What should change",
-      "placeholder": "For example: my region is Al Dhafra, not Al Ain",
+      "placeholder": "For example: my name is spelt Ahmad, not Ahmed",
       "required": "Say what should change.",
       "send": "Send request",
       "sent": "Correction request {ref} sent."
@@ -2767,28 +2757,25 @@
     "deletion": {
       "button": "Request deletion of my data",
       "title": "Request deletion of your data?",
-      "lead": "Data is deleted only when its retention period has ended and no legal hold applies; records you must keep by law stay. You are told what was deleted and what was kept, and why.",
+      "lead": "Data is deleted only when its retention period has ended and no legal hold applies.",
       "send": "Send request",
       "sent": "Deletion request {ref} sent; it follows the retention rules and legal holds."
     },
     "share": {
       "title": "Who your data is shared with",
-      "lead": "Sharing with a partner or another authority needs a recorded legal basis or your consent (FR-DP-06).",
+      "lead": "Sharing with a partner or another authority needs a recorded legal basis or your consent.",
+      "sample": "Sample rows: the documents name no partner",
       "col": {
         "partner": "Shared with",
         "data": "Data",
         "basis": "Basis"
       },
       "consent": "Your consent, given {date}",
-      "withdrawn": "Consent withdrawn",
-      "legal": "Legal basis {ref}",
-      "withdraw": "Withdraw consent",
-      "withdrawnToast": "Consent withdrawn: {partner} no longer receives your data.",
-      "note": "A share on a legal basis cannot be stopped here; ask ADAFSA if you think it is wrong."
+      "legal": "Legal basis {ref}"
     },
     "contact": {
       "title": "Contact details and preferences",
-      "lead": "You change these yourself; no administrator is needed (UM-FR-005). They are used only for notifications.",
+      "lead": "You change these yourself; no administrator is needed. They are used only for notifications.",
       "email": "E-mail for notifications",
       "mobile": "Mobile for notifications",
       "language": "Language",
@@ -2799,7 +2786,12 @@
     },
     "onBehalf": {
       "title": "Done on your behalf",
-      "lead": "Every action a service centre agent took for you, with who and when (FR-AST-03).",
+      "lead": "Every action a service centre agent took for you, with who and when.",
+      "action": {
+        "submit": "Submitted an application",
+        "read": "Viewed a record",
+        "other": "Another service action"
+      },
       "none": "Nothing has been done on your behalf.",
       "who": "Done by",
       "what": "Action"
@@ -2826,10 +2818,12 @@
     "grantLead": "The person signs in with their own verified UAE PASS account (SOP2 or higher). Choose the business tasks and the period.",
     "field": {
       "who": "Person",
-      "whoEmpty": "Choose a person",
+      "identifier": "Emirates ID or ADAFSA Profile ID of the person",
+      "identifierPlaceholder": "784-XXXX-XXXXXXX-X or UDP-C-000000",
       "service": "Limited to",
       "days": "For"
     },
+    "demoIds": "Test identifiers: {ids}",
     "days": "{count} days",
     "service": {
       "all": "Every service",
@@ -2838,7 +2832,8 @@
       "manageFarm": "Manage farms"
     },
     "error": {
-      "who": "Choose the person.",
+      "who": "Enter the Emirates ID or ADAFSA Profile ID of the person.",
+      "unknown": "No customer with a verified UAE PASS account has this Emirates ID or ADAFSA Profile ID.",
       "self": "You cannot nominate yourself. Nobody grants a right to themself."
     },
     "revoked": "{name} can no longer act for the establishment.",
@@ -2926,18 +2921,8 @@
   "consent": {
     "purpose": {
       "name": "To address you and show your name on records.",
-      "idn": "To find the farms, permits and records that are yours.",
-      "nationality": "Some permits depend on nationality.",
-      "mobile": "To send you notices about your requests.",
-      "email": "To send you notices and copies of decisions.",
-      "userType": "To know which services your account level can open."
-    },
-    "used": {
-      "all": "Every service",
-      "records": "Farms, vaccinations, permits",
-      "permits": "Import and export permits only",
-      "notices": "Notices only; never shared with partners",
-      "level": "Sign-in and access checks"
+      "type": "To set your customer type and check citizen-only services.",
+      "contact": "Contact for notifications."
     },
     "mine": {
       "title": "What we asked UAE PASS for, and why",
@@ -2945,14 +2930,13 @@
     },
     "col": {
       "what": "Data",
-      "why": "Why we need it",
-      "who": "Used by"
+      "why": "Why we need it"
     }
   },
   "udpAccess": {
     "suspended": {
       "title": "Your access to the UDP is suspended.",
-      "text": "Your UAE PASS sign-in still works, but every protected operation is refused, acting for a company included. Your profile, records and history are kept. Contact ADAFSA customer service to know why and how to restore it."
+      "text": "Your UAE PASS sign-in still works, but every protected operation is refused, acting for a company included. Your profile, records and history are kept."
     },
     "ended": {
       "title": "Your access to the UDP has ended.",
@@ -2969,13 +2953,12 @@
     "sampleNote": "Sample establishments and grades. ZADNA Rating and its operations are named in the FRS (UC-16).",
     "search": {
       "title": "Find an establishment",
-      "label": "Establishment name or area",
-      "placeholder": "For example: Al Bustan, or Al Ain",
+      "label": "Establishment name",
+      "placeholder": "For example: Al Bustan",
       "none": "No establishment matches."
     },
     "col": {
       "name": "Establishment",
-      "area": "Area",
       "action": "Result"
     },
     "show": "Show the latest result",

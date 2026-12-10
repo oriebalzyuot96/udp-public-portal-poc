@@ -1,7 +1,7 @@
 import { useSearchParams } from 'react-router';
 import { useI18n } from '../../../core/i18n/providers/I18nProvider';
 import { RoutePath } from '../../../core/routes/enums/route-path.enum';
-import { IconName, UiButton, UiButtonVariant, UiIcon, UiInlineAlert, UiTag, UiTone } from '../../../shared/ui';
+import { IconName, UiButton, UiButtonVariant, UiIcon, UiInlineAlert, UiTone } from '../../../shared/ui';
 import { FlowLook } from '../enums/flow-look.enum';
 import { SignInError } from '../enums/sign-in-error.enum';
 import { FlowFrame } from './FlowFrame';
@@ -49,7 +49,6 @@ export function CustomerSignInPage() {
               <span className="flow-guide__text">
                 <strong>{t('customer.which.new')}</strong>
                 <span>{t('customer.which.newText')}</span>
-                <UiTag>SRS-SS-IAMAUTH 4.4 · 5.3</UiTag>
               </span>
             </li>
             <li className="flow-guide__item">
@@ -57,7 +56,6 @@ export function CustomerSignInPage() {
               <span className="flow-guide__text">
                 <strong>{t('tamm.entry')}</strong>
                 <span>{t('tamm.entryText')}</span>
-                <UiTag>SRS-SS-IAMAUTH 4.4 · FR-CU-01 · DR-06</UiTag>
                 <UiButton variant={UiButtonVariant.Secondary} icon={IconName.ArrowEnd} to={RoutePath.FromTamm}>{t('tamm.entryButton')}</UiButton>
               </span>
             </li>
@@ -66,7 +64,6 @@ export function CustomerSignInPage() {
               <span className="flow-guide__text">
                 <strong>{t('customer.which.legacy')}</strong>
                 <span>{t('customer.which.legacyText')}</span>
-                <UiTag>SRS-SS-IAMAUTH 5.14</UiTag>
               </span>
             </li>
             <li className="flow-guide__item">

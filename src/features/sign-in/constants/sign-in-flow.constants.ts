@@ -8,14 +8,15 @@ export const RETURN_STEP_MS = 700;
 export const PHONE_DONE_MS = 900;
 
 /**
- * FR-DP-03: what ADAFSA asks UAE PASS to share, why each attribute is needed, and which services use it. Only these are
- * requested; a service that needs none of an attribute does not receive it.
+ * FR-DP-03: what ADAFSA asks UAE PASS to share and why each attribute is needed. Emirates ID or unified number,
+ * nationality and account level set the customer type and check citizen-only services (FR-CU-03, FR-CU-04); mobile and
+ * e-mail are for notifications (FRS-UDP-UM V1.0 11.2).
  */
-export const CONSENT_FIELDS: { label: TranslationKey; purpose: TranslationKey; usedBy: TranslationKey }[] = [
-  { label: 'uaePass.consent.name', purpose: 'consent.purpose.name', usedBy: 'consent.used.all' },
-  { label: 'uaePass.consent.idn', purpose: 'consent.purpose.idn', usedBy: 'consent.used.records' },
-  { label: 'uaePass.consent.nationality', purpose: 'consent.purpose.nationality', usedBy: 'consent.used.permits' },
-  { label: 'uaePass.consent.mobile', purpose: 'consent.purpose.mobile', usedBy: 'consent.used.notices' },
-  { label: 'uaePass.consent.email', purpose: 'consent.purpose.email', usedBy: 'consent.used.notices' },
-  { label: 'uaePass.consent.userType', purpose: 'consent.purpose.userType', usedBy: 'consent.used.level' },
+export const CONSENT_FIELDS: { label: TranslationKey; purpose: TranslationKey }[] = [
+  { label: 'uaePass.consent.name', purpose: 'consent.purpose.name' },
+  { label: 'uaePass.consent.idn', purpose: 'consent.purpose.type' },
+  { label: 'uaePass.consent.nationality', purpose: 'consent.purpose.type' },
+  { label: 'uaePass.consent.mobile', purpose: 'consent.purpose.contact' },
+  { label: 'uaePass.consent.email', purpose: 'consent.purpose.contact' },
+  { label: 'uaePass.consent.userType', purpose: 'consent.purpose.type' },
 ];

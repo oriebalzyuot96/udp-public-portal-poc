@@ -9,6 +9,7 @@ import { useI18n } from '../../../core/i18n/providers/I18nProvider';
 import { RoutePath } from '../../../core/routes/enums/route-path.enum';
 import { useSession } from '../../../core/session/providers/SessionProvider';
 import { IconName, UiBadge, UiButton, UiButtonSize, UiButtonVariant, UiConfirmDialog, UiConfirmTone, UiInlineAlert, UiSection, UiTable, UiTextarea, UiTone, maskEmiratesId, useToast } from '../../../shared/ui';
+import { CUSTOMER_TYPE_LABEL } from '../constants/customer-type-label.constants';
 import { AidLabel } from '../../layout/components/AidLabel';
 import { Page } from '../../layout/components/Page';
 import { AidKind } from '../../layout/enums/aid-kind.enum';
@@ -27,9 +28,9 @@ import { udpAccessBlocked } from '../utils/udp-access-blocked.util';
 import { UdpAccessSuspendedAlert } from './UdpAccessSuspendedAlert';
 
 /**
- * FR-DP-05: the personal data UDP holds about the customer, with a correction request per item and a deletion request
- * that follows the retention rules and legal holds. FR-DP-06: who the data is shared with, on a recorded legal basis
- * or on the customer’s consent, which they may withdraw.
+ * FR-DP-05: the personal data UDP holds about the customer, with a correction request and a deletion request that
+ * follows the retention rules and legal holds. FR-DP-06: who the data is shared with, on a recorded legal basis or on the
+ * customer’s consent.
  */
 export function MyDataPage() {
   const { t, local } = useI18n();
@@ -40,7 +41,6 @@ export function MyDataPage() {
   const [text, setText] = useState('');
   const [error, setError] = useState<string | null>(null);
   const [deleting, setDeleting] = useState(false);
-  const [withdrawn, setWithdrawn] = useState<string[]>([]);
   const uaePassAccounts = useUaePassAccounts();
   if (!person) return <Navigate to={RoutePath.SignIn} replace />;
 
@@ -58,8 +58,10 @@ export function MyDataPage() {
   const account = person.provider === IdentityProvider.UaePass ? uaePassAccounts.find((a) => a.personId === person.id) : undefined;
   const legacy = person.provider === IdentityProvider.LocalAccount ? LEGACY_ACCOUNTS.find((a) => a.personId === person.id) : undefined;
   const blocked = udpAccessBlocked(person);
-  // FRS-UDP-UM V1.0 UM-FR-061, BR-UM-20, 11.2: the stable ADAFSA Profile ID, the identity-provider subject, the sign-in
-  // identifiers and the identity evidence are four different things. Identity data comes from ICP and is not changed here.
+  // FRS-UDP-UM V1.0 UM-FR-061, BR-UM-20, 11.2: the stable ADAFSA Profile ID, the sign-in identifiers and the identity
+  // evidence are different things; the identity-provider subject is not shown to the user (11.2). Identity data comes from
+  // ICP and is not changed here: FR-DP-05 asks for a correction request, sent to the source (FRS UC-12: the routing is
+  // still to be specified).
   const identity = account?.emiratesId
     ? t('myData.identity.eid', { value: maskEmiratesId(account.emiratesId) })
     : account?.unifiedNumber
@@ -67,13 +69,12 @@ export function MyDataPage() {
       : legacy ? t('myData.identity.legacy') : '—';
   const rows: MyDataRow[] = [
     { id: 'profile', label: t('myData.item.profileId'), value: person.udpCid ?? '—', source: t('myData.source.customerMgmt'), correctable: false },
-    { id: 'name', label: t('myData.item.name'), value: local(person.name), source: legacy ? legacy.app : fromIcp, correctable: false },
-    { id: 'identity', label: t('myData.item.identity'), value: identity, source: legacy ? legacy.app : fromIcp, correctable: false },
-    { id: 'subject', label: t('myData.item.subject'), value: person.oid, source: t(PROVIDER_LABEL[person.provider]), correctable: false },
+    { id: 'name', label: t('myData.item.name'), value: local(person.name), source: legacy ? legacy.app : fromIcp, correctable: true },
+    { id: 'identity', label: t('myData.item.identity'), value: identity, source: legacy ? legacy.app : fromIcp, correctable: true },
     legacy
       ? { id: 'alias', label: t('myData.item.alias'), value: t('myData.alias.value', { name: legacy.username ?? legacy.email, app: legacy.app }), source: legacy.app, correctable: false }
       : { id: 'signin', label: t('myData.item.signInIds'), value: account ? `${account.email} · +${account.mobile}` : '—', source: fromUaePass, correctable: false },
-    { id: 'type', label: t('myData.item.type'), value: local(person.title), source: legacy ? legacy.app : fromUaePass, correctable: false },
+    { id: 'type', label: t('myData.item.type'), value: person.customerType ? t(CUSTOMER_TYPE_LABEL[person.customerType]) : '—', source: legacy ? legacy.app : fromUaePass, correctable: false },
     { id: 'loa', label: t('myData.item.loa'), value: t(assuranceKey(person.assurance)), source: t(PROVIDER_LABEL[person.provider]), correctable: false },
     { id: 'establishments', label: t('myData.item.establishments'), value: blocked ? t('udpAccess.notNow') : establishments.join(t('common.listSeparator')) || '—', source: t('myData.source.delegation'), correctable: false },
   ];
@@ -96,11 +97,6 @@ export function MyDataPage() {
     record('deletion', ref);
     notify(t('myData.deletion.sent', { ref }), UiTone.Info);
     setDeleting(false);
-  };
-  const withdraw = (share: DataShare): void => {
-    setWithdrawn((w) => [...w, share.id]);
-    record(`consent-withdrawn:${share.id}`, local(share.partner));
-    notify(t('myData.share.withdrawnToast', { partner: local(share.partner) }), UiTone.Success);
   };
 
   return (
@@ -139,7 +135,6 @@ export function MyDataPage() {
           columns={[
             { id: 'what', header: t('consent.col.what'), rowHeader: true, primary: true, cell: (f) => t(f.label) },
             { id: 'why', header: t('consent.col.why'), cell: (f) => t(f.purpose) },
-            { id: 'who', header: t('consent.col.who'), cell: (f) => t(f.usedBy) },
           ]}
         />
       </UiSection>
@@ -148,7 +143,7 @@ export function MyDataPage() {
       <MyActedFor person={person} />
 
       <UiSection title={t('myData.share.title')} icon={IconName.Link} lead={t('myData.share.lead')}>
-        <AidLabel kind={AidKind.Sample} />
+        <AidLabel kind={AidKind.Sample} text={t('myData.share.sample')} />
         <UiTable<DataShare>
           caption={t('myData.share.title')}
           rows={DATA_SHARES}
@@ -159,24 +154,17 @@ export function MyDataPage() {
             {
               id: 'basis', header: t('myData.share.col.basis'),
               cell: (s) => s.basis === ShareBasis.Consent
-                ? <UiBadge tone={withdrawn.includes(s.id) ? UiTone.Neutral : UiTone.Info}>{t(withdrawn.includes(s.id) ? 'myData.share.withdrawn' : 'myData.share.consent', { date: s.reference })}</UiBadge>
+                ? <UiBadge tone={UiTone.Info}>{t('myData.share.consent', { date: s.reference })}</UiBadge>
                 : <UiBadge tone={UiTone.Neutral}>{t('myData.share.legal', { ref: s.reference })}</UiBadge>,
-            },
-            {
-              id: 'action', header: t('myData.col.action'),
-              cell: (s) => s.basis === ShareBasis.Consent && !withdrawn.includes(s.id)
-                ? <UiButton size={UiButtonSize.Sm} variant={UiButtonVariant.Secondary} icon={IconName.XCircle} onClick={() => withdraw(s)}>{t('myData.share.withdraw')}</UiButton>
-                : '—',
             },
           ]}
         />
-        <UiInlineAlert icon={IconName.Info}>{t('myData.share.note')}</UiInlineAlert>
       </UiSection>
 
       <UiConfirmDialog
         open={correcting !== null}
         title={correcting ? t('myData.correction.title', { item: correcting.label }) : ''}
-        message={t('myData.correction.lead')}
+        message={correcting ? t('myData.correction.lead', { source: correcting.source }) : ''}
         confirmLabel={t('myData.correction.send')}
         confirmIcon={IconName.Send}
         cancelLabel={t('common.cancel')}

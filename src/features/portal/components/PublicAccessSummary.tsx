@@ -68,7 +68,7 @@ const LEGACY_RULES: RuleLine[] = [
 const OPEN_POINTS: RuleLine[] = [
   { key: 'publicType.open.services', sources: ['Q-05'] },
   { key: 'publicType.open.profile', sources: ['UM-OP-02', 'UM-FR-034'] },
-  { key: 'publicType.open.registration', sources: ['UM-OP-27', 'Q-LOC-03'] },
+  { key: 'publicType.open.registration', sources: ['Q-LOC-03'] },
 ];
 
 function Rules({ title, lines }: { title: string; lines: RuleLine[] }) {

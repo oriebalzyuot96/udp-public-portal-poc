@@ -7,7 +7,7 @@ import { useI18n } from '../../../core/i18n/providers/I18nProvider';
 import type { TranslationKey } from '../../../core/i18n/types/translation-key.type';
 import { RoutePath } from '../../../core/routes/enums/route-path.enum';
 import { useSession } from '../../../core/session/providers/SessionProvider';
-import { IconName, UiBadge, UiButton, UiButtonSize, UiButtonVariant, UiConfirmDialog, UiEmptyState, UiInlineAlert, UiInput, UiKeyValue, UiSection, UiTable, UiTag, UiTone, useToast } from '../../../shared/ui';
+import { IconName, UiBadge, UiButton, UiButtonSize, UiButtonVariant, UiConfirmDialog, UiEmptyState, UiInlineAlert, UiInput, UiKeyValue, UiSection, UiTable, UiTone, useToast } from '../../../shared/ui';
 import { Page } from '../../layout/components/Page';
 import { ZADNA_EXPOSURE } from '../constants/zadna-exposure.constants';
 import { ZADNA_RATINGS } from '../constants/zadna-ratings.constants';
@@ -44,7 +44,7 @@ export function ZadnaPublicPage() {
     dispatch({ type: StoreAction.Audit, event: { at: new Date().toISOString(), kind: AuditKind.PublicOperationAccessed, actorId: person?.id ?? ANONYMOUS, subject, detail } });
 
   const q = query.trim().toLowerCase();
-  const found = ZADNA_RATINGS.filter((r) => !q || r.name.en.toLowerCase().includes(q) || r.name.ar.includes(query.trim()) || r.area.en.toLowerCase().includes(q) || r.area.ar.includes(query.trim()));
+  const found = ZADNA_RATINGS.filter((r) => !q || r.name.en.toLowerCase().includes(q) || r.name.ar.includes(query.trim()));
 
   const show = (r: ZadnaRating): void => {
     setShown(r);
@@ -64,7 +64,7 @@ export function ZadnaPublicPage() {
     <Page
       title={t('zadna.title')}
       lead={t('zadna.lead')}
-      source="FRS-UDP-UM V1.0 UC-16 · UM-FR-060 · BR-UM-18 · AC-UM-31 · AC-UM-47"
+      source="FRS-UDP-UM V1.0 UC-16 · UM-FR-060 · BR-UM-18 · AC-UM-31 · AC-UM-32"
     >
       <UiInlineAlert icon={IconName.Globe}>{t('zadna.noSignIn')}</UiInlineAlert>
 
@@ -80,7 +80,6 @@ export function ZadnaPublicPage() {
             rowKey={(r) => r.id}
             columns={[
               { id: 'name', header: t('zadna.col.name'), rowHeader: true, primary: true, cell: (r) => local(r.name) },
-              { id: 'area', header: t('zadna.col.area'), cell: (r) => local(r.area) },
               { id: 'action', header: t('zadna.col.action'), cell: (r) => <UiButton size={UiButtonSize.Sm} variant={UiButtonVariant.Secondary} icon={IconName.Eye} onClick={() => show(r)}>{t('zadna.show')}</UiButton> },
             ]}
           />
@@ -93,7 +92,6 @@ export function ZadnaPublicPage() {
             items={[
               { id: 'grade', label: t('zadna.result.grade'), value: <UiBadge tone={UiTone.Info}>{shown.grade}</UiBadge> },
               { id: 'date', label: t('zadna.result.date'), value: formatDate(shown.publishedAt) },
-              { id: 'area', label: t('zadna.col.area'), value: local(shown.area) },
             ]}
           />
           <div className="u-cluster">
@@ -118,7 +116,7 @@ export function ZadnaPublicPage() {
           ]}
         />
         <p className="u-muted">
-          {t('zadna.exposure.note')} <UiTag>UM-OP-29</UiTag> <UiTag>AC-UM-32</UiTag>
+          {t('zadna.exposure.note')}
         </p>
       </UiSection>
 

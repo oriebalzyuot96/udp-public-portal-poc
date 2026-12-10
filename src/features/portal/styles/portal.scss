@@ -63,12 +63,6 @@
 .portal-prompt {
   @include stack(3);
 
-  &__steps {
-    @include stack(1);
-    padding-inline-start: space(5);
-    list-style: decimal;
-  }
-
   // The same explanation in the other language (AC-09).
   &__other {
     @include stack(2);

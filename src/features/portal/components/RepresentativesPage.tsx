@@ -10,18 +10,22 @@ import { useAccessStore } from '../../../core/data/providers/AccessStoreProvider
 import { useI18n } from '../../../core/i18n/providers/I18nProvider';
 import { RoutePath } from '../../../core/routes/enums/route-path.enum';
 import { useSession } from '../../../core/session/providers/SessionProvider';
-import { IconName, UiBadge, UiButton, UiButtonSize, UiButtonVariant, UiConfirmDialog, UiDropdown, UiEmptyState, UiInlineAlert, UiSection, UiTable, UiTag, UiTone, useToast } from '../../../shared/ui';
+import { IconName, UiBadge, UiButton, UiButtonSize, UiButtonVariant, UiConfirmDialog, UiDropdown, UiEmptyState, UiInlineAlert, UiInput, UiSection, UiTable, UiTone, useToast } from '../../../shared/ui';
+import { AidLabel } from '../../layout/components/AidLabel';
 import { Page } from '../../layout/components/Page';
+import { AidKind } from '../../layout/enums/aid-kind.enum';
+import { useUaePassAccounts } from '../../sign-in/hooks/use-uae-pass-accounts.hook';
 import { NOMINATION_STATUS_LABEL, REPRESENTATIVE_DAYS, REPRESENTATIVE_SERVICES, SIGNATORY_VALIDATED_SCOPE } from '../constants/representative-options.constants';
 import { NominationStatus } from '../enums/nomination-status.enum';
 import type { RepresentativeGrant } from '../interfaces/representative-grant.interface';
+import { findCustomerByIdentifier } from '../utils/find-customer-by-identifier.util';
 import { udpAccessBlocked } from '../utils/udp-access-blocked.util';
 import { UdpAccessSuspendedAlert } from './UdpAccessSuspendedAlert';
 
 const DAY_MS = 86_400_000;
 /** The platform role of the signatory capacity, established from the company records (not named by another user). */
 const SIGNATORY_ROLE = 'r-est-signatory';
-const SOURCE = 'FRS-UDP-UM V1.0 UC-14 · UM-FR-062 · UM-FR-063 · AC-UM-34 · AC-UM-42 · AC-UM-50 · SRS-SS-IAMAUTH FR-EST-04';
+const SOURCE = 'FRS-UDP-UM V1.0 UC-14 · UM-FR-062 · UM-FR-063 · AC-UM-34 · AC-UM-36 · AC-UM-43 · AC-UM-51';
 
 /**
  * FRS-UDP-UM V1.0 UC-14: only the signatory of the establishment nominates named representatives, each with a task
@@ -36,6 +40,7 @@ export function RepresentativesPage() {
   const { notify } = useToast();
   const [grants, setGrants] = useState<RepresentativeGrant[]>([]);
   const [who, setWho] = useState('');
+  const accounts = useUaePassAccounts();
   const [service, setService] = useState('lic.submit-permit');
   const [days, setDays] = useState('30');
   const [error, setError] = useState<string | null>(null);
@@ -64,8 +69,15 @@ export function RepresentativesPage() {
   }
 
   const fromService = data.delegations.filter((d) => d.establishmentId === est.id && d.status === DelegationStatus.Active);
-  // Named persons with their own verified sign-in (UAE PASS SOP2 or higher). The signatory is never a candidate (no self-grant).
-  const candidates = data.people.filter((p) => p.population === UserPopulation.Customer && p.id !== person.id && (p.assurance === Assurance.Sop2 || p.assurance === Assurance.Sop3));
+  // Named persons with their own verified sign-in (UAE PASS SOP2 or higher), found by the Emirates ID or ADAFSA Profile ID
+  // the signatory enters; an unknown identifier is refused. The signatory is never a candidate (no self-grant).
+  const customers = data.people.filter((p) => p.population === UserPopulation.Customer);
+  const candidates = customers.filter((p) => p.id !== person.id && (p.assurance === Assurance.Sop2 || p.assurance === Assurance.Sop3));
+  // Reviewer aid: the test identifiers that can be nominated.
+  const demoIds = candidates.map((p) => {
+    const eid = accounts.find((a) => a.personId === p.id)?.emiratesId;
+    return `${local(p.name)}: ${[eid, p.udpCid].filter(Boolean).join(' / ')}`;
+  }).join(t('common.listSeparator'));
   const name = (id: string): string => { const p = sel.findPerson(id); return p ? local(p.name) : id; };
   const serviceLabel = (value: string): string => t(REPRESENTATIVE_SERVICES.find((s) => s.value === value)?.label ?? 'reps.service.all');
   const withinAuthority = (value: string): boolean => value !== '' && SIGNATORY_VALIDATED_SCOPE.includes(value);
@@ -76,13 +88,15 @@ export function RepresentativesPage() {
   const update = (id: string, change: Partial<RepresentativeGrant>): void => setGrants((all) => all.map((g) => (g.id === id ? { ...g, ...change } : g)));
 
   const nominate = (): void => {
-    if (!who) return setError(t('reps.error.who'));
-    if (who === person.id) return setError(t('reps.error.self'));
+    if (!who.trim()) return setError(t('reps.error.who'));
+    if (findCustomerByIdentifier(who, [person], accounts)) return setError(t('reps.error.self'));
+    const found = findCustomerByIdentifier(who, candidates, accounts);
+    if (!found) return setError(t('reps.error.unknown'));
     const until = new Date(Date.parse(sel.today) + Number(days) * DAY_MS).toISOString().slice(0, 10);
-    const next: RepresentativeGrant = { id: `RN-${grants.length + 1}`, personId: who, service, until, status: NominationStatus.Pending, requestedService: null };
+    const next: RepresentativeGrant = { id: `RN-${grants.length + 1}`, personId: found.id, service, until, status: NominationStatus.Pending, requestedService: null };
     setGrants((g) => [...g, next]);
-    audit(AuditKind.RepresentativeNominated, who, `${est.id} scope=${service || 'all'} until=${until}`);
-    notify(t('reps.nominated', { name: name(who) }), UiTone.Info);
+    audit(AuditKind.RepresentativeNominated, found.id, `${est.id} scope=${service || 'all'} until=${until}`);
+    notify(t('reps.nominated', { name: name(found.id) }), UiTone.Info);
     setWho('');
     setError(null);
   };
@@ -141,10 +155,11 @@ export function RepresentativesPage() {
             {t('reps.authority', { scope: SIGNATORY_VALIDATED_SCOPE.map(serviceLabel).join(t('common.listSeparator')) })}
           </p>
           <div className="u-cluster">
-            <UiDropdown label={t('reps.field.who')} value={who} emptyLabel={t('reps.field.whoEmpty')} onChange={setWho} options={candidates.map((p) => ({ value: p.id, label: local(p.name) }))} />
+            <UiInput label={t('reps.field.identifier')} placeholder={t('reps.field.identifierPlaceholder')} dir="ltr" autoComplete="off" value={who} onChange={setWho} />
             <UiDropdown label={t('reps.field.service')} value={service} onChange={setService} options={REPRESENTATIVE_SERVICES.map((s) => ({ value: s.value, label: t(s.label) }))} />
             <UiDropdown label={t('reps.field.days')} value={days} onChange={setDays} options={REPRESENTATIVE_DAYS.map((d) => ({ value: String(d), label: t('reps.days', { count: d }) }))} />
           </div>
+          <AidLabel kind={AidKind.Demo} text={t('reps.demoIds', { ids: demoIds })} />
           {error && <UiInlineAlert tone={UiTone.Danger} live>{error}</UiInlineAlert>}
           <div className="u-cluster">
             <UiButton icon={IconName.UserPlus} onClick={nominate}>{t('reps.nominate')}</UiButton>
@@ -176,7 +191,7 @@ export function RepresentativesPage() {
           />
         )}
         <UiInlineAlert icon={IconName.Info}>
-          {t('reps.removedKeeps')} <UiTag>UM-FR-063</UiTag> <UiTag>AC-UM-36</UiTag>
+          {t('reps.removedKeeps')}
         </UiInlineAlert>
       </UiSection>
 

@@ -18,9 +18,6 @@ const TEXT: Record<PortalPrompt, TranslationKey> = {
   [PortalPrompt.NotThisApp]: 'upgrade.notThisApp.text',
   [PortalPrompt.UseUaePass]: 'upgrade.useUaePass.text',
 };
-const STEPS: TranslationKey[] = ['upgrade.step1', 'upgrade.step2', 'upgrade.step3', 'upgrade.step4'];
-// The same explanation in the other language (AC-09: Arabic and English). The keys hold the other language's text.
-const OTHER_STEPS: TranslationKey[] = ['upgrade.other.step1', 'upgrade.other.step2', 'upgrade.other.step3', 'upgrade.other.step4'];
 
 /**
  * Why an action is not available and what to do: upgrade UAE PASS (SOP1), link UAE PASS (local account),
@@ -57,11 +54,12 @@ export function PortalPromptDialog({ prompt, app, onClose }: PortalPromptDialogP
           <p>{t(TEXT[prompt], params)}</p>
           {prompt === PortalPrompt.Upgrade && (
             <>
-              <ol className="portal-prompt__steps">{STEPS.map((k) => <li key={k}>{t(k)}</li>)}</ol>
+              <p>{t('upgrade.how')}</p>
+              {/* The same explanation in the other language (AC-09: Arabic and English). The keys hold the other language’s text. */}
               <section className="portal-prompt__other" lang={other} dir={other === Language.Arabic ? 'rtl' : 'ltr'} aria-label={t('upgrade.other.label')}>
                 <h3 className="portal-prompt__other-title">{t('upgrade.other.title')}</h3>
                 <p>{t('upgrade.other.text')}</p>
-                <ol className="portal-prompt__steps">{OTHER_STEPS.map((k) => <li key={k}>{t(k)}</li>)}</ol>
+                <p>{t('upgrade.other.how')}</p>
               </section>
             </>
           )}

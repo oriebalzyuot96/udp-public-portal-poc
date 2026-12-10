@@ -4,7 +4,6 @@ import type { LocalText } from '../../../core/i18n/interfaces/local-text.interfa
 export interface ZadnaRating {
   id: string;
   name: LocalText;
-  area: LocalText;
   /** The latest published grade, as shown on the window sticker. */
   grade: string;
   publishedAt: string;
