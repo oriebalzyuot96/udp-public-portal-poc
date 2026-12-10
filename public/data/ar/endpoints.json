@@ -244,11 +244,11 @@
     "path": "/api/assisted-sessions",
     "srs": "SRS-SS-IAMAUTH 5.9",
     "title": "بدء جلسة مساعدة",
-    "note": "للموظفين فقط. الطريقة uae-pass أو otp (الرمز 246810).",
+    "note": "للموظفين فقط. الطريقة uae-pass أو otp (الرمز 111111).",
     "body": {
       "udpCid": "UDP-C-100245",
       "method": "otp",
-      "otp": "246810"
+      "otp": "111111"
     }
   },
   {

@@ -244,11 +244,11 @@
     "path": "/api/assisted-sessions",
     "srs": "SRS-SS-IAMAUTH 5.9",
     "title": "Start an assisted session",
-    "note": "Staff only. method is uae-pass or otp (code 246810).",
+    "note": "Staff only. method is uae-pass or otp (code 111111).",
     "body": {
       "udpCid": "UDP-C-100245",
       "method": "otp",
-      "otp": "246810"
+      "otp": "111111"
     }
   },
   {

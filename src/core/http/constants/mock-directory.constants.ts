@@ -21,11 +21,11 @@ export const LEGACY_ACCOUNTS: LegacyAccount[] = [
   { email: 'inspector.self@example.com', username: 'aisha.q', mobile: '971553450033', emiratesId: '784-1992-5566778-1', app: 'Self-inspector', password: null, migrated: false, udpCid: 'C-200519', personId: 'p-aisha' },
 ];
 
-export const ASSISTED_OTP = '246810';
+export const ASSISTED_OTP = '111111';
 /** The one-time code the simulated reset e-mail or SMS carries (SRS-SS-IAMAUTH 5.14). */
-export const RESET_OTP = '135790';
+export const RESET_OTP = '111111';
 /** The one-time code of the simulated second factor of a local account (FR-LOC-04). */
-export const SIGN_IN_OTP = '482915';
+export const SIGN_IN_OTP = '111111';
 /**
  * Wrong passwords allowed before the account must be reset with a one-time code (AC-23).
  * ASSUMPTION: the SRS does not fix the number; 3 is used for the simulation.
