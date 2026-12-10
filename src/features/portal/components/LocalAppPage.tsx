@@ -14,7 +14,7 @@ import '../styles/portal.scss';
 
 /**
  * Where a local (old application) account lands after sign-in: a stand-in for its own application
- * (FRS-UDP-UM V1.0 UC-15, UM-FR-031, UM-FR-064; SRS-SS-IAMAUTH FR-LOC-06). It reaches that application and its own records only; the public portal is refused.
+ * (FRS-UDP-UM V1.0 UC-15, UM-FR-031, UM-FR-064; SRS-SS-IAMAUTH FR-LOC-06). It reaches that application and its own records; acting for an establishment and SOP2/SOP3 actions need UAE PASS.
  */
 export function LocalAppPage() {
   const { t } = useI18n();
@@ -35,7 +35,7 @@ export function LocalAppPage() {
       </UiSection>
 
       <UiSection title={t('localApp.portal.title')} icon={IconName.Building}>
-        <UiInlineAlert icon={IconName.Lock}>{t(linked ? 'localApp.refused.linked' : 'localApp.portal.text', { app })}</UiInlineAlert>
+        <UiInlineAlert icon={IconName.Lock}>{t(linked ? 'localApp.notice.linked' : 'localApp.portal.text', { app })}</UiInlineAlert>
         <div className="portal-refusal__actions">
           <UiButton icon={IconName.Link} to={linked ? RoutePath.UaePass : RoutePath.LinkUaePass}>{t(linked ? 'localApp.refused.useUaePass' : 'upgrade.link.button')}</UiButton>
           <UiButton variant={UiButtonVariant.Secondary} icon={IconName.Building} to={RoutePath.Portal}>{t('localApp.portal.open')}</UiButton>

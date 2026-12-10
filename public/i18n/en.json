@@ -2649,15 +2649,18 @@
     "recordsLead": "The records you own and the records {app} relates to your account.",
     "portal": {
       "title": "The ADAFSA public portal",
-      "text": "Your {app} account does not open the public portal. Link UAE PASS to use its services.",
+      "text": "In the public portal, your {app} account shows your own records. To act for an establishment, or for a service that needs a verified UAE PASS account, link UAE PASS and sign in with it.",
       "open": "Open the public portal"
     },
+    "notice": {
+      "text": "You signed in with your {app} account: you see your own records. Acting for an establishment, or a service that needs a verified UAE PASS account, needs UAE PASS: link it, then sign in with it.",
+      "linked": "You signed in with the password of your {app} account: you see your own records. Your account is linked to UAE PASS; sign in with UAE PASS to act for an establishment or use a service that needs a verified account."
+    },
+    "reps": {
+      "text": "Representatives act for an establishment, and your {app} account does not act for one. Link UAE PASS, then sign in with it.",
+      "linked": "Representatives act for an establishment, and an {app} password sign-in does not act for one. Sign in with UAE PASS."
+    },
     "refused": {
-      "pageTitle": "Public portal",
-      "lead": "This account cannot open the public portal.",
-      "title": "Link UAE PASS to open the public portal",
-      "text": "You signed in with your {app} account. It opens {app} only. Link your UAE PASS account, then sign in with UAE PASS to use the public portal.",
-      "linked": "Your {app} account is already linked to UAE PASS, but you signed in with the password. Sign in with UAE PASS to open the public portal.",
       "useUaePass": "Sign in with UAE PASS",
       "back": "Back to {app}"
     }

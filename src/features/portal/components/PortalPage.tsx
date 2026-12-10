@@ -10,7 +10,7 @@ import { CustomerStanding } from '../enums/customer-standing.enum';
 import { useLinkedEstablishments } from '../hooks/use-linked-establishments.hook';
 import { customerStatus } from '../utils/customer-status.util';
 import { useVisibleRecords } from '../hooks/use-visible-records.hook';
-import { LocalAccountRefusal } from './LocalAccountRefusal';
+import { LocalAccountNotice } from './LocalAccountNotice';
 import { PortalIdentityCard } from './PortalIdentityCard';
 import { PortalRecords } from './PortalRecords';
 import { PortalServices } from './PortalServices';
@@ -28,13 +28,20 @@ export function PortalPage() {
   const linked = useLinkedEstablishments(person);
   const status = customerStatus(person);
   const visible = useVisibleRecords(person, actingFor);
+  const ownRecords = useVisibleRecords(person, null);
 
   if (!person) return null;
-  // FRS-UDP-UM V1.0 UC-15 / FR-LOC-06: an existing application account on its alternative route reaches only its own application.
+  // SRS-SS-IAMAUTH 5.14 (FR-LOC-06), FRS-UDP-UM V1.0 UC-15: an existing application account sees its own records, with the
+  // rights it had and no wider; acting for an establishment and SOP2/SOP3 actions need UAE PASS.
   if (status && (status.standing === CustomerStanding.Local || status.standing === CustomerStanding.LocalLinked)) {
     return (
-      <Page title={t('localApp.refused.pageTitle')} lead={t('localApp.refused.lead')} source="FRS-UDP-UM V1.0 UC-15 · UM-FR-031 · SRS-SS-IAMAUTH FR-LOC-06 · AC-21">
-        <LocalAccountRefusal status={status} />
+      <Page title={t('portal.title', { name: local(person.name) })} lead={t('portal.lead')} source="SRS-SS-IAMAUTH 5.14 FR-LOC-06 · FRS-UDP-UM V1.0 UC-15">
+        <PortalIdentityCard person={person} status={status} actingAs={t('portal.self')} />
+        <LocalAccountNotice status={status} area="records" />
+        <PortalServices status={status} establishments={0} />
+        <UiSection title={t('portal.records')} icon={IconName.Layers} lead={t('localApp.recordsLead', { app: status.app ?? '' })}>
+          <PortalRecords items={ownRecords} caption={t('portal.records')} />
+        </UiSection>
       </Page>
     );
   }

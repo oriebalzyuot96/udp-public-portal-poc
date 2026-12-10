@@ -1,3 +1,6 @@
+import { CustomerStanding } from '../enums/customer-standing.enum';
+import { customerStatus } from '../utils/customer-status.util';
+import { LocalAccountNotice } from './LocalAccountNotice';
 import { useState } from 'react';
 import { AuditKind } from '../../../core/data/enums/audit-kind.enum';
 import { AuditMode } from '../../../core/data/enums/audit-mode.enum';
@@ -57,6 +60,15 @@ export function RepresentativesPage() {
     return (
       <Page title={title} lead={t('reps.lead')} source={SOURCE}>
         <UdpAccessSuspendedAlert person={person} />
+      </Page>
+    );
+  }
+  // SRS-SS-IAMAUTH 5.14 (FR-LOC-06): a local account does not act for an establishment.
+  const status = customerStatus(person);
+  if (person && status && (status.standing === CustomerStanding.Local || status.standing === CustomerStanding.LocalLinked)) {
+    return (
+      <Page title={title} lead={t('reps.lead')} source={SOURCE}>
+        <LocalAccountNotice status={status} area="representatives" />
       </Page>
     );
   }
