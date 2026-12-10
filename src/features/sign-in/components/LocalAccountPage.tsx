@@ -205,7 +205,6 @@ export function LocalAccountPage() {
               <span className="flow-card__success" aria-hidden="true"><UiIcon name={IconName.CheckCircle} /></span>
               <h1 id="account-title" className="flow-card__title">{t('account.moved.title')}</h1>
               <p className="flow-card__lead">{t('account.moved.text', { app: result.app ?? '' })}</p>
-              <code className="flow-card__code" dir="ltr">{result.note}</code>
               <UiButton fullWidth onClick={() => finish(result)}>{t('account.moved.continue')}</UiButton>
             </div>
           )}

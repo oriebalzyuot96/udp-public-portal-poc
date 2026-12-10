@@ -90,7 +90,7 @@ module.exports = [
 ['link.refused.mismatch','This UAE PASS account does not belong to the same person as your account, so nothing was linked. Use your own UAE PASS account, or contact ADAFSA customer support if you think this is wrong.','حساب UAE PASS هذا لا يخص الشخص نفسه صاحب حسابك، لذلك لم يُربط شيء. استخدم حساب UAE PASS الخاص بك، أو تواصل مع دعم متعاملي الهيئة إن رأيت أن هذا خطأ.'],
 ['link.refused.notVerified','This UAE PASS account is a basic account. Upgrade it to a verified account in the UAE PASS app, then link again.','حساب UAE PASS هذا حساب أساسي. رقّه إلى حساب موثّق في تطبيق UAE PASS ثم أعد الربط.'],
 ['link.refused.again','Try another UAE PASS account','جرّب حساب UAE PASS آخر'],
-['link.test.lead','Aisha\'s own UAE PASS links; any other account is refused because it is another person.','حساب UAE PASS الخاص بعائشة يُربط، وأي حساب آخر يُرفض لأنه لشخص آخر.'],
+['link.test.lead','Your own UAE PASS links (Hessa’s for the Training account, Aisha’s for the Self-inspector account); any other account is refused because it is another person.','حساب UAE PASS الخاص بك يُربط (حساب حصة لحساب التدريب، وحساب عائشة لحساب الفحص الذاتي)، وأي حساب آخر يُرفض لأنه لشخص آخر.'],
 
 // ---------- Upgrade and link prompts ----------
 ['upgrade.title','Upgrade your UAE PASS account to submit','رقِّ حساب UAE PASS لتتمكن من التقديم'],

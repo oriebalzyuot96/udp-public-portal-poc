@@ -2401,7 +2401,7 @@
       "again": "Try another UAE PASS account"
     },
     "test": {
-      "lead": "Aisha's own UAE PASS links; any other account is refused because it is another person."
+      "lead": "Your own UAE PASS links (Hessa’s for the Training account, Aisha’s for the Self-inspector account); any other account is refused because it is another person."
     }
   },
   "upgrade": {
