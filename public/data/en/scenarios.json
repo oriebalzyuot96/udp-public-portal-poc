@@ -540,7 +540,7 @@
             "from": "user",
             "to": "extid",
             "kind": "check",
-            "text": "Signs in with the email and password used in the Training application."
+            "text": "Signs in with the email and password used in Learning Hub."
           },
           {
             "from": "extid",
@@ -558,7 +558,7 @@
             "from": "ias",
             "to": "bff",
             "kind": "ok",
-            "text": "Issues a token with provider = local and the trade or training services only.",
+            "text": "Issues a token with provider = local and the trade or Learning Hub services only.",
             "data": {
               "idp": "local",
               "customer_type": "trade-partner"
@@ -568,7 +568,7 @@
               "path": "/api/legacy/sign-in",
               "anonymous": true,
               "body": {
-                "email": "trainee@example.com",
+                "email": "learner@example.com",
                 "password": "Legacy#2024"
               }
             }
@@ -593,7 +593,7 @@
               "path": "/api/legacy/sign-in",
               "anonymous": true,
               "body": {
-                "email": "inspector.self@example.com",
+                "email": "farm.owner@example.com",
                 "password": "anything"
               }
             }
@@ -614,7 +614,7 @@
       },
       {
         "id": "supplier",
-        "label": "Supplier dashboard user",
+        "label": "Smart Subsidy Feed supplier",
         "outcome": {
           "tone": "info",
           "text": "A local account’s owner set is its udp_cid plus the supplier record migrated with it; another supplier’s record answers not found (AS-APP-06, AS-AC-20)."
@@ -624,10 +624,10 @@
             "from": "user",
             "to": "extid",
             "kind": "ok",
-            "text": "A supplier signs in with the local account of the Supplier dashboard.",
+            "text": "A supplier signs in with the company’s local account of Smart Subsidy Feed.",
             "data": {
-              "udp_apps": "supplier-dashboard",
-              "role": "Supplier User v1"
+              "udp_apps": "smart-subsidy-feed",
+              "role": "Smart Subsidy Feed Supplier v1"
             }
           },
           {

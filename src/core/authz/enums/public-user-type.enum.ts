@@ -13,6 +13,6 @@ export enum PublicUserType {
   Basic = '4',
   /** Foreign trade partner on an approved local account (UT-09). */
   TradePartner = '5',
-  /** An existing user of a legacy ADAFSA public application on a local account (5.14, customer_type = app_user). */
+  /** An existing user of a legacy ADAFSA public application on a local account (FRS-UDP-UM V1.0 section 3, customer_type = app_user). */
   AppUser = '6',
 }

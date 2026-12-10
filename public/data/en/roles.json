@@ -365,24 +365,24 @@
     ]
   },
   {
-    "id": "r-app-training",
+    "id": "r-app-learning-hub",
     "domain": "platform",
-    "name": "Training Learner",
+    "name": "Learning Hub Learner",
     "version": 1,
     "status": "published",
     "population": "customer",
     "tasks": [],
     "extra": [
-      "platform:training-app:use",
+      "platform:learning-hub-app:use",
       "platform:reference:read"
     ],
     "createdBy": "p-noura",
-    "summary": "Uses the Training application: courses, enrolments and certificates.",
+    "summary": "Uses Learning Hub (ONTP): training, exam and certificate for food handlers and workers of establishments. The training gives no right to act for an establishment.",
     "scopeTypes": [],
     "owner": "p-noura",
     "reasons": [
       {
-        "permission": "platform:training-app:use",
+        "permission": "platform:learning-hub-app:use",
         "note": "The application’s own permission; the role is built from it and approved by the owner of each domain whose permissions it holds (AS-APP-01). Name proposed."
       },
       {
@@ -395,24 +395,24 @@
     ]
   },
   {
-    "id": "r-app-supplier",
+    "id": "r-app-subsidy-feed",
     "domain": "platform",
-    "name": "Supplier User",
+    "name": "Smart Subsidy Feed Supplier",
     "version": 1,
     "status": "published",
     "population": "customer",
     "tasks": [],
     "extra": [
-      "platform:supplier-app:use",
+      "platform:subsidy-feed-app:use",
       "platform:reference:read"
     ],
     "createdBy": "p-noura",
-    "summary": "Uses the Supplier dashboard for the supplier record migrated with the account.",
+    "summary": "Uses the Smart Subsidy Feed supplier portal for the supplier record migrated with the account.",
     "scopeTypes": [],
     "owner": "p-noura",
     "reasons": [
       {
-        "permission": "platform:supplier-app:use",
+        "permission": "platform:subsidy-feed-app:use",
         "note": "The application’s own permission; the role is built from it and approved by the owner of each domain whose permissions it holds (AS-APP-01). Name proposed."
       },
       {
@@ -425,24 +425,24 @@
     ]
   },
   {
-    "id": "r-app-self-inspector",
+    "id": "r-app-cfms",
     "domain": "platform",
-    "name": "Self-Inspector",
+    "name": "CFMS User",
     "version": 1,
     "status": "published",
     "population": "customer",
     "tasks": [],
     "extra": [
-      "platform:self-inspection-app:use",
+      "platform:cfms-app:use",
       "platform:reference:read"
     ],
     "createdBy": "p-noura",
-    "summary": "Uses the Self-inspection application to record their own farm’s checks.",
+    "summary": "Uses the Complex Feed Management System (CFMS) as a farm owner or main supplier. Account types are still to be confirmed.",
     "scopeTypes": [],
     "owner": "p-noura",
     "reasons": [
       {
-        "permission": "platform:self-inspection-app:use",
+        "permission": "platform:cfms-app:use",
         "note": "The application’s own permission; the role is built from it and approved by the owner of each domain whose permissions it holds (AS-APP-01). Name proposed."
       },
       {
@@ -455,24 +455,24 @@
     ]
   },
   {
-    "id": "r-app-scime",
+    "id": "r-app-zadna",
     "domain": "platform",
-    "name": "SCIME User",
+    "name": "ZADNA Rating User",
     "version": 1,
     "status": "published",
     "population": "customer",
     "tasks": [],
     "extra": [
-      "platform:scime-app:use",
+      "platform:zadna-app:use",
       "platform:reference:read"
     ],
     "createdBy": "p-noura",
-    "summary": "Uses the SCIME application.",
+    "summary": "Sends inquiries and feedback in ZADNA Rating with an account.",
     "scopeTypes": [],
     "owner": "p-noura",
     "reasons": [
       {
-        "permission": "platform:scime-app:use",
+        "permission": "platform:zadna-app:use",
         "note": "The application’s own permission; the role is built from it and approved by the owner of each domain whose permissions it holds (AS-APP-01). Name proposed."
       },
       {

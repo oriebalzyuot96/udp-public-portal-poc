@@ -512,8 +512,8 @@
   {
     "id": "CR-1051",
     "kind": "portal-group",
-    "subjectId": "supplier-dashboard|lic:permit:submit",
-    "title": "لوحة الموردين: إضافة «تقديم طلب تصريح»",
+    "subjectId": "smart-subsidy-feed|lic:permit:submit",
+    "title": "منصة موردي الأعلاف المدعومة: إضافة «تقديم طلب تصريح»",
     "domain": "platform",
     "submittedBy": "p-noura",
     "submittedAt": "2026-12-06T09:30:00Z",
@@ -521,7 +521,7 @@
     "status": "waiting",
     "decidedBy": null,
     "changes": [
-      "يُضاف إدخال خارجي إلى مجموعة لوحة الموردين"
+      "يُضاف إدخال خارجي إلى مجموعة منصة موردي الأعلاف المدعومة"
     ],
     "steps": [
       {
@@ -535,7 +535,7 @@
     "diff": [
       {
         "change": "added",
-        "text": "الإجراء lic:permit:submit على لوحة الموردين الخارجية"
+        "text": "الإجراء lic:permit:submit على منصة موردي الأعلاف المدعومة الخارجية"
       }
     ],
     "checks": [],

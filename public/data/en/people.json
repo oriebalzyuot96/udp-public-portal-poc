@@ -316,12 +316,12 @@
     "externalTypeId": "2",
     "provider": "local-account",
     "assurance": "LOCAL",
-    "title": "Training application user",
+    "title": "Learning Hub user",
     "orgUnit": null,
     "region": null,
     "customerType": null,
     "platformRoles": [
-      "r-app-training"
+      "r-app-learning-hub"
     ],
     "oid": "oid:f20c",
     "udpCid": "C-200311",
@@ -335,12 +335,12 @@
     "externalTypeId": "2",
     "provider": "local-account",
     "assurance": "LOCAL",
-    "title": "Supplier dashboard user",
+    "title": "Smart Subsidy Feed supplier",
     "orgUnit": null,
     "region": null,
     "customerType": null,
     "platformRoles": [
-      "r-app-supplier"
+      "r-app-subsidy-feed"
     ],
     "oid": "oid:f377",
     "udpCid": "C-200412",
@@ -354,12 +354,12 @@
     "externalTypeId": "2",
     "provider": "local-account",
     "assurance": "LOCAL",
-    "title": "Self-inspector user",
+    "title": "CFMS farm owner",
     "orgUnit": null,
     "region": null,
     "customerType": null,
     "platformRoles": [
-      "r-app-self-inspector"
+      "r-app-cfms"
     ],
     "oid": "oid:f4a9",
     "udpCid": "C-200519",

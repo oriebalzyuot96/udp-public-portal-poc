@@ -238,10 +238,10 @@
     "shareable": true
   },
   {
-    "key": "platform:training-app:use",
+    "key": "platform:learning-hub-app:use",
     "resource": "platform:application",
     "action": "use",
-    "name": "استخدام تطبيق التدريب",
+    "name": "استخدام Learning Hub (منصة التدريب)",
     "sensitivity": "low",
     "exposure": [
       "external"
@@ -249,10 +249,10 @@
     "shareable": false
   },
   {
-    "key": "platform:supplier-app:use",
+    "key": "platform:subsidy-feed-app:use",
     "resource": "platform:application",
     "action": "use",
-    "name": "استخدام لوحة الموردين",
+    "name": "استخدام منصة موردي الأعلاف المدعومة (Smart Subsidy Feed)",
     "sensitivity": "low",
     "exposure": [
       "external"
@@ -260,10 +260,10 @@
     "shareable": false
   },
   {
-    "key": "platform:self-inspection-app:use",
+    "key": "platform:cfms-app:use",
     "resource": "platform:application",
     "action": "use",
-    "name": "استخدام تطبيق الفحص الذاتي",
+    "name": "استخدام نظام إدارة الأعلاف المركبة (CFMS)",
     "sensitivity": "low",
     "exposure": [
       "external"
@@ -271,10 +271,10 @@
     "shareable": false
   },
   {
-    "key": "platform:scime-app:use",
+    "key": "platform:zadna-app:use",
     "resource": "platform:application",
     "action": "use",
-    "name": "استخدام تطبيق SCIME",
+    "name": "استخدام ZADNA Rating (تقييم زادنا) بحساب",
     "sensitivity": "low",
     "exposure": [
       "external"

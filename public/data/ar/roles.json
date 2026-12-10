@@ -365,24 +365,24 @@
     ]
   },
   {
-    "id": "r-app-training",
+    "id": "r-app-learning-hub",
     "domain": "platform",
-    "name": "متدرب",
+    "name": "متعلّم في Learning Hub",
     "version": 1,
     "status": "published",
     "population": "customer",
     "tasks": [],
     "extra": [
-      "platform:training-app:use",
+      "platform:learning-hub-app:use",
       "platform:reference:read"
     ],
     "createdBy": "p-noura",
-    "summary": "يستخدم تطبيق التدريب: الدورات والتسجيل والشهادات.",
+    "summary": "يستخدم Learning Hub (منصة التدريب): التدريب والاختبار والشهادة لمتداولي الأغذية والعاملين في المنشآت. ولا يمنح التدريب حق التصرف عن منشأة.",
     "scopeTypes": [],
     "owner": "p-noura",
     "reasons": [
       {
-        "permission": "platform:training-app:use",
+        "permission": "platform:learning-hub-app:use",
         "note": "صلاحية التطبيق نفسه؛ يُبنى الدور منها ويعتمده مالك كل نطاق يحمل الدور صلاحياته (AS-APP-01). الاسم مقترح."
       },
       {
@@ -395,24 +395,24 @@
     ]
   },
   {
-    "id": "r-app-supplier",
+    "id": "r-app-subsidy-feed",
     "domain": "platform",
-    "name": "مستخدم مورّد",
+    "name": "مورّد في منصة الأعلاف المدعومة",
     "version": 1,
     "status": "published",
     "population": "customer",
     "tasks": [],
     "extra": [
-      "platform:supplier-app:use",
+      "platform:subsidy-feed-app:use",
       "platform:reference:read"
     ],
     "createdBy": "p-noura",
-    "summary": "يستخدم لوحة الموردين لسجل المورّد المرحّل مع الحساب.",
+    "summary": "يستخدم منصة موردي الأعلاف المدعومة (Smart Subsidy Feed) لسجل المورّد المرحّل مع الحساب.",
     "scopeTypes": [],
     "owner": "p-noura",
     "reasons": [
       {
-        "permission": "platform:supplier-app:use",
+        "permission": "platform:subsidy-feed-app:use",
         "note": "صلاحية التطبيق نفسه؛ يُبنى الدور منها ويعتمده مالك كل نطاق يحمل الدور صلاحياته (AS-APP-01). الاسم مقترح."
       },
       {
@@ -425,24 +425,24 @@
     ]
   },
   {
-    "id": "r-app-self-inspector",
+    "id": "r-app-cfms",
     "domain": "platform",
-    "name": "فاحص ذاتي",
+    "name": "مستخدم CFMS",
     "version": 1,
     "status": "published",
     "population": "customer",
     "tasks": [],
     "extra": [
-      "platform:self-inspection-app:use",
+      "platform:cfms-app:use",
       "platform:reference:read"
     ],
     "createdBy": "p-noura",
-    "summary": "يستخدم تطبيق الفحص الذاتي لتسجيل فحوص مزرعته.",
+    "summary": "يستخدم نظام إدارة الأعلاف المركبة (CFMS) بصفته مالك مزرعة أو مورّدًا رئيسيًا. ولم تُؤكَّد أنواع الحسابات بعد.",
     "scopeTypes": [],
     "owner": "p-noura",
     "reasons": [
       {
-        "permission": "platform:self-inspection-app:use",
+        "permission": "platform:cfms-app:use",
         "note": "صلاحية التطبيق نفسه؛ يُبنى الدور منها ويعتمده مالك كل نطاق يحمل الدور صلاحياته (AS-APP-01). الاسم مقترح."
       },
       {
@@ -455,24 +455,24 @@
     ]
   },
   {
-    "id": "r-app-scime",
+    "id": "r-app-zadna",
     "domain": "platform",
-    "name": "مستخدم SCIME",
+    "name": "مستخدم تقييم زادنا",
     "version": 1,
     "status": "published",
     "population": "customer",
     "tasks": [],
     "extra": [
-      "platform:scime-app:use",
+      "platform:zadna-app:use",
       "platform:reference:read"
     ],
     "createdBy": "p-noura",
-    "summary": "يستخدم تطبيق SCIME.",
+    "summary": "يرسل الاستفسارات والملاحظات في ZADNA Rating (تقييم زادنا) بحساب.",
     "scopeTypes": [],
     "owner": "p-noura",
     "reasons": [
       {
-        "permission": "platform:scime-app:use",
+        "permission": "platform:zadna-app:use",
         "note": "صلاحية التطبيق نفسه؛ يُبنى الدور منها ويعتمده مالك كل نطاق يحمل الدور صلاحياته (AS-APP-01). الاسم مقترح."
       },
       {

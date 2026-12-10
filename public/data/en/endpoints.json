@@ -83,9 +83,9 @@
     "anonymous": true,
     "srs": "SRS-SS-IAMAUTH 5.14",
     "title": "Legacy account first sign-in",
-    "note": "The password moves at first sign-in. Try inspector.self@example.com for the reset case.",
+    "note": "The password moves at first sign-in. Try farm.owner@example.com for the reset case.",
     "body": {
-      "email": "trainee@example.com",
+      "email": "learner@example.com",
       "password": "Legacy#2024"
     }
   },

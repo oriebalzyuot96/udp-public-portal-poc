@@ -540,7 +540,7 @@
             "from": "user",
             "to": "extid",
             "kind": "check",
-            "text": "يدخل بالبريد وكلمة المرور المستخدمَين في تطبيق التدريب."
+            "text": "يدخل بالبريد وكلمة المرور المستخدمَين في Learning Hub (منصة التدريب)."
           },
           {
             "from": "extid",
@@ -558,7 +558,7 @@
             "from": "ias",
             "to": "bff",
             "kind": "ok",
-            "text": "يُصدر رمزًا بمزوّد محلي، مع خدمات التجارة أو التدريب فقط.",
+            "text": "يُصدر رمزًا بمزوّد محلي، مع خدمات التجارة أو Learning Hub فقط.",
             "data": {
               "idp": "local",
               "customer_type": "trade-partner"
@@ -568,7 +568,7 @@
               "path": "/api/legacy/sign-in",
               "anonymous": true,
               "body": {
-                "email": "trainee@example.com",
+                "email": "learner@example.com",
                 "password": "Legacy#2024"
               }
             }
@@ -593,7 +593,7 @@
               "path": "/api/legacy/sign-in",
               "anonymous": true,
               "body": {
-                "email": "inspector.self@example.com",
+                "email": "farm.owner@example.com",
                 "password": "anything"
               }
             }
@@ -614,7 +614,7 @@
       },
       {
         "id": "supplier",
-        "label": "مستخدم لوحة الموردين",
+        "label": "مورّد في منصة موردي الأعلاف المدعومة",
         "outcome": {
           "tone": "info",
           "text": "مجموعة مالك الحساب المحلي هي udp_cid مع سجل المورّد المرحّل معه، وسجل مورّد آخر يُجاب بغير موجود (AS-APP-06، AS-AC-20)."
@@ -624,10 +624,10 @@
             "from": "user",
             "to": "extid",
             "kind": "ok",
-            "text": "يدخل مورّد بالحساب المحلي للوحة الموردين.",
+            "text": "يدخل مورّد بالحساب المحلي لشركته في منصة موردي الأعلاف المدعومة.",
             "data": {
-              "udp_apps": "supplier-dashboard",
-              "role": "Supplier User v1"
+              "udp_apps": "smart-subsidy-feed",
+              "role": "Smart Subsidy Feed Supplier v1"
             }
           },
           {

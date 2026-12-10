@@ -512,8 +512,8 @@
   {
     "id": "CR-1051",
     "kind": "portal-group",
-    "subjectId": "supplier-dashboard|lic:permit:submit",
-    "title": "Supplier dashboard: add “Submit a permit”",
+    "subjectId": "smart-subsidy-feed|lic:permit:submit",
+    "title": "Smart Subsidy Feed: add “Submit a permit”",
     "domain": "platform",
     "submittedBy": "p-noura",
     "submittedAt": "2026-12-06T09:30:00Z",
@@ -521,7 +521,7 @@
     "status": "waiting",
     "decidedBy": null,
     "changes": [
-      "An external entry is added to the supplier dashboard group"
+      "An external entry is added to the Smart Subsidy Feed group"
     ],
     "steps": [
       {
@@ -535,7 +535,7 @@
     "diff": [
       {
         "change": "added",
-        "text": "Action lic:permit:submit on the external supplier dashboard"
+        "text": "Action lic:permit:submit on the external Smart Subsidy Feed supplier portal"
       }
     ],
     "checks": [],

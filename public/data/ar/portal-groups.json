@@ -16,13 +16,13 @@
       "external": false
     },
     {
-      "id": "training-app",
-      "name": "تطبيق التدريب",
+      "id": "learning-hub",
+      "name": "Learning Hub (منصة التدريب)",
       "external": false
     },
     {
-      "id": "supplier-dashboard",
-      "name": "لوحة الموردين",
+      "id": "smart-subsidy-feed",
+      "name": "منصة موردي الأعلاف المدعومة (Smart Subsidy Feed)",
       "external": true
     },
     {
@@ -243,35 +243,35 @@
       "requestedAt": null
     },
     {
-      "portal": "training-app",
+      "portal": "learning-hub",
       "permission": "ah:farm:read",
       "pending": false,
       "requestedBy": null,
       "requestedAt": null
     },
     {
-      "portal": "training-app",
+      "portal": "learning-hub",
       "permission": "ah:vaccination:read",
       "pending": false,
       "requestedBy": null,
       "requestedAt": null
     },
     {
-      "portal": "training-app",
+      "portal": "learning-hub",
       "permission": "ins:inspection:read",
       "pending": false,
       "requestedBy": null,
       "requestedAt": null
     },
     {
-      "portal": "supplier-dashboard",
+      "portal": "smart-subsidy-feed",
       "permission": "lic:permit:read",
       "pending": false,
       "requestedBy": null,
       "requestedAt": null
     },
     {
-      "portal": "supplier-dashboard",
+      "portal": "smart-subsidy-feed",
       "permission": "lic:permit:submit",
       "pending": true,
       "requestedBy": "p-noura",

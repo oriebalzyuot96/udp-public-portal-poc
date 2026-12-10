@@ -16,9 +16,9 @@ export const OBO_ALLOWED: Record<string, Record<string, string[]>> = {
 };
 
 export const LEGACY_ACCOUNTS: LegacyAccount[] = [
-  { email: 'trainee@example.com', username: 'hessa.s', mobile: '971551230011', emiratesId: '784-1995-2233441-7', app: 'Training', password: 'Legacy#2024', migrated: false, udpCid: 'C-200311', personId: 'p-hessa' },
-  { email: 'supplier@example.com', username: 'iqbal.supplies', mobile: '971552340022', emiratesId: null, app: 'Supplier dashboard', password: 'Supplier#2023', migrated: false, udpCid: 'C-200412', personId: 'p-iqbal' },
-  { email: 'inspector.self@example.com', username: 'aisha.q', mobile: '971553450033', emiratesId: '784-1992-5566778-1', app: 'Self-inspector', password: null, migrated: false, udpCid: 'C-200519', personId: 'p-aisha' },
+  { email: 'learner@example.com', username: 'hessa.s', mobile: '971551230011', emiratesId: '784-1995-2233441-7', app: 'Learning Hub', password: 'Legacy#2024', migrated: false, udpCid: 'C-200311', personId: 'p-hessa' },
+  { email: 'supplier@example.com', username: 'iqbal.supplies', mobile: '971552340022', emiratesId: null, app: 'Smart Subsidy Feed', password: 'Supplier#2023', migrated: false, udpCid: 'C-200412', personId: 'p-iqbal' },
+  { email: 'farm.owner@example.com', username: 'aisha.q', mobile: '971553450033', emiratesId: '784-1992-5566778-1', app: 'CFMS', password: null, migrated: false, udpCid: 'C-200519', personId: 'p-aisha' },
 ];
 
 export const ASSISTED_OTP = '111111';

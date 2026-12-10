@@ -1,4 +1,4 @@
-/** An account in one of the four legacy public applications (SRS-SS-IAMAUTH 5.14). */
+/** An account in one of the four existing public applications (FRS-UDP-UM V1.0 section 3, application table, UM-OP-26). */
 export interface LegacyAccount {
   email: string;
   app: string;

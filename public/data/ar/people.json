@@ -316,12 +316,12 @@
     "externalTypeId": "2",
     "provider": "local-account",
     "assurance": "LOCAL",
-    "title": "مستخدمة تطبيق التدريب",
+    "title": "مستخدمة Learning Hub (منصة التدريب)",
     "orgUnit": null,
     "region": null,
     "customerType": null,
     "platformRoles": [
-      "r-app-training"
+      "r-app-learning-hub"
     ],
     "oid": "oid:f20c",
     "udpCid": "C-200311",
@@ -335,12 +335,12 @@
     "externalTypeId": "2",
     "provider": "local-account",
     "assurance": "LOCAL",
-    "title": "مستخدم لوحة الموردين",
+    "title": "مورّد في منصة موردي الأعلاف المدعومة",
     "orgUnit": null,
     "region": null,
     "customerType": null,
     "platformRoles": [
-      "r-app-supplier"
+      "r-app-subsidy-feed"
     ],
     "oid": "oid:f377",
     "udpCid": "C-200412",
@@ -354,12 +354,12 @@
     "externalTypeId": "2",
     "provider": "local-account",
     "assurance": "LOCAL",
-    "title": "مستخدمة الفحص الذاتي",
+    "title": "مالكة مزرعة في نظام إدارة الأعلاف المركبة (CFMS)",
     "orgUnit": null,
     "region": null,
     "customerType": null,
     "platformRoles": [
-      "r-app-self-inspector"
+      "r-app-cfms"
     ],
     "oid": "oid:f4a9",
     "udpCid": "C-200519",

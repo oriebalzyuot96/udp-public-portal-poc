@@ -83,9 +83,9 @@
     "anonymous": true,
     "srs": "SRS-SS-IAMAUTH 5.14",
     "title": "أول دخول بحساب قديم",
-    "note": "تنتقل كلمة المرور عند أول دخول. جرّب inspector.self@example.com لحالة إعادة التعيين.",
+    "note": "تنتقل كلمة المرور عند أول دخول. جرّب farm.owner@example.com لحالة إعادة التعيين.",
     "body": {
-      "email": "trainee@example.com",
+      "email": "learner@example.com",
       "password": "Legacy#2024"
     }
   },

@@ -309,7 +309,7 @@
     "uaePass": "Sign in with UAE PASS",
     "noUaePass": "No UAE PASS yet? Create one in the UAE PASS app.",
     "or": "or",
-    "legacyQuestion": "Did you use the Training, Supplier dashboard, Self-inspector or SCIME application before?",
+    "legacyQuestion": "Did you use Learning Hub, Smart Subsidy Feed, CFMS or ZADNA Rating before?",
     "legacyButton": "Sign in with email and password",
     "error": {
       "cancelled": "The sign-in was cancelled in UAE PASS. Nothing was saved. You can try again.",
@@ -406,7 +406,7 @@
   "account": {
     "back": "Back to sign-in choices",
     "title": "Sign in with your existing account",
-    "lead": "Use the details of your Training, Supplier dashboard, Self-inspector or SCIME account.",
+    "lead": "Use the details of your Learning Hub, Smart Subsidy Feed, CFMS or ZADNA Rating account.",
     "email": "Email",
     "password": "Password",
     "showPassword": "Show password",
@@ -2373,7 +2373,7 @@
     },
     "local": {
       "text": "Linking needs both identities in the same session. Start by signing in with your existing account.",
-      "notLocal": "You are signed in with UAE PASS. Linking is for accounts of the Training, Supplier dashboard, Self-inspector and SCIME applications: sign out, then sign in with that account.",
+      "notLocal": "You are signed in with UAE PASS. Linking is for accounts of Learning Hub, Smart Subsidy Feed, CFMS and ZADNA Rating: sign out, then sign in with that account.",
       "signIn": "Sign in with my existing account"
     },
     "identify": {
@@ -2403,7 +2403,7 @@
       "again": "Try another UAE PASS account"
     },
     "test": {
-      "lead": "Your own UAE PASS links (Hessa’s for the Training account, Aisha’s for the Self-inspector account); any other account is refused because it is another person."
+      "lead": "Your own UAE PASS links (Hessa’s for the Learning Hub account, Aisha’s for the CFMS account); any other account is refused because it is another person."
     }
   },
   "upgrade": {
@@ -2622,10 +2622,10 @@
     "why": "Where does this come from?",
     "flow": {
       "default": "A simulated sign-in step. In the real system this page belongs to the identity platform, not to the app.",
-      "customer": "Every member of the public signs in with UAE PASS. Only people who already had an account in one of the four older ADAFSA applications use email and password, until they link UAE PASS (SRS-SS-IAMAUTH 4.4, 5.14).",
+      "customer": "Every member of the public signs in with UAE PASS. Only people who already had an account in one of the four older ADAFSA applications use email and password, until they link UAE PASS (SRS-SS-IAMAUTH 4.4; FRS-UDP-UM V1.0 section 3).",
       "forgot": "Reset for an old application account only: a one-time code to the registered email or mobile, then a new password. UAE PASS and staff passwords are never reset here (FR-LOC-04).",
       "link": "Linking your old account to UAE PASS keeps one identity and your application membership. After linking, your level follows the method you sign in with (FR-LOC-06, FR-LOC-07).",
-      "local": "For users of the Training, Supplier dashboard, Self-inspector or SCIME applications: username, email or mobile, password and a one-time code. Repeated failures lock the account for a while (FR-LOC-01 to FR-LOC-05).",
+      "local": "For users of Learning Hub, Smart Subsidy Feed, CFMS or ZADNA Rating: username, email or mobile, password and a one-time code. Repeated failures lock the account for a while (FR-LOC-01 to FR-LOC-05).",
       "tamm": "TAMM is a channel, not an identity provider. Arriving from TAMM, you are still signed in with UAE PASS; no TAMM token is used. This pattern is a proposal that needs an ADAFSA–TAMM agreement (DR-06).",
       "uaePass": "A simulation of UAE PASS: type your Emirates ID, email or mobile, tap the matching number on your phone and agree to share your data. Back at ADAFSA you are classified from the verified data (SRS-SS-IAMAUTH 5.3, FR-CU-02)."
     }
