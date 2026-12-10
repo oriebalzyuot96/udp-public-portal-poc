@@ -4,8 +4,6 @@ import { useI18n } from '../../../core/i18n/providers/I18nProvider';
 import { useSession } from '../../../core/session/providers/SessionProvider';
 import { Page } from '../../layout/components/Page';
 import { IconName, UiButton, UiButtonVariant, UiEmptyState, UiInlineAlert, UiSection, UiTone } from '../../../shared/ui';
-import { SignInChannel } from '../../sign-in/enums/sign-in-channel.enum';
-import { signInMemory } from '../../sign-in/services/sign-in-memory.service';
 import { CustomerStanding } from '../enums/customer-standing.enum';
 import { useLinkedEstablishments } from '../hooks/use-linked-establishments.hook';
 import { customerStatus } from '../utils/customer-status.util';
@@ -79,8 +77,6 @@ export function PortalPage() {
           ) : undefined}
         />
       )}
-
-      {signInMemory.sessionOf(person.id)?.channel === SignInChannel.Tamm && <UiInlineAlert icon={IconName.Link}>{t('portal.fromTamm')}</UiInlineAlert>}
 
       {actingFor && !linked.some((l) => l.establishment.id === actingFor) && (
         <UiInlineAlert tone={UiTone.Warning}>{t('portal.delegationEnded')}</UiInlineAlert>

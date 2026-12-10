@@ -3,5 +3,4 @@ export enum Audience {
   Udp = 'api://udp',
   Permits = 'api://permits',
   Fees = 'api://fees',
-  Graph = 'api://tamm',
 }

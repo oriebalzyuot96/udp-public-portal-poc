@@ -6,7 +6,6 @@ export enum RoutePath {
   SignIn = '/',
   CustomerSignIn = '/sign-in/customer',
   UaePass = '/sign-in/uae-pass',
-  FromTamm = '/sign-in/tamm',
   LocalAccount = '/sign-in/account',
   ForgotPassword = '/sign-in/account/forgot',
   LinkUaePass = '/sign-in/link-uae-pass',

@@ -3,7 +3,7 @@ import { useI18n } from '../../../core/i18n/providers/I18nProvider';
 import type { UaePassButtonProps } from '../interfaces/uae-pass-button-props.interface';
 import '../styles/uae-pass.scss';
 
-/** "Sign in with UAE PASS": white, dark outline, the coloured fingerprint on the reading end (as on TAMM). */
+/** "Sign in with UAE PASS": white, dark outline, the coloured fingerprint on the reading end. */
 export function UaePassButton({ to }: UaePassButtonProps) {
   const { t } = useI18n();
   return (

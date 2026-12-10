@@ -51,25 +51,10 @@ export function CustomerSignInPage() {
               </span>
             </li>
             <li className="flow-guide__item">
-              <span className="flow-guide__icon" aria-hidden="true"><UiIcon name={IconName.Link} /></span>
-              <span className="flow-guide__text">
-                <strong>{t('tamm.entry')}</strong>
-                <span>{t('tamm.entryText')}</span>
-                <UiButton variant={UiButtonVariant.Secondary} icon={IconName.ArrowEnd} to={RoutePath.FromTamm}>{t('tamm.entryButton')}</UiButton>
-              </span>
-            </li>
-            <li className="flow-guide__item">
               <span className="flow-guide__icon" aria-hidden="true"><UiIcon name={IconName.Key} /></span>
               <span className="flow-guide__text">
                 <strong>{t('customer.which.legacy')}</strong>
                 <span>{t('customer.which.legacyText')}</span>
-              </span>
-            </li>
-            <li className="flow-guide__item">
-              <span className="flow-guide__icon" aria-hidden="true"><UiIcon name={IconName.Building} /></span>
-              <span className="flow-guide__text">
-                <strong>{t('customer.which.staff')}</strong>
-                <span>{t('customer.which.staffText')}</span>
               </span>
             </li>
           </ol>

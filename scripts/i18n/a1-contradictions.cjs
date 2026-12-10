@@ -4,7 +4,7 @@ module.exports = [
 ['aid.reviewer','Reviewer aid: not a screen of the system','أداة للمراجع: ليست شاشة في النظام'],
 ['aid.sample','Sample: the documents name no such service','عيّنة: لا تذكر الوثائق هذه الخدمة'],
 ['aid.testOnly','For testing only: the test accounts below let a reviewer skip the sign-in steps','للاختبار فقط: الحسابات التجريبية أدناه تتيح للمراجع تخطي خطوات الدخول'],
-['aid.proposal','Proposal: waits for an ADAFSA–TAMM agreement','مقترح: بانتظار اتفاق الهيئة وTAMM'],
+['aid.proposal','Proposal: waits for an ADAFSA decision','مقترح: بانتظار قرار الهيئة'],
 ['aid.enhancement','Prototype extra: the FRS asks only for language and display preferences','إضافة في النموذج: لا تطلب FRS إلا تفضيلات اللغة والعرض'],
 ['aid.demo','Demonstration: nothing is written to the system','عرض توضيحي: لا يُكتب شيء في النظام'],
 ['localApp.title','{app}','{app}'],

@@ -14,7 +14,6 @@ export const ROUTES: AppRoute[] = [
   { path: RoutePath.CustomerSignIn, area: RouteArea.Public, bare: true, page: page(() => import('../../../features/sign-in/components/CustomerSignInPage'), 'CustomerSignInPage') },
   { path: RoutePath.UaePass, area: RouteArea.Public, bare: true, page: page(() => import('../../../features/sign-in/components/UaePassPage'), 'UaePassPage') },
   { path: RoutePath.ForgotPassword, area: RouteArea.Public, bare: true, page: page(() => import('../../../features/sign-in/components/ForgotPasswordPage'), 'ForgotPasswordPage') },
-  { path: RoutePath.FromTamm, area: RouteArea.Public, bare: true, page: page(() => import('../../../features/sign-in/components/TammHandoverPage'), 'TammHandoverPage') },
   { path: RoutePath.LinkUaePass, area: RouteArea.Public, bare: true, page: page(() => import('../../../features/sign-in/components/LinkUaePassPage'), 'LinkUaePassPage') },
   { path: RoutePath.PublicZadna, area: RouteArea.Public, page: page(() => import('../../../features/public-ops/components/ZadnaPublicPage'), 'ZadnaPublicPage') },
   { path: RoutePath.LocalAccount, area: RouteArea.Public, bare: true, page: page(() => import('../../../features/sign-in/components/LocalAccountPage'), 'LocalAccountPage') },

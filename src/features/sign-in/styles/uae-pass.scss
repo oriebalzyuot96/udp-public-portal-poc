@@ -6,7 +6,7 @@ $uae-ink: #454f63;
 $uae-green: #00ac75;
 $uae-line: #00a36a;
 
-// ---------- The "Sign in with UAE PASS" button (relying party side, as on TAMM) ----------
+// ---------- The "Sign in with UAE PASS" button (relying party side) ----------
 
 .uae-btn {
   @include flex-center;
@@ -292,30 +292,6 @@ $uae-line: #00a36a;
   .phone__app {
     color: #0b5d3b;
     background: color-mix(in srgb, #{$uae-green} 12%, #ffffff);
-  }
-
-  .return-steps {
-    color: #212529;
-
-    &__item {
-      background: #ffffff;
-      border-color: #dde1e8;
-    }
-
-    &__item.is-running {
-      background: #ecfaf4;
-      border-color: $uae-green;
-    }
-
-    &__icon,
-    &__detail {
-      color: $uae-grey;
-    }
-
-    &__item.is-running &__icon,
-    &__item.is-done &__icon {
-      color: $uae-green;
-    }
   }
 
   .test-accounts {

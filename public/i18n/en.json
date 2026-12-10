@@ -320,9 +320,7 @@
       "new": "New or returning customer: UAE PASS",
       "newText": "Citizens, residents and visitors all use UAE PASS. Your customer type comes from your verified data, never from a form.",
       "legacy": "Account from an old application: email and password",
-      "legacyText": "Only for accounts that already exist, and only during the transition. The identity service checks your password; UDP services never receive it. New accounts are not created here.",
-      "staff": "ADAFSA staff: DGE Entra ID",
-      "staffText": "Staff sign in with their government account and MFA, not on this page."
+      "legacyText": "Only for accounts that already exist, and only during the transition. The identity service checks your password; UDP services never receive it. New accounts are not created here."
     }
   },
   "uaePass": {
@@ -1543,7 +1541,6 @@
       "establishmentCount": "You are linked to {count} establishments.",
       "actFor": "Choose establishment"
     },
-    "fromTamm": "You came from TAMM. You are signed in with UAE PASS: TAMM only brought you here.",
     "id": {
       "actingAs": "acting as: {who}",
       "signedIn": "Signed in",
@@ -2576,44 +2573,6 @@
     "confirmPassword": "Type the new password again",
     "otp": "6-digit code"
   },
-  "tamm": {
-    "title": "Coming from TAMM",
-    "back": "Back to customer sign-in",
-    "entry": "Coming from TAMM?",
-    "entryText": "You already signed in to UAE PASS on TAMM. See what happens when TAMM sends you to an ADAFSA service.",
-    "entryButton": "Arrive from TAMM",
-    "lead": "On TAMM you already signed in with UAE PASS. When you open an ADAFSA service there, TAMM sends you to UDP. UAE PASS recognises the session you already have, so you are not asked to approve again. UDP then classifies you exactly as for any UAE PASS sign-in.",
-    "pathLabel": "The way from TAMM to UDP",
-    "path": {
-      "tamm": "The channel: sends you on. It does not sign you in.",
-      "uaePass": "The identity: your existing session is reused (single sign-on).",
-      "udp": "Classifies you and opens your session with your own permissions."
-    },
-    "pick": {
-      "title": "Who is signed in on TAMM? (test data)",
-      "lead": "Pick the UAE PASS account that is already signed in on TAMM."
-    },
-    "real": "The real TAMM sign-in page (outside this POC):",
-    "return": {
-      "lead": "{name} arrived from TAMM. Each step is shown as it happens.",
-      "handover": "TAMM hands you over to UDP (a link, no token)",
-      "sso": "UAE PASS finds your existing session: no new approval"
-    },
-    "srs": {
-      "title": "What the SRS says about TAMM",
-      "page": "SRS-SS-IAMAUTH · page {page}",
-      "dr06": "TAMM is a channel, not an identity provider: service-to-service with an asserted user, or hand-over with UAE PASS single sign-on. No TAMM token exchange. Needs an ADAFSA–TAMM agreement.",
-      "s44": "Every member of the public signs in the same way, with UAE PASS, or arrives from TAMM already signed in to UAE PASS. UDP then classifies the person.",
-      "frcu01": "The public signs in with UAE PASS only, including arriving from TAMM with UAE PASS single sign-on.",
-      "frs2s07": "External systems such as TAMM call UDP as applications, with their own registration and permissions, through the external gateway.",
-      "ac14": "A nightly job updates the status in TAMM with no user present, using its own service identity."
-    },
-    "not": {
-      "title": "What does not happen",
-      "token": "No TAMM token is passed to UDP or accepted by it.",
-      "decide": "TAMM does not decide what you may do: your customer type and your rights to act for an establishment do."
-    }
-  },
   "help": {
     "title": "Help",
     "open": "Help: {page}",
@@ -2625,7 +2584,6 @@
       "forgot": "Reset for an old application account only: a one-time code to the registered email or mobile, then a new password. UAE PASS and staff passwords are never reset here (FR-LOC-04).",
       "link": "Linking your old account to UAE PASS keeps one identity and your application membership. After linking, your level follows the method you sign in with (FR-LOC-06, FR-LOC-07).",
       "local": "For users of Learning Hub, Smart Subsidy Feed, CFMS or ZADNA Rating: username, email or mobile, password and a one-time code. Repeated failures lock the account for a while (FR-LOC-01 to FR-LOC-05).",
-      "tamm": "TAMM is a channel, not an identity provider. Arriving from TAMM, you are still signed in with UAE PASS; no TAMM token is used. This pattern is a proposal that needs an ADAFSA–TAMM agreement (DR-06).",
       "uaePass": "A simulation of UAE PASS: type your Emirates ID, email or mobile, tap the matching number on your phone and agree to share your data. Back at ADAFSA you are classified from the verified data (SRS-SS-IAMAUTH 5.3, FR-CU-02)."
     }
   },
@@ -2634,7 +2592,7 @@
     "reviewer": "Reviewer aid: not a screen of the system",
     "sample": "Sample: the documents name no such service",
     "testOnly": "For testing only: the test accounts below let a reviewer skip the sign-in steps",
-    "proposal": "Proposal: waits for an ADAFSA–TAMM agreement",
+    "proposal": "Proposal: waits for an ADAFSA decision",
     "enhancement": "Prototype extra: the FRS asks only for language and display preferences",
     "demo": "Demonstration: nothing is written to the system"
   },

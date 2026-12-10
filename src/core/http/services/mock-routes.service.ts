@@ -1,4 +1,3 @@
-import { loadBilingualJson } from '../../data/services/bilingual-json.service';
 import { DecideMode } from '../../authz/enums/decide-mode.enum';
 import { Portal } from '../../data/enums/portal.enum';
 import { StepResult } from '../../data/enums/step-result.enum';
@@ -242,20 +241,8 @@ function legacyChannels(account: LegacyAccount): { channel: OtpChannel; destinat
   return list;
 }
 
-const staticFile = (file: string) => async (): Promise<MockResult> => {
-  try {
-    return ok(await loadBilingualJson(file));
-  } catch {
-    return fail(HttpStatus.NotFound, ApiErrorCode.NotFound);
-  }
-};
-
-/** Every simulated endpoint. Paths follow SRS-SS-IAMAUTH and SRS-SS-AUTHZ; the catalogue in public/data/{en,ar}/endpoints.json lists them for the API console. */
+/** Every simulated endpoint. Paths follow SRS-SS-IAMAUTH and SRS-SS-AUTHZ. */
 export const MOCK_ROUTES: MockRoute[] = [
-  { method: HttpMethod.Get, path: '/api/scenarios', audience: null, handle: staticFile('scenarios') },
-  { method: HttpMethod.Get, path: '/api/actors', audience: null, handle: staticFile('actors') },
-  { method: HttpMethod.Get, path: '/api/endpoints', audience: null, handle: staticFile('endpoints') },
-
   { method: HttpMethod.Post, path: '/oauth2/token', audience: null, handle: tokenEndpoint },
   {
     method: HttpMethod.Post,
@@ -416,15 +403,6 @@ export const MOCK_ROUTES: MockRoute[] = [
     handle: (ctx) => ok({ caller: ctx.caller?.sub, via: ctx.caller?.azp, scope: ctx.caller?.scp, fees: [{ service: 'lic:permit', amountAed: 150 }, { service: 'ah:vaccination', amountAed: 0 }] }),
   },
 
-  {
-    method: HttpMethod.Post,
-    path: '/api/tamm/status',
-    audience: Audience.Graph,
-    handle: (ctx) =>
-      ctx.caller?.roles?.includes('tamm.status.write')
-        ? ok({ accepted: true, workload: ctx.caller.sub, onBehalfOfRequester: str(ctx.body.requester) || null }, HttpStatus.Accepted)
-        : fail(HttpStatus.Forbidden, ApiErrorCode.Forbidden, 'App role tamm.status.write required'),
-  },
 
   {
     method: HttpMethod.Post,

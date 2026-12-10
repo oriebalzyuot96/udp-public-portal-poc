@@ -199,8 +199,6 @@ const T = [
 ["customer.which.newText","Citizens, residents and visitors all use UAE PASS. Your customer type comes from your verified data, never from a form.","المواطنون والمقيمون والزوار يستخدمون UAE PASS. نوع المتعامل يأتي من بياناتك الموثقة، لا من نموذج."],
 ["customer.which.legacy","Account from an old application: email and password","حساب من تطبيق قديم: البريد وكلمة المرور"],
 ["customer.which.legacyText","Only for accounts that already exist, and only during the transition. The identity service checks your password; UDP services never receive it. New accounts are not created here.","للحسابات الموجودة فقط، وخلال فترة الانتقال فقط. تتحقق خدمة الهوية من كلمة المرور، ولا تتلقاها خدمات UDP أبدًا. لا تُنشأ حسابات جديدة هنا."],
-["customer.which.staff","ADAFSA staff: DGE Entra ID","موظفو الهيئة: DGE Entra ID"],
-["customer.which.staffText","Staff sign in with their government account and MFA, not on this page.","يدخل الموظفون بحسابهم الحكومي والتحقق متعدد العوامل، لا من هذه الصفحة."],
 ["uaePass.backToAdafsa","Back to ADAFSA","العودة إلى الهيئة"],
 ["uaePass.eyebrow","Simulated identity provider · UAE PASS","مزوّد هوية مُحاكى · UAE PASS"],
 ["uaePass.identify.title","Sign in with UAE PASS","الدخول عبر UAE PASS"],

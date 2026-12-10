@@ -5,8 +5,6 @@ import type { WorkloadClient } from '../interfaces/workload-client.interface';
 // Simulated directory entries that the data files do not cover. Sample values only.
 
 export const WORKLOAD_CLIENTS: WorkloadClient[] = [
-  { clientId: 'svc-tamm-sync', audience: Audience.Graph, roles: ['tamm.status.write'] },
-  { clientId: 'svc-saviynt-recon', audience: Audience.Udp, roles: ['assignments.read'] },
 ];
 
 /** Which downstream audiences an API may exchange a user's token for, and the widest scope it may ask. */

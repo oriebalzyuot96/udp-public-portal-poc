@@ -19,7 +19,7 @@ export function useCompleteSignIn(): (personId: string, detail: string, options?
       const person = data.people.find((p) => p.id === personId);
       if (!person) return;
       signIn(person.id);
-      signInMemory.remember(person.id, options.via ?? person.provider, options.loa ?? person.assurance, options.channel);
+      signInMemory.remember(person.id, options.via ?? person.provider, options.loa ?? person.assurance);
       dispatch({ type: StoreAction.Audit, event: { at: nowIso(), kind: AuditKind.SignIn, actorId: person.id, subject: options.via ?? person.provider, detail } });
       navigate(options.to ?? homeOf(person));
     },
