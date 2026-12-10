@@ -248,7 +248,7 @@
   },
   "signIn": {
     "title": "Sign in to the ADAFSA portal",
-    "lead": "Sign in with UAE PASS, or with the username and password of your existing application account (SRS-SS-IAMAUTH 5.14).",
+    "lead": "Sign in with UAE PASS, or with the username and password of your existing application account.",
     "pocNote": "This proof of concept calls no identity provider. Choosing a person sets the token claims that the real sign-in would give.",
     "kind": {
       "title": "Who are you?",
@@ -307,7 +307,6 @@
     "title": "Sign in to ADAFSA services",
     "lead": "One sign-in for permits, certificates, fees and your records.",
     "uaePass": "Sign in with UAE PASS",
-    "noUaePass": "No UAE PASS yet? Create one in the UAE PASS app.",
     "or": "or",
     "legacyQuestion": "Did you use Learning Hub, Smart Subsidy Feed, CFMS or ZADNA Rating before?",
     "legacyButton": "Sign in with email and password",

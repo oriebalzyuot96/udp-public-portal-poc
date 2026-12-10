@@ -31,7 +31,6 @@ export function CustomerSignInPage() {
           {error === SignInError.WrongNumber && <UiInlineAlert tone={UiTone.Danger} live>{t('customer.error.wrongNumber')}</UiInlineAlert>}
 
           <UaePassButton to={RoutePath.UaePass} />
-          <p className="flow-card__note">{t('customer.noUaePass')}</p>
 
           <div className="flow-divider" role="separator"><span>{t('customer.or')}</span></div>
 
