@@ -20,8 +20,13 @@
     gap: space(2);
     @include text(18, 700);
 
-    > .ui-icon {
+    // The UAE PASS mark is a picture, not a line icon: it keeps its own background.
+    > .ui-icon:not(.ui-icon--mark) {
+      box-sizing: content-box;
+      padding: space(1);
       color: color(primary);
+      background: color(primary-soft);
+      border-radius: radius(sm);
     }
   }
 

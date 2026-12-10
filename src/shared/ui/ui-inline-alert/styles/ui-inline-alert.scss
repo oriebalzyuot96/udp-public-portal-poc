@@ -5,8 +5,9 @@
   align-items: flex-start;
   gap: space(3);
   padding: space(3) space(4);
-  border: var(--border-width) solid color(border);
-  border-inline-start-width: 4px;
+  border: var(--border-width) solid transparent;
+  border-inline-start-width: 3px;
+  @include text(14);
   border-radius: radius(md);
   color: color(text);
 
@@ -23,6 +24,7 @@
   @each $tone in $tones {
     &--#{$tone} {
       background: tone($tone, soft);
+      border-color: color-mix(in srgb, #{tone($tone)} 18%, transparent);
       border-inline-start-color: tone($tone);
 
       > .ui-icon {

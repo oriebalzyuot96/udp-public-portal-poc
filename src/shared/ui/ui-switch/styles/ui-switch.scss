@@ -9,7 +9,7 @@
   min-inline-size: 0;
   background: color(surface-2);
   border: var(--border-width) solid color(border);
-  border-radius: radius(pill);
+  border-radius: radius(btn);
   isolation: isolate;
 
   // The sliding pill: it moves by whole option widths, on the reading-start edge (so it mirrors in Arabic).
@@ -19,9 +19,10 @@
     inset-block: 4px;
     inset-inline-start: calc(4px + (100% - 8px) / var(--count) * var(--index));
     inline-size: calc((100% - 8px) / var(--count));
-    background: color(primary);
-    border-radius: radius(pill);
-    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.22);
+    background: color(surface);
+    border: var(--border-width) solid color(border);
+    border-radius: calc(#{radius(btn)} - 3px);
+    box-shadow: color(shadow-sm);
     transition: inset-inline-start calc(var(--motion, 1) * 0.3s) cubic-bezier(0.4, 0, 0.2, 1);
   }
 
@@ -30,8 +31,12 @@
     display: flex;
     align-items: center;
     justify-content: center;
-    min-block-size: 2.5rem;
-    padding-inline: space(4);
+    min-block-size: 2rem;
+    padding-inline: space(3);
+
+    @include touch {
+      min-block-size: 2.25rem;
+    }
     cursor: pointer;
   }
 
@@ -46,14 +51,14 @@
   }
 
   &__label {
-    @include text(14, 600);
+    @include text(13, 600);
     color: color(text-muted);
     white-space: nowrap;
     transition: color calc(var(--motion, 1) * 0.3s);
   }
 
   &__input:checked + &__label {
-    color: color(primary-text);
+    color: color(primary-soft-text);
   }
 
   &__option:hover &__label {
@@ -61,12 +66,12 @@
   }
 
   &__input:checked:hover + &__label {
-    color: color(primary-text);
+    color: color(primary-soft-text);
   }
 
   &__option:has(:focus-visible) {
     outline: var(--focus-width) solid color(focus);
     outline-offset: 2px;
-    border-radius: radius(pill);
+    border-radius: radius(btn);
   }
 }

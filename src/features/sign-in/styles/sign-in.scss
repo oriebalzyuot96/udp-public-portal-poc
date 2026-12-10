@@ -5,9 +5,16 @@
 .sign-in-hero {
   position: relative;
   display: grid;
+  // The column may shrink below its content, so nothing is cut at the card's edge on a phone.
+  grid-template-columns: minmax(0, 1fr);
   gap: space(5);
-  padding: space(5);
+  padding: space(4);
   overflow: hidden;
+
+  @include tablet-up {
+    padding: space(5);
+  }
+
   isolation: isolate;
   border-radius: radius(lg);
   box-shadow: color(shadow-lg);
@@ -54,6 +61,7 @@
   &__text {
     @include stack(3);
     align-items: flex-start;
+    min-inline-size: 0;
   }
 
   &__eyebrow {
@@ -67,8 +75,14 @@
   }
 
   &__title {
-    @include text(30, 800);
-    line-height: 1.2;
+    @include text(24, 800);
+    line-height: 1.25;
+    text-wrap: balance;
+
+    @include tablet-up {
+      font-size: fs(30);
+    }
+
     max-inline-size: 22ch;
   }
 
@@ -92,7 +106,9 @@
     .ui-btn {
       flex: 1 1 14rem;
       inline-size: auto;
-      padding-inline: space(5);
+      min-inline-size: 0;
+      padding-inline: space(4);
+      white-space: normal;
       min-block-size: 3.5rem;
       justify-content: center;
       border-radius: radius(btn);

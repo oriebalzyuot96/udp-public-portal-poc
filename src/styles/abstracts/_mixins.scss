@@ -196,7 +196,7 @@
   background: fn.color(surface);
   border: var(--border-width) solid fn.color(border);
   border-radius: fn.radius(md);
-  box-shadow: none;
+  box-shadow: fn.color(shadow-sm);
   @if $pad {
     padding: fn.space($pad);
   }

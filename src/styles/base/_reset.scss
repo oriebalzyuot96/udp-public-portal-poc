@@ -75,9 +75,18 @@ img {
   @include focus-ring;
 }
 
+// A group of fields is framed by its own component, never by the browser's grooved box.
 fieldset {
   margin: 0;
+  padding: 0;
   min-inline-size: 0;
+  border: 0;
+}
+
+legend {
+  padding: 0;
+  font-size: var(--fs-14);
+  font-weight: 600;
 }
 
 // Placeholders: example text, quieter than what the user types, the same in every field.

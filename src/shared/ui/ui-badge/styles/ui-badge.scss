@@ -4,8 +4,8 @@
   display: inline-flex;
   align-items: center;
   gap: space(1);
-  padding: 0.1rem 0.6rem;
-  border: var(--border-width) solid currentColor;
+  padding: 0.15rem 0.6rem;
+  border: var(--border-width) solid color-mix(in srgb, currentColor 45%, transparent);
   border-radius: radius(pill);
   @include text(12, 700);
   white-space: nowrap;

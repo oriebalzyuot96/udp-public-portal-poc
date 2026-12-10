@@ -5,6 +5,8 @@ import { UiEmptyState } from '../../ui-empty-state/components/UiEmptyState';
 import { IconName } from '../../ui-icon/enums/icon-name.enum';
 import { UiSortIcon } from '../../ui-sort-icon/components/UiSortIcon';
 import { UiSortDirection } from '../../ui-sort-icon/enums/ui-sort-direction.enum';
+import { useNarrowScreen } from '../../hooks/use-narrow-screen.hook';
+import { useTableFit } from '../hooks/use-table-fit.hook';
 import { useTableQuery } from '../hooks/use-table-query.hook';
 import { UiTableView } from '../enums/ui-table-view.enum';
 import { UiTableToolbar } from './UiTableToolbar';
@@ -15,7 +17,7 @@ import type { UiTableProps } from '../interfaces/ui-table-props.interface';
 const STAGGER_ROWS = 12;
 
 /**
- * Rows as a table (scrolls inside its own box on small screens) or as cards, one per row: the first
+ * Rows as a table, or as cards (always on a phone, where the columns do not fit), one per row: the first
  * column is the card's title and the others are label / value pairs. With labels it also offers search,
  * advanced filters, sorting and a column picker. The caption is for screen readers.
  */
@@ -31,12 +33,16 @@ export function UiTable<T>({ caption, columns, rows, rowKey, view = UiTableView.
   const optional = columns.some((c, i) => i > 0 && c.primary !== true);
   const visible = columns.filter((c, i) => i === 0 || c.primary === true || !hidden.has(c.id));
   const [title, ...rest] = visible;
-  const cards = view === UiTableView.Cards && title !== undefined;
+  // Nothing scrolls sideways: rows are cards on a phone, and anywhere else the columns do not fit their box.
+  const narrow = useNarrowScreen();
+  const fit = useTableFit(visible.map((c) => c.id).join('|'));
+  const forced = narrow || fit.tooWide;
+  const cards = (forced || view === UiTableView.Cards) && title !== undefined;
   const direction = (id: string): UiSortDirection => (q.sort?.id !== id ? UiSortDirection.None : q.sort.desc ? UiSortDirection.Descending : UiSortDirection.Ascending);
   const rise = (i: number): CSSProperties => ({ '--i': Math.min(i, STAGGER_ROWS) }) as CSSProperties;
 
   return (
-    <div className="ui-table-wrap">
+    <div className="ui-table-wrap" ref={fit.wrap}>
       {viewLabels && (
         <UiTableToolbar<T>
           labels={viewLabels}
@@ -57,7 +63,7 @@ export function UiTable<T>({ caption, columns, rows, rowKey, view = UiTableView.
           filtered={q.filtered}
           onClear={q.clear}
           view={view}
-          onViewChange={onViewChange}
+          onViewChange={forced ? undefined : onViewChange}
           shown={q.result.length}
           total={rows.length}
           onExport={exportName ? () => (exportGuard?.(q.result.length) ?? true) && downloadCsv(exportName, visible.map((c) => c.header), q.result.map((row) => visible.map((c) => nodeText(c.cell(row)).trim()))) : undefined}
@@ -78,7 +84,7 @@ export function UiTable<T>({ caption, columns, rows, rowKey, view = UiTableView.
       )}
 
       {/* The content is keyed by the view, so switching table and cards plays the entrance again. */}
-      <div key={view} className="ui-table-wrap__content">
+      <div key={cards ? UiTableView.Cards : UiTableView.Table} className="ui-table-wrap__content">
         {q.result.length === 0 && viewLabels ? (
           <UiEmptyState icon={IconName.Search} text={viewLabels.noResults} />
         ) : cards ? (
@@ -98,7 +104,7 @@ export function UiTable<T>({ caption, columns, rows, rowKey, view = UiTableView.
             ))}
           </ul>
         ) : (
-          <div className="ui-table" role="region" aria-label={caption} tabIndex={0}>
+          <div className="ui-table" ref={fit.region} role="region" aria-label={caption} tabIndex={0}>
             <table className="ui-table__table">
               <caption className="u-visually-hidden">{caption}</caption>
               <thead>

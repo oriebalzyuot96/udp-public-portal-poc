@@ -4,9 +4,8 @@
   @include stack(4);
 
   &__list {
-    display: grid;
-    grid-auto-columns: minmax(0, 1fr);
-    grid-auto-flow: column;
+    display: flex;
+    flex-wrap: wrap;
     gap: space(1);
     padding: space(1);
     background: color(surface-2);
@@ -20,9 +19,11 @@
     @include text(14, 600);
     @include transition(background-color, color, box-shadow);
     @include focus-visible;
+    flex: 1 1 auto;
     gap: space(2);
     min-block-size: size(tap);
-    padding-inline: space(2);
+    padding-inline: space(3);
+    white-space: nowrap;
     color: color(text-muted);
     border: var(--border-width) solid transparent;
     border-radius: radius(sm);
@@ -37,7 +38,7 @@
       color: color(primary-soft-text);
       background: color(surface);
       border-color: color(border);
-      box-shadow: color(shadow);
+      box-shadow: color(shadow-sm);
     }
 
     @include strong-contrast {

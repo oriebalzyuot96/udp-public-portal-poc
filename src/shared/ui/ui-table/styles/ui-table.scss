@@ -6,8 +6,9 @@
   // Only sideways: rows sliding in (ui-rise) must never bring up a vertical scrollbar.
   overflow-y: hidden;
   border: var(--border-width) solid color(border);
-  border-radius: radius(lg);
+  border-radius: radius(md);
   background: color(surface);
+  box-shadow: color(shadow-sm);
 
   &__table {
     inline-size: 100%;
@@ -17,17 +18,19 @@
 
   th,
   td {
-    padding: space(3);
+    padding: space(3) space(4);
     text-align: start;
-    vertical-align: top;
+    vertical-align: middle;
     border-block-end: var(--border-width) solid color(border);
   }
 
   thead th {
     background: color(surface-2);
-    @include text(13, 700);
+    @include text(12, 700);
     color: color(text-muted);
+    letter-spacing: 0.01em;
     white-space: nowrap;
+    border-block-end-color: color(border-strong);
   }
 
   tbody th {
@@ -43,7 +46,12 @@
 
     &:hover,
     &:focus-within {
-      background: color(surface-2);
+      background: color-mix(in srgb, #{color(primary-soft)} 55%, #{color(surface)});
+      box-shadow: inset 3px 0 0 color(primary);
+
+      @include rtl {
+        box-shadow: inset -3px 0 0 color(primary);
+      }
     }
   }
 }
@@ -78,20 +86,90 @@
   @include stack(3);
   min-inline-size: 0;
 
+  // One bar: the search and the table tools share a single surface instead of five separate boxes.
   &__row {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
-    gap: space(3);
+    gap: space(2);
+    padding: space(2);
+    background: color(surface);
+    border: var(--border-width) solid color(border);
+    border-radius: radius(md);
+    box-shadow: color(shadow-sm);
+
+    // The tools are quiet inside the bar: no frame of their own until hovered or open.
+    > .ui-btn,
+    > .ui-columns > .ui-btn {
+      min-block-size: 2.5rem;
+      padding-inline: space(3);
+      color: color(text);
+      background: transparent;
+      border-color: transparent;
+      box-shadow: none;
+
+      > .ui-icon:first-child {
+        color: color(primary);
+      }
+
+      &:hover,
+      &:focus-visible,
+      &[aria-expanded='true'] {
+        color: color(primary-soft-text);
+        background: color(primary-soft);
+        border-color: transparent;
+      }
+    }
   }
 
   &__search {
     flex: 1 1 16rem;
     min-inline-size: 0;
+
+    // The search is the bar's main field: tinted, frameless, and it lights up when focused.
+    .ui-search__input {
+      min-block-size: 2.5rem;
+      background: color(surface-2);
+      border-color: transparent;
+
+      &:hover {
+        border-color: color(border-strong);
+      }
+
+      &:focus-visible {
+        background: color(surface);
+        border-color: color(primary);
+      }
+    }
   }
 
   &__switch {
-    inline-size: min(100%, 15rem);
+    flex: none;
+    padding-inline-start: space(2);
+    border-inline-start: var(--border-width) solid color(border);
+  }
+
+  // Phone: the search takes the first line and the buttons share the next one evenly.
+  @include phone {
+    &__search {
+      flex-basis: 100%;
+    }
+
+    &__switch {
+      flex: 1 1 100%;
+      padding-inline-start: 0;
+      border-inline-start: 0;
+    }
+
+    &__row > .ui-btn,
+    &__row > .ui-columns {
+      flex: 1 1 calc(50% - #{space(2)});
+      min-inline-size: 0;
+    }
+
+    &__row > .ui-columns > .ui-btn {
+      inline-size: 100%;
+    }
   }
 
   // A shared UiButton; here only its open state and the chevron turning.
@@ -260,21 +338,33 @@
 
   &__card {
     @include stack(2);
-    padding: space(3);
+    padding: 0 0 space(3);
+    overflow: hidden;
     background: color(surface);
     border: var(--border-width) solid color(border);
-    border-radius: radius(lg);
+    border-radius: radius(md);
+    box-shadow: color(shadow-sm);
+    @include transition(border-color, box-shadow);
+
+    @include hover-capable {
+      &:hover {
+        border-color: color(border-strong);
+        box-shadow: color(shadow);
+      }
+    }
   }
 
   &__title {
     @include text(16, 700);
-    padding-block-end: space(2);
-    border-block-end: 1px dashed color(border);
+    padding: space(3) space(4);
+    background: color(surface-2);
+    border-block-end: var(--border-width) solid color(border);
   }
 
   &__list {
-    @include stack(2);
+    display: grid;
     margin: 0;
+    padding-inline: space(4);
   }
 
   &__item {
@@ -282,7 +372,12 @@
     flex-wrap: wrap;
     align-items: baseline;
     justify-content: space-between;
-    gap: space(2);
+    gap: space(1) space(3);
+    padding-block: space(2);
+
+    & + & {
+      border-block-start: var(--border-width) solid color-mix(in srgb, #{color(border)} 60%, transparent);
+    }
 
     dt {
       @include text(12, 600);
@@ -330,13 +425,17 @@
     display: inline-flex;
     align-items: center;
     gap: space(1);
-    min-block-size: size(tap);
+    min-block-size: size(control-sm);
     padding-inline: space(3);
     @include text(13, 600);
     background: color(surface);
     border: var(--border-width) solid color(border);
-    border-radius: radius(btn);
+    border-radius: radius(pill);
     cursor: pointer;
+
+    @include touch {
+      min-block-size: 2.25rem;
+    }
 
     &[aria-pressed='true'] {
       color: color(primary);
@@ -344,5 +443,28 @@
       border-color: color(primary);
     }
 
+  }
+}
+
+// Inside a table cell: identifiers and row actions stay on one line, so rows keep an even height.
+.ui-table__table {
+  code,
+  .ui-code,
+  .ui-badge {
+    white-space: nowrap;
+  }
+
+  // Any group of row buttons, whatever the feature calls it.
+  td > .u-cluster,
+  td > div:has(> .ui-btn) {
+    display: flex;
+    flex-wrap: nowrap;
+    align-items: center;
+    gap: space(1);
+  }
+
+  td > a {
+    overflow-wrap: normal;
+    word-break: keep-all;
   }
 }

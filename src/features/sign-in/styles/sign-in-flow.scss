@@ -29,6 +29,7 @@
     @include text(14, 600);
     @include focus-visible;
     min-block-size: size(tap);
+    min-inline-size: 0;
     margin-inline-end: auto;
     color: color(text);
     text-decoration: none;
@@ -39,14 +40,22 @@
     }
 
     .ui-icon {
+      flex: none;
+
       @include rtl {
         transform: scaleX(-1);
       }
+    }
+
+    > span {
+      @include truncate;
     }
   }
 
   &__sim {
     @include cluster(1);
+    flex: none;
+    white-space: nowrap;
     @include text(12, 700);
     padding: 2px space(2);
     color: tone(warning);
@@ -59,6 +68,10 @@
     display: grid;
     place-items: center;
     padding: space(5) space(4) space(7);
+
+    > * {
+      min-inline-size: 0;
+    }
   }
 
   // ADAFSA: the brand's blues in soft light, a faint grid like a drawing board.
@@ -83,6 +96,8 @@
 
 .flow-door {
   display: grid;
+  // One column that may shrink: a long unbroken value inside a card must not widen the page on a phone.
+  grid-template-columns: minmax(0, 1fr);
   gap: space(5);
   inline-size: 100%;
   max-inline-size: 30rem;
