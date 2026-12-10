@@ -27,7 +27,7 @@ import { UaePassButton } from './UaePassButton';
 
 /**
  * Sign-in for people who already had an account in one of the legacy public applications (SRS-SS-IAMAUTH
- * 5.14, FRS UC-14): username, e-mail or mobile and the current password, then a one-time code by e-mail
+ * 5.14, FRS-UDP-UM V1.0 UC-15): username, e-mail or mobile and the current password, then a one-time code by e-mail
  * or SMS. The first successful sign-in moves the password to External ID. Wrong passwords are counted;
  * after the allowed attempts the person resets with a one-time code (AC-23).
  */

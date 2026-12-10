@@ -34,7 +34,7 @@ module.exports = [
 ['account.locked.reset','Reset with a one-time code','إعادة التعيين برمز لمرة واحدة'],
 ['account.noPassword.title','Set a new password','عيّن كلمة مرور جديدة'],
 ['account.noPassword.text','Your old application kept no password we can check. Set a new one with a code sent by e-mail or SMS.','لم يحتفظ تطبيقك القديم بكلمة مرور يمكن التحقق منها. عيّن كلمة جديدة برمز يُرسل بالبريد أو برسالة نصية.'],
-['account.moved.text','From now on you sign in here with the same details and password, plus a one-time code. The old {app} sign-in is closed.','من الآن تدخل هنا بالبيانات وكلمة المرور نفسها، مع رمز لمرة واحدة. أُغلق الدخول القديم إلى {app}.'],
+["account.moved.text","During the transition you sign in here with the same details and password, plus a one-time code; the old {app} sign-in is closed. Link UAE PASS to keep your records under your ADAFSA Profile ID.","خلال فترة الانتقال تدخل هنا بالبيانات وكلمة المرور نفسها مع رمز لمرة واحدة، وأُغلق الدخول القديم إلى {app}. اربط UAE PASS لتبقى سجلاتك تحت رقم ملفك في الهيئة."],
 ['account.test.leadAny','Each one fills a different identifier: username, mobile or e-mail. Type a wrong password to see the attempt count.','كل حساب يملأ معرّفًا مختلفًا: اسم المستخدم أو الجوال أو البريد. اكتب كلمة مرور خاطئة لترى عدد المحاولات.'],
 
 // ---------- Forgot password ----------

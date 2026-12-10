@@ -9,7 +9,7 @@ import { assuranceKey } from '../../../core/data/utils/assurance-label.util';
 import { useI18n } from '../../../core/i18n/providers/I18nProvider';
 import { RoutePath } from '../../../core/routes/enums/route-path.enum';
 import { useSession } from '../../../core/session/providers/SessionProvider';
-import { IconName, UiBadge, UiButton, UiButtonSize, UiButtonVariant, UiConfirmDialog, UiConfirmTone, UiInlineAlert, UiSection, UiTable, UiTextarea, UiTone, useToast } from '../../../shared/ui';
+import { IconName, UiBadge, UiButton, UiButtonSize, UiButtonVariant, UiConfirmDialog, UiConfirmTone, UiInlineAlert, UiSection, UiTable, UiTag, UiTextarea, UiTone, maskEmiratesId, useToast } from '../../../shared/ui';
 import { AidLabel } from '../../layout/components/AidLabel';
 import { Page } from '../../layout/components/Page';
 import { AidKind } from '../../layout/enums/aid-kind.enum';
@@ -21,6 +21,11 @@ import type { MyDataRow } from '../interfaces/my-data-row.interface';
 import { MyActedFor } from './MyActedFor';
 import { MyContactPreferences } from './MyContactPreferences';
 import { CONSENT_FIELDS } from '../../sign-in/constants/sign-in-flow.constants';
+import { useUaePassAccounts } from '../../sign-in/hooks/use-uae-pass-accounts.hook';
+import { LEGACY_ACCOUNTS } from '../../../core/http/constants/mock-directory.constants';
+import { IdentityProvider } from '../../../core/data/enums/identity-provider.enum';
+import { udpAccessBlocked } from '../utils/udp-access-blocked.util';
+import { UdpAccessSuspendedAlert } from './UdpAccessSuspendedAlert';
 
 /**
  * FR-DP-05: the personal data UDP holds about the customer, with a correction request per item and a deletion request
@@ -37,6 +42,7 @@ export function MyDataPage() {
   const [error, setError] = useState<string | null>(null);
   const [deleting, setDeleting] = useState(false);
   const [withdrawn, setWithdrawn] = useState<string[]>([]);
+  const uaePassAccounts = useUaePassAccounts();
   if (!person) return <Navigate to={RoutePath.SignIn} replace />;
 
   const reference = (prefix: string): string => `${prefix}-${String(Date.now()).slice(-5)}`;
@@ -48,13 +54,30 @@ export function MyDataPage() {
     return est ? local(est.name) : d.establishmentId;
   });
   const fromUaePass = t('myData.source.uaePass');
+  const fromIcp = t('myData.source.icp');
+  // An existing application account not yet linked has no UAE PASS identity in UDP.
+  const account = person.provider === IdentityProvider.UaePass ? uaePassAccounts.find((a) => a.personId === person.id) : undefined;
+  const legacy = person.provider === IdentityProvider.LocalAccount ? LEGACY_ACCOUNTS.find((a) => a.personId === person.id) : undefined;
+  const blocked = udpAccessBlocked(person);
+  // FRS-UDP-UM V1.0 UM-FR-019, UM-FR-061, 11.2: the stable ADAFSA Profile ID, the identity-provider subject, the sign-in
+  // identifiers and the identity evidence are four different things. Identity data comes from ICP and is not changed here.
+  const identity = account?.emiratesId
+    ? t('myData.identity.eid', { value: maskEmiratesId(account.emiratesId) })
+    : account?.unifiedNumber
+      ? t('myData.identity.noEid', { value: account.unifiedNumber })
+      : legacy ? t('myData.identity.legacy') : '—';
   const rows: MyDataRow[] = [
-    { id: 'name', label: t('myData.item.name'), value: local(person.name), source: fromUaePass, correctable: false },
-    { id: 'cid', label: t('myData.item.cid'), value: person.udpCid ?? '—', source: 'UDP', correctable: false },
-    { id: 'type', label: t('myData.item.type'), value: local(person.title), source: fromUaePass, correctable: false },
+    { id: 'profile', label: t('myData.item.profileId'), value: person.udpCid ?? '—', source: t('myData.source.customerMgmt'), correctable: false },
+    { id: 'name', label: t('myData.item.name'), value: local(person.name), source: legacy ? legacy.app : fromIcp, correctable: false },
+    { id: 'identity', label: t('myData.item.identity'), value: identity, source: legacy ? legacy.app : fromIcp, correctable: false },
+    { id: 'subject', label: t('myData.item.subject'), value: person.oid, source: t(PROVIDER_LABEL[person.provider]), correctable: false },
+    legacy
+      ? { id: 'alias', label: t('myData.item.alias'), value: t('myData.alias.value', { name: legacy.username ?? legacy.email, app: legacy.app }), source: legacy.app, correctable: false }
+      : { id: 'signin', label: t('myData.item.signInIds'), value: account ? `${account.email} · +${account.mobile}` : '—', source: fromUaePass, correctable: false },
+    { id: 'type', label: t('myData.item.type'), value: local(person.title), source: legacy ? legacy.app : fromUaePass, correctable: false },
     { id: 'loa', label: t('myData.item.loa'), value: t(assuranceKey(person.assurance)), source: t(PROVIDER_LABEL[person.provider]), correctable: false },
-    { id: 'region', label: t('myData.item.region'), value: person.region ? t(REGION_LABEL[person.region]) : '—', source: t('myData.source.you'), correctable: true },
-    { id: 'establishments', label: t('myData.item.establishments'), value: establishments.join(t('common.listSeparator')) || '—', source: t('myData.source.delegation'), correctable: false },
+    { id: 'region', label: t('myData.item.region'), value: person.region ? t(REGION_LABEL[person.region]) : '—', source: t('myData.source.you'), correctable: !blocked },
+    { id: 'establishments', label: t('myData.item.establishments'), value: blocked ? t('udpAccess.notNow') : establishments.join(t('common.listSeparator')) || '—', source: t('myData.source.delegation'), correctable: false },
   ];
 
   const closeCorrection = (): void => {
@@ -83,7 +106,8 @@ export function MyDataPage() {
   };
 
   return (
-    <Page title={t('myData.title')} lead={t('myData.lead')} source="SRS-SS-IAMAUTH FR-DP-05 · FR-DP-06">
+    <Page title={t('myData.title')} lead={t('myData.lead')} source="SRS-SS-IAMAUTH FR-DP-05 · FR-DP-06 · FRS-UDP-UM V1.0 UM-FR-019 · UM-FR-061 · 11.2">
+      {blocked && <UdpAccessSuspendedAlert person={person} />}
       <UiSection title={t('myData.held')} icon={IconName.User}>
         <UiTable<MyDataRow>
           caption={t('myData.held')}
@@ -101,6 +125,9 @@ export function MyDataPage() {
             },
           ]}
         />
+        <UiInlineAlert icon={IconName.Info}>
+          {t('myData.ids.note')} <UiTag>UM-FR-019</UiTag> <UiTag>UM-FR-061</UiTag> <UiTag>BR-UM-20</UiTag>
+        </UiInlineAlert>
         <div className="u-cluster">
           <UiButton variant={UiButtonVariant.Ghost} icon={IconName.Minus} onClick={() => setDeleting(true)}>{t('myData.deletion.button')}</UiButton>
         </div>

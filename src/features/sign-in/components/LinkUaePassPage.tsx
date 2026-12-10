@@ -31,7 +31,9 @@ import { UaePassPhone } from './UaePassPhone';
 import '../styles/uae-pass.scss';
 
 /**
- * Linking a local account to UAE PASS (FR-LOC-07, AC-22, FRS UC-14): the person proves both identities in
+ * Linking an existing application account (FR-LOC-07, AC-22; FRS-UDP-UM V1.0 UC-15, UM-FR-065, UM-FR-066): the person
+ * proves once that they hold it and verifies their UAE PASS identity; the former user name stays as an alias of its
+ * application during the transition, and nothing is merged on an e-mail, a user name or a name. The person proves both identities in
  * one session, first the local account, then UAE PASS with number matching. The link is refused when the
  * two are not the same person. After linking: one udp_cid, the application kept, both sign-in methods work.
  */
@@ -191,11 +193,13 @@ export function LinkUaePassPage() {
               <UiKeyValue
                 items={[
                   { id: 'cid', label: t('link.linked.account'), value: <span dir="ltr">{result.udp_cid}</span> },
+                  { id: 'alias', label: t('link.linked.alias'), value: legacy ? t('myData.alias.value', { name: legacy.username ?? legacy.email, app: legacy.app }) : '—' },
                   { id: 'apps', label: t('link.linked.apps'), value: result.udp_apps.join(t('common.listSeparator')) },
                   { id: 'local', label: t('link.linked.methodLocal'), value: t('link.linked.loaLocal') },
                   { id: 'uae', label: t('link.linked.methodUaePass'), value: t('link.linked.loaUaePass', { level: result.loa['uae-pass'] ?? '' }) },
                 ]}
               />
+              <p className="flow-card__lead u-muted">{t('link.linked.rules')}</p>
               <UiButton fullWidth to={RoutePath.LocalApp}>{t('account.moved.continue')}</UiButton>
               <UiButton fullWidth variant={UiButtonVariant.Ghost} icon={IconName.Fingerprint} to={RoutePath.UaePass}>{t('link.linked.tryUaePass')}</UiButton>
             </div>

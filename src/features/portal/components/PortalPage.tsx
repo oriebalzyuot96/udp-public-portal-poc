@@ -3,7 +3,7 @@ import { useAccessStore } from '../../../core/data/providers/AccessStoreProvider
 import { useI18n } from '../../../core/i18n/providers/I18nProvider';
 import { useSession } from '../../../core/session/providers/SessionProvider';
 import { Page } from '../../layout/components/Page';
-import { IconName, UiButton, UiButtonVariant, UiInlineAlert, UiSection, UiTone } from '../../../shared/ui';
+import { IconName, UiButton, UiButtonVariant, UiEmptyState, UiInlineAlert, UiSection, UiTone } from '../../../shared/ui';
 import { SignInChannel } from '../../sign-in/enums/sign-in-channel.enum';
 import { signInMemory } from '../../sign-in/services/sign-in-memory.service';
 import { CustomerStanding } from '../enums/customer-standing.enum';
@@ -16,6 +16,8 @@ import { PortalRecords } from './PortalRecords';
 import { PortalServices } from './PortalServices';
 import { PublicAccessSummary } from './PublicAccessSummary';
 import '../styles/portal.scss';
+import { udpAccessBlocked } from '../utils/udp-access-blocked.util';
+import { UdpAccessSuspendedAlert } from './UdpAccessSuspendedAlert';
 
 /** The customer portal: act for yourself or a delegated establishment and see only what you own. */
 export function PortalPage() {
@@ -28,11 +30,24 @@ export function PortalPage() {
   const visible = useVisibleRecords(person, actingFor);
 
   if (!person) return null;
-  // UC-14 / FR-LOC-06: a local account signed in with its password reaches only its own application.
+  // FRS-UDP-UM V1.0 UC-15 / FR-LOC-06: an existing application account on its alternative route reaches only its own application.
   if (status && (status.standing === CustomerStanding.Local || status.standing === CustomerStanding.LocalLinked)) {
     return (
-      <Page title={t('localApp.refused.pageTitle')} lead={t('localApp.refused.lead')} source="UC-14 · FR-LOC-06 · AC-UM-32">
+      <Page title={t('localApp.refused.pageTitle')} lead={t('localApp.refused.lead')} source="FRS-UDP-UM V1.0 UC-15 · UM-FR-031 · SRS-SS-IAMAUTH FR-LOC-06 · AC-21">
         <LocalAccountRefusal status={status} />
+      </Page>
+    );
+  }
+  // FRS-UDP-UM V1.0 UC-17: the UAE PASS session is valid, but the UDP access is suspended or ended. Nothing protected runs.
+  if (udpAccessBlocked(person)) {
+    return (
+      <Page title={t('portal.title', { name: local(person.name) })} lead={t('portal.lead')} source="FRS-UDP-UM V1.0 UC-17 · UM-FR-038 · UM-FR-069 · AC-UM-08 · AC-UM-48">
+        <UdpAccessSuspendedAlert person={person} />
+        {status && <PortalIdentityCard person={person} status={status} actingAs={t('portal.self')} />}
+        {status && <PortalServices status={status} establishments={linked.length} />}
+        <UiSection title={t('portal.records')} icon={IconName.Layers}>
+          <UiEmptyState icon={IconName.Lock} text={t('udpAccess.recordsKept')} />
+        </UiSection>
       </Page>
     );
   }

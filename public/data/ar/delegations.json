@@ -68,5 +68,15 @@
     "status": "ended",
     "validUntil": "2026-11-15",
     "caseRef": "DLG-2026-0151"
+  },
+  {
+    "id": "d-8",
+    "personId": "p-khalfan",
+    "establishmentId": "est-01",
+    "capacity": "مدير مزرعة",
+    "roleId": "r-est-farm-manager",
+    "status": "active",
+    "validUntil": "2027-06-30",
+    "caseRef": "DLG-2026-0244"
   }
 ]

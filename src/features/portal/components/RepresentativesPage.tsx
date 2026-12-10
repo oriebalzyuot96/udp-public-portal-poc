@@ -10,20 +10,24 @@ import { useAccessStore } from '../../../core/data/providers/AccessStoreProvider
 import { useI18n } from '../../../core/i18n/providers/I18nProvider';
 import { RoutePath } from '../../../core/routes/enums/route-path.enum';
 import { useSession } from '../../../core/session/providers/SessionProvider';
-import { IconName, UiBadge, UiButton, UiButtonSize, UiButtonVariant, UiDropdown, UiEmptyState, UiInlineAlert, UiSection, UiTable, UiTone, useToast } from '../../../shared/ui';
+import { IconName, UiBadge, UiButton, UiButtonSize, UiButtonVariant, UiConfirmDialog, UiDropdown, UiEmptyState, UiInlineAlert, UiSection, UiTable, UiTag, UiTone, useToast } from '../../../shared/ui';
 import { Page } from '../../layout/components/Page';
-import { REPRESENTATIVE_DAYS, REPRESENTATIVE_ROLE_LABEL, REPRESENTATIVE_SERVICES } from '../constants/representative-options.constants';
-import { RepresentativeRole } from '../enums/representative-role.enum';
+import { NOMINATION_STATUS_LABEL, REPRESENTATIVE_DAYS, REPRESENTATIVE_SERVICES, SIGNATORY_VALIDATED_SCOPE } from '../constants/representative-options.constants';
+import { NominationStatus } from '../enums/nomination-status.enum';
 import type { RepresentativeGrant } from '../interfaces/representative-grant.interface';
+import { udpAccessBlocked } from '../utils/udp-access-blocked.util';
+import { UdpAccessSuspendedAlert } from './UdpAccessSuspendedAlert';
 
 const DAY_MS = 86_400_000;
-/** The platform role of the owner’s signatory capacity. */
+/** The platform role of the signatory capacity, established from the company records (not named by another user). */
 const SIGNATORY_ROLE = 'r-est-signatory';
+const SOURCE = 'FRS-UDP-UM V1.0 UC-14 · UM-FR-062 · UM-FR-063 · AC-UM-34 · AC-UM-42 · AC-UM-50 · SRS-SS-IAMAUTH FR-EST-04';
 
 /**
- * FR-EST-04: the owner (signatory) or an establishment administrator grants Agent and Administrator roles to other
- * verified persons, limits each to one service and an end date, and revokes them. Only for the establishment the person
- * acts for now; the representatives that come from the Delegation service are listed read-only.
+ * FRS-UDP-UM V1.0 UC-14: only the signatory of the establishment nominates named representatives, each with a task
+ * scope and an end date. A nomination grants nothing until the corporate authority process validates it; one beyond the
+ * signatory’s own validated authority is not activated; nobody nominates themself. The signatory asks for a change of
+ * scope or removes the representative; the right ends at revocation or at its end date. Each step is recorded.
  */
 export function RepresentativesPage() {
   const { t, local, formatDate } = useI18n();
@@ -32,73 +36,126 @@ export function RepresentativesPage() {
   const { notify } = useToast();
   const [grants, setGrants] = useState<RepresentativeGrant[]>([]);
   const [who, setWho] = useState('');
-  const [role, setRole] = useState<string>(RepresentativeRole.Agent);
   const [service, setService] = useState('lic.submit-permit');
   const [days, setDays] = useState('30');
   const [error, setError] = useState<string | null>(null);
+  const [changing, setChanging] = useState<RepresentativeGrant | null>(null);
+  const [newScope, setNewScope] = useState('');
 
   const est = actingFor ? sel.findEstablishment(actingFor) : undefined;
   const mine = person && actingFor ? sel.activeDelegation(person.id, actingFor) : undefined;
   const licenceOk = est ? licenceValid(est, sel.today) : false;
-  const mayGrant = licenceOk && (mine?.roleId === SIGNATORY_ROLE || grants.some((g) => g.personId === person?.id && g.role === RepresentativeRole.Administrator));
+  const mayNominate = licenceOk && mine?.roleId === SIGNATORY_ROLE;
   const title = t('reps.title');
 
+  if (person && udpAccessBlocked(person)) {
+    return (
+      <Page title={title} lead={t('reps.lead')} source={SOURCE}>
+        <UdpAccessSuspendedAlert person={person} />
+      </Page>
+    );
+  }
   if (!person || !est || !mine) {
     return (
-      <Page title={title} lead={t('reps.lead')} source="SRS-SS-IAMAUTH FR-EST-04 · AC-10">
+      <Page title={title} lead={t('reps.lead')} source={SOURCE}>
         <UiEmptyState icon={IconName.Building} text={t('reps.chooseFirst')} action={<UiButton to={RoutePath.ChooseEstablishment} icon={IconName.Building}>{t('reps.choose')}</UiButton>} />
       </Page>
     );
   }
 
   const fromService = data.delegations.filter((d) => d.establishmentId === est.id && d.status === DelegationStatus.Active);
-  // Only verified persons (UAE PASS SOP2 or higher) may be given a role, never oneself.
+  // Named persons with their own verified sign-in (UAE PASS SOP2 or higher). The signatory is never a candidate (no self-grant).
   const candidates = data.people.filter((p) => p.population === UserPopulation.Customer && p.id !== person.id && (p.assurance === Assurance.Sop2 || p.assurance === Assurance.Sop3));
   const name = (id: string): string => { const p = sel.findPerson(id); return p ? local(p.name) : id; };
   const serviceLabel = (value: string): string => t(REPRESENTATIVE_SERVICES.find((s) => s.value === value)?.label ?? 'reps.service.all');
-  const audit = (detail: string, subject: string): void =>
-    dispatch({ type: StoreAction.Audit, event: { at: new Date().toISOString(), kind: AuditKind.RepresentativeChanged, actorId: person.id, subject, detail, mode: AuditMode.ActingFor, actedFor: est.id, roleUsed: mine.roleId } });
+  const withinAuthority = (value: string): boolean => value !== '' && SIGNATORY_VALIDATED_SCOPE.includes(value);
+  // After the end date the right cannot be used (AC-UM-09); read at display.
+  const statusOf = (g: RepresentativeGrant): NominationStatus => (g.status === NominationStatus.Active && g.until < sel.today ? NominationStatus.Expired : g.status);
+  const audit = (kind: AuditKind, subject: string, detail: string): void =>
+    dispatch({ type: StoreAction.Audit, event: { at: new Date().toISOString(), kind, actorId: person.id, subject, detail, mode: AuditMode.ActingFor, actedFor: est.id, roleUsed: mine.roleId } });
+  const update = (id: string, change: Partial<RepresentativeGrant>): void => setGrants((all) => all.map((g) => (g.id === id ? { ...g, ...change } : g)));
 
-  const grant = (): void => {
+  const nominate = (): void => {
     if (!who) return setError(t('reps.error.who'));
+    if (who === person.id) return setError(t('reps.error.self'));
     const until = new Date(Date.parse(sel.today) + Number(days) * DAY_MS).toISOString().slice(0, 10);
-    const next: RepresentativeGrant = { id: `RG-${grants.length + 1}`, personId: who, role: role as RepresentativeRole, service: role === RepresentativeRole.Agent ? service : '', until };
+    const next: RepresentativeGrant = { id: `RN-${grants.length + 1}`, personId: who, service, until, status: NominationStatus.Pending, requestedService: null };
     setGrants((g) => [...g, next]);
-    audit(`grant ${next.role} ${next.service || 'all'} until ${until}`, who);
-    notify(t('reps.granted', { name: name(who), until: formatDate(until) }), UiTone.Success);
+    audit(AuditKind.RepresentativeNominated, who, `${est.id} scope=${service || 'all'} until=${until}`);
+    notify(t('reps.nominated', { name: name(who) }), UiTone.Info);
     setWho('');
     setError(null);
   };
+  // Stands in for the external corporate authority process (UM-OP-09): it validates, or refuses a scope beyond the signatory.
+  const validate = (g: RepresentativeGrant): void => {
+    const scope = g.requestedService ?? g.service;
+    if (!withinAuthority(scope)) {
+      update(g.id, g.requestedService !== null ? { requestedService: null } : { status: NominationStatus.NotActivated });
+      audit(AuditKind.RepresentativeNotActivated, g.personId, `scope=${scope || 'all'} beyond the signatory authority`);
+      return notify(t('reps.notActivated', { name: name(g.personId) }), UiTone.Danger);
+    }
+    if (g.requestedService !== null) {
+      update(g.id, { service: g.requestedService, requestedService: null });
+      audit(AuditKind.RepresentativeScopeChanged, g.personId, `scope=${g.requestedService}`);
+      return notify(t('reps.scopeChanged', { name: name(g.personId) }), UiTone.Success);
+    }
+    update(g.id, { status: NominationStatus.Active });
+    audit(AuditKind.RepresentativeValidated, g.personId, `scope=${scope} until=${g.until}`);
+    notify(t('reps.validated', { name: name(g.personId), until: formatDate(g.until) }), UiTone.Success);
+  };
+  const requestChange = (): void => {
+    if (!changing) return;
+    update(changing.id, { requestedService: newScope });
+    audit(AuditKind.RepresentativeScopeChanged, changing.personId, `requested scope=${newScope || 'all'}, waiting for validation`);
+    notify(t('reps.changeRequested', { name: name(changing.personId) }), UiTone.Info);
+    setChanging(null);
+  };
   const revoke = (g: RepresentativeGrant): void => {
-    setGrants((all) => all.filter((x) => x.id !== g.id));
-    audit(`revoke ${g.role}`, g.personId);
+    update(g.id, { status: NominationStatus.Revoked, requestedService: null });
+    audit(AuditKind.RepresentativeRevoked, g.personId, `${est.id} by the signatory`);
     notify(t('reps.revoked', { name: name(g.personId) }), UiTone.Info);
   };
 
+  const actions = (g: RepresentativeGrant) => {
+    const s = statusOf(g);
+    if (!mayNominate || (s !== NominationStatus.Pending && s !== NominationStatus.Active)) return '—';
+    const waiting = s === NominationStatus.Pending || g.requestedService !== null;
+    return (
+      <div className="u-cluster">
+        {waiting && <UiButton size={UiButtonSize.Sm} variant={UiButtonVariant.Secondary} icon={IconName.CheckCircle} onClick={() => validate(g)}>{t('reps.simulateValidation')}</UiButton>}
+        {s === NominationStatus.Active && g.requestedService === null && (
+          <UiButton size={UiButtonSize.Sm} variant={UiButtonVariant.Secondary} icon={IconName.Edit} onClick={() => { setChanging(g); setNewScope(g.service); }}>{t('reps.changeScope')}</UiButton>
+        )}
+        <UiButton size={UiButtonSize.Sm} variant={UiButtonVariant.Ghost} icon={IconName.XCircle} onClick={() => revoke(g)}>{t('reps.revoke')}</UiButton>
+      </div>
+    );
+  };
+
   return (
-    <Page title={title} lead={t('reps.lead')} source="SRS-SS-IAMAUTH FR-EST-04 · AC-10">
+    <Page title={title} lead={t('reps.lead')} source={SOURCE}>
       <UiInlineAlert icon={IconName.Building}>{t('reps.for', { establishment: local(est.name) })}</UiInlineAlert>
 
-      {mayGrant ? (
+      {mayNominate ? (
         <UiSection title={t('reps.grantTitle')} icon={IconName.UserPlus} lead={t('reps.grantLead')} card>
+          <p className="u-muted">
+            {t('reps.authority', { scope: SIGNATORY_VALIDATED_SCOPE.map(serviceLabel).join(t('common.listSeparator')) })}
+          </p>
           <div className="u-cluster">
             <UiDropdown label={t('reps.field.who')} value={who} emptyLabel={t('reps.field.whoEmpty')} onChange={setWho} options={candidates.map((p) => ({ value: p.id, label: local(p.name) }))} />
-            <UiDropdown label={t('reps.field.role')} value={role} onChange={setRole} options={Object.values(RepresentativeRole).map((r) => ({ value: r, label: t(REPRESENTATIVE_ROLE_LABEL[r]) }))} />
-            {role === RepresentativeRole.Agent && (
-              <UiDropdown label={t('reps.field.service')} value={service} onChange={setService} options={REPRESENTATIVE_SERVICES.map((s) => ({ value: s.value, label: t(s.label) }))} />
-            )}
+            <UiDropdown label={t('reps.field.service')} value={service} onChange={setService} options={REPRESENTATIVE_SERVICES.map((s) => ({ value: s.value, label: t(s.label) }))} />
             <UiDropdown label={t('reps.field.days')} value={days} onChange={setDays} options={REPRESENTATIVE_DAYS.map((d) => ({ value: String(d), label: t('reps.days', { count: d }) }))} />
           </div>
           {error && <UiInlineAlert tone={UiTone.Danger} live>{error}</UiInlineAlert>}
           <div className="u-cluster">
-            <UiButton icon={IconName.UserPlus} onClick={grant}>{t('reps.grant')}</UiButton>
+            <UiButton icon={IconName.UserPlus} onClick={nominate}>{t('reps.nominate')}</UiButton>
           </div>
+          <UiInlineAlert icon={IconName.Info}>{t('reps.rules')}</UiInlineAlert>
         </UiSection>
       ) : (
         <UiInlineAlert icon={IconName.Lock}>{t(licenceOk ? 'reps.notOwner' : 'msg.customer.licence')}</UiInlineAlert>
       )}
 
-      <UiSection title={t('reps.granted.title')} icon={IconName.Users}>
+      <UiSection title={t('reps.granted.title')} icon={IconName.Users} lead={t('reps.granted.lead')}>
         {grants.length === 0 ? (
           <UiEmptyState icon={IconName.Users} text={t('reps.none')} />
         ) : (
@@ -108,13 +165,19 @@ export function RepresentativesPage() {
             rowKey={(g) => g.id}
             columns={[
               { id: 'who', header: t('reps.field.who'), rowHeader: true, primary: true, cell: (g) => name(g.personId) },
-              { id: 'role', header: t('reps.field.role'), cell: (g) => <UiBadge tone={UiTone.Info}>{t(REPRESENTATIVE_ROLE_LABEL[g.role])}</UiBadge> },
-              { id: 'service', header: t('reps.field.service'), cell: (g) => serviceLabel(g.service) },
+              {
+                id: 'service', header: t('reps.field.service'),
+                cell: (g) => (g.requestedService !== null ? `${serviceLabel(g.service)} → ${serviceLabel(g.requestedService)} (${t('reps.status.changePending')})` : serviceLabel(g.service)),
+              },
               { id: 'until', header: t('reps.col.until'), cell: (g) => formatDate(g.until) },
-              { id: 'action', header: t('reps.col.action'), cell: (g) => mayGrant ? <UiButton size={UiButtonSize.Sm} variant={UiButtonVariant.Secondary} icon={IconName.XCircle} onClick={() => revoke(g)}>{t('reps.revoke')}</UiButton> : '—' },
+              { id: 'status', header: t('reps.col.status'), cell: (g) => { const s = NOMINATION_STATUS_LABEL[statusOf(g)]; return <UiBadge tone={s.tone}>{t(s.label)}</UiBadge>; } },
+              { id: 'action', header: t('reps.col.action'), cell: actions },
             ]}
           />
         )}
+        <UiInlineAlert icon={IconName.Info}>
+          {t('reps.removedKeeps')} <UiTag>UM-FR-063</UiTag> <UiTag>AC-UM-36</UiTag>
+        </UiInlineAlert>
       </UiSection>
 
       <UiSection title={t('reps.fromService.title')} icon={IconName.Link} lead={t('reps.fromService.lead')}>
@@ -130,6 +193,19 @@ export function RepresentativesPage() {
           ]}
         />
       </UiSection>
+
+      <UiConfirmDialog
+        open={changing !== null}
+        title={changing ? t('reps.change.title', { name: name(changing.personId) }) : ''}
+        message={t('reps.change.lead')}
+        confirmLabel={t('reps.change.send')}
+        confirmIcon={IconName.Send}
+        cancelLabel={t('common.cancel')}
+        onConfirm={requestChange}
+        onCancel={() => setChanging(null)}
+      >
+        <UiDropdown label={t('reps.field.service')} value={newScope} onChange={setNewScope} options={REPRESENTATIVE_SERVICES.map((s) => ({ value: s.value, label: t(s.label) }))} />
+      </UiConfirmDialog>
     </Page>
   );
 }

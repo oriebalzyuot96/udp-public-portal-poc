@@ -10,9 +10,11 @@ export enum RoutePath {
   LocalAccount = '/sign-in/account',
   ForgotPassword = '/sign-in/account/forgot',
   LinkUaePass = '/sign-in/link-uae-pass',
+  /** FRS-UDP-UM V1.0 UC-16: a public read, open without sign-in. */
+  PublicZadna = '/public/zadna',
   Portal = '/portal',
   ChooseEstablishment = '/portal/choose',
-  /** UC-14 / FR-LOC-06: a local account lands on a stand-in for its own application. */
+  /** FRS-UDP-UM V1.0 UC-15 / FR-LOC-06: an existing application account lands on a stand-in for its own application. */
   LocalApp = '/portal/app',
   MyData = '/portal/my-data',
   Representatives = '/portal/representatives',

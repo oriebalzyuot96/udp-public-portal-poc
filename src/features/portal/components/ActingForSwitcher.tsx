@@ -5,6 +5,7 @@ import { CustomerStanding } from '../enums/customer-standing.enum';
 import { useLinkedEstablishments } from '../hooks/use-linked-establishments.hook';
 import { customerStatus } from '../utils/customer-status.util';
 import '../styles/portal.scss';
+import { udpAccessBlocked } from '../utils/udp-access-blocked.util';
 
 const INDIVIDUAL = 'individual';
 
@@ -18,7 +19,8 @@ export function ActingForSwitcher() {
   const { notify } = useToast();
   const linked = useLinkedEstablishments(person);
   const status = customerStatus(person);
-  if (!person || status?.standing !== CustomerStanding.Verified || linked.length === 0) return null;
+  // FRS-UDP-UM V1.0 UC-17: no acting for a company while the UDP access is suspended.
+  if (!person || udpAccessBlocked(person) || status?.standing !== CustomerStanding.Verified || linked.length === 0) return null;
 
   const change = (value: string): void => {
     const next = value === INDIVIDUAL ? null : value;

@@ -17,6 +17,7 @@ import { PortalPrompt } from '../enums/portal-prompt.enum';
 import type { PortalServicesProps } from '../interfaces/portal-services-props.interface';
 import type { ServiceRow } from '../interfaces/service-row.interface';
 import { PortalPromptDialog } from './PortalPromptDialog';
+import { udpAccessBlocked } from '../utils/udp-access-blocked.util';
 
 /** What each standing gets for each sample action: null means the action goes ahead. */
 const PROMPT: Record<CustomerStanding, Record<PortalAction, PortalPrompt | null>> = {
@@ -58,6 +59,11 @@ export function PortalServices({ status, establishments }: PortalServicesProps) 
   };
 
   const run = (action: PortalAction): void => {
+    // FRS-UDP-UM V1.0 UC-17 / AC-UM-48: a suspended or ended UDP access refuses the operation, acting for a company included.
+    if (person && udpAccessBlocked(person)) {
+      dispatch({ type: StoreAction.Audit, event: { at: new Date().toISOString(), kind: AuditKind.UdpAccessRefused, actorId: person.id, subject: action, detail: `udp-access=${person.udpAccess}` } });
+      return notify(t('udpAccess.refused'), UiTone.Danger);
+    }
     const blocked = PROMPT[status.standing][action];
     if (blocked) return setPrompt(blocked);
     if (action === PortalAction.Submit) {

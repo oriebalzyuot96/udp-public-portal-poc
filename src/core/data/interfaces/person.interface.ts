@@ -6,6 +6,7 @@ import type { Region } from '../enums/region.enum';
 import type { CustomerType } from '../enums/customer-type.enum';
 import type { Domain } from '../enums/domain.enum';
 import type { AccountStatus } from '../enums/account-status.enum';
+import type { UdpAccessStatus } from '../enums/udp-access-status.enum';
 import type { AdminRole } from '../../authz/enums/admin-role.enum';
 import type { UserTypeEnum } from '../../authz/enums/user-type.enum';
 import type { ExternalAccountType } from '../../authz/enums/external-account-type.enum';
@@ -43,6 +44,8 @@ export interface Person {
   lastSignIn?: string | null;
   /** FRS-UDP-UM 10.1: the identity account in DGE Entra ID. Missing means active. */
   accountStatus?: AccountStatus;
+  /** FRS-UDP-UM V1.0 UM-FR-069 / UC-17: the customer’s access to the UDP, set by the UDP Access Administrator. Missing means active. */
+  udpAccess?: UdpAccessStatus;
   /** FR-WF-03: staff claims from DGE (employee number and grade). */
   employeeNumber?: string;
   grade?: string;

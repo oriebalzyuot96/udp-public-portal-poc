@@ -1,11 +1,13 @@
-import type { RepresentativeRole } from '../enums/representative-role.enum';
+import type { NominationStatus } from '../enums/nomination-status.enum';
 
-/** A grant made by the owner in the portal: who, which role, limited to which service, until when (FR-EST-04). */
+/** A representative nominated by the signatory (FRS-UDP-UM V1.0 UC-14, UM-FR-062, UM-FR-063). */
 export interface RepresentativeGrant {
   id: string;
   personId: string;
-  role: RepresentativeRole;
-  /** A task id, or '' for every service of the establishment. */
+  /** A business task id, or '' for every service of the establishment. */
   service: string;
   until: string;
+  status: NominationStatus;
+  /** A change of scope the signatory asked for, waiting for validation; the current scope stays meanwhile. */
+  requestedService: string | null;
 }

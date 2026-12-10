@@ -261,7 +261,7 @@
     "externalTypeId": "1",
     "provider": "uae-pass",
     "assurance": "SOP3",
-    "title": "Visitor",
+    "title": "Visitor, passport only (no Emirates ID)",
     "orgUnit": null,
     "region": null,
     "customerType": "visitor",
@@ -464,5 +464,24 @@
     "workforce": "contractor",
     "sponsorId": "p-ali",
     "contractEnd": "2027-02-28"
+  },
+  {
+    "id": "p-khalfan",
+    "name": "Khalfan Saeed Al Ketbi",
+    "population": "customer",
+    "userTypeId": "2",
+    "externalTypeId": "1",
+    "provider": "uae-pass",
+    "assurance": "SOP2",
+    "title": "Citizen, UDP access suspended (test)",
+    "orgUnit": null,
+    "region": null,
+    "customerType": "citizen",
+    "platformRoles": [
+      "r-customer"
+    ],
+    "oid": "oid:c9k2",
+    "udpCid": "UDP-C-100861",
+    "udpAccess": "suspended"
   }
 ]

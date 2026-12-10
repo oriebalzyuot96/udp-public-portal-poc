@@ -14,7 +14,7 @@ import '../styles/portal.scss';
 
 /**
  * Where a local (old application) account lands after sign-in: a stand-in for its own application
- * (UC-14, FR-LOC-06, UM-FR-059). It reaches that application and its own records only; the public portal is refused.
+ * (FRS-UDP-UM V1.0 UC-15, UM-FR-031, UM-FR-064; SRS-SS-IAMAUTH FR-LOC-06). It reaches that application and its own records only; the public portal is refused.
  */
 export function LocalAppPage() {
   const { t } = useI18n();
@@ -26,7 +26,7 @@ export function LocalAppPage() {
   const linked = status.standing === CustomerStanding.LocalLinked;
 
   return (
-    <Page title={t('localApp.title', { app })} lead={t('localApp.lead', { app })} source="UC-14 · FR-LOC-06 · UM-FR-059 · AS-APP-03" help={<p>{t('localApp.help', { app })}</p>}>
+    <Page title={t('localApp.title', { app })} lead={t('localApp.lead', { app })} source="FRS-UDP-UM V1.0 UC-15 · UM-FR-031 · UM-FR-064 · FR-LOC-06 · AS-APP-03" help={<p>{t('localApp.help', { app })}</p>}>
       <AidLabel kind={AidKind.Simulation} />
       <PortalIdentityCard person={person} status={status} actingAs={t('portal.self')} />
 

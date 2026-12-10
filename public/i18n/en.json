@@ -268,7 +268,7 @@
     },
     "legacy": {
       "_": "Old public application accounts",
-      "lead": "Sign in with email and password; the first sign-in moves the password to the new tenant."
+      "lead": "Only during the transition: the approved alternative route for an existing application account. Your password stays with the identity service; UDP services never receive it."
     },
     "hero": {
       "eyebrow": "Try it as a real person",
@@ -280,7 +280,8 @@
       "step1": "ADAFSA sign-in page",
       "step2": "UAE PASS: Emirates ID, email or phone",
       "step3": "Approve on the phone and share data",
-      "step4": "ICP check, customer type, session"
+      "step4": "ICP check, customer type, session",
+      "public": "Look up a ZADNA Rating result, no sign-in needed"
     },
     "confirm": {
       "title": "Sign in as {name}?",
@@ -320,7 +321,7 @@
       "new": "New or returning customer: UAE PASS",
       "newText": "Citizens, residents and visitors all use UAE PASS. Your customer type comes from your verified data, never from a form.",
       "legacy": "Account from an old application: email and password",
-      "legacyText": "Only for accounts that already exist. The password moves at the first sign-in. New accounts are not created here.",
+      "legacyText": "Only for accounts that already exist, and only during the transition. The identity service checks your password; UDP services never receive it. New accounts are not created here.",
       "staff": "ADAFSA staff: DGE Entra ID",
       "staffText": "Staff sign in with their government account and MFA, not on this page."
     }
@@ -439,7 +440,7 @@
     },
     "moved": {
       "title": "Your account has moved",
-      "text": "From now on you sign in here with the same details and password, plus a one-time code. The old {app} sign-in is closed.",
+      "text": "During the transition you sign in here with the same details and password, plus a one-time code; the old {app} sign-in is closed. Link UAE PASS to keep your records under your ADAFSA Profile ID.",
       "continue": "Continue to my services"
     },
     "test": {
@@ -2392,7 +2393,9 @@
       "loaLocal": "Works: your application and own records",
       "loaUaePass": "Works: all services for a verified account ({level})",
       "tryUaePass": "Try signing in with UAE PASS",
-      "toast": "UAE PASS linked to your account."
+      "toast": "UAE PASS linked to your account.",
+      "alias": "Former user name, kept as an alias",
+      "rules": "Linked after you proved you hold the account and UAE PASS verified you. Nothing was merged on an e-mail, a user name or a name, and your password was not passed to UDP services. The old sign-in works only until the end of the transition."
     },
     "refused": {
       "title": "The accounts were not linked",
@@ -2495,7 +2498,8 @@
       "title": "Your records",
       "own": "You see only records you own, or records of an establishment you are currently authorised to act for.",
       "notFound": "A record that is not yours shows as \"not found\", not as \"refused\", so nobody can tell it exists.",
-      "masked": "Sensitive fields are masked, for example the Emirates ID shows only its last four digits, and the page says the value is hidden."
+      "masked": "Sensitive fields are masked, for example the Emirates ID shows only its last four digits, and the page says the value is hidden.",
+      "previousOwner": "After a farm changes owner, the previous owner keeps no automatic access to its records. A service domain may allow them to consult history, limited to their records and their period of ownership, with a justification; each reading is recorded."
     },
     "est": {
       "title": "Acting for an establishment",
@@ -2507,16 +2511,16 @@
     },
     "legacy": {
       "title": "Your existing account",
-      "ownApp": "This account reaches only its own application and your records there; the public portal is not part of it.",
+      "ownApp": "Your old application sign-in is an approved alternative route, only during the transition. It reaches your own application and your records there; the public portal is not part of it.",
       "noEstablishment": "It cannot act for an establishment or do actions that need a verified UAE PASS account.",
-      "link": "Linking to UAE PASS needs proof of both in one session, or a matching verified Emirates ID. Never by name, mobile or e-mail alone."
+      "link": "Your account is linked to your stable ADAFSA Profile ID only after you prove you hold it and your identity is verified. Your former user name stays as an alias of its application during the transition. Accounts are never merged on an e-mail, a user name or a name alone, and your password is never passed to UDP services.",
+      "shared": "A company account that several persons share is not carried over. The company is represented by named persons, each with their own sign-in. Anything done with the shared account before is recorded as the shared account, not as a person."
     },
     "open": {
       "title": "Not decided yet in the documents",
       "lead": "These points are open with ADAFSA; the POC shows a proposal.",
       "services": "Exactly which services are open to visitors and to basic (SOP1) accounts.",
       "profile": "Whether a customer needs a UDP profile or an onboarding step after the first UAE PASS sign-in.",
-      "previousOwner": "Open point, not a rule: after a farm is sold, may the previous owner still read the records from their period of ownership? SRS-SS-AUTHZ (AS-OWN-09) and SRS-SS-IAMAUTH (FR-CU-10) say yes, read only; the FRS (AC-UM-27) says no, unless the domain allows consulting history, with each reading recorded. ADAFSA must choose.",
       "registration": "How new users of the four existing applications register after the cut-over."
     },
     "note": "Dummy rules for the POC, from:"
@@ -2646,7 +2650,7 @@
   "localApp": {
     "title": "{app}",
     "lead": "Your {app} account opens this application and your own records only.",
-    "help": "This page stands in for the {app} application. A local account (an account moved from one of the four older applications) reaches only the application it belongs to, the records it owns and the records that application relates to it. The public portal is refused until you link UAE PASS and sign in with it (UC-14, FR-LOC-06, FR-LOC-07).",
+    "help": "This page stands in for the {app} application. Your existing account signs in here through the approved alternative route, only during the transition. It reaches the application it belongs to, the records it owns and the records that application relates to it. The public portal opens once you link UAE PASS: your account is then linked to your stable ADAFSA Profile ID and your former user name stays as an alias of {app} (FRS-UDP-UM V1.0 UC-15, UM-FR-031, UM-FR-065; FR-LOC-06, FR-LOC-07).",
     "signedInWith": "Signed in with",
     "account": "Your {app} account (LOCAL)",
     "records": "Your records in this application",
@@ -2735,12 +2739,19 @@
       "type": "Customer type",
       "loa": "Assurance level",
       "region": "Region",
-      "establishments": "Establishments you act for"
+      "establishments": "Establishments you act for",
+      "profileId": "ADAFSA Profile ID (stable, not editable)",
+      "identity": "Identity evidence",
+      "subject": "Identity provider subject",
+      "signInIds": "Sign-in identifiers",
+      "alias": "Former user name (alias)"
     },
     "source": {
       "uaePass": "UAE PASS",
       "you": "You",
-      "delegation": "Delegation service"
+      "delegation": "Delegation service",
+      "icp": "ICP, through UAE PASS",
+      "customerMgmt": "UDP customer management"
     },
     "correction": {
       "button": "Request correction",
@@ -2792,56 +2803,87 @@
       "none": "Nothing has been done on your behalf.",
       "who": "Done by",
       "what": "Action"
+    },
+    "alias": {
+      "value": "{name} ({app})"
+    },
+    "identity": {
+      "eid": "Emirates ID {value}",
+      "noEid": "No Emirates ID: passport and unified number {value}. You may still use every service that allows it.",
+      "legacy": "Held by your existing application until you link UAE PASS"
+    },
+    "ids": {
+      "note": "Your Profile ID stays the same whatever the application, the channel or the way you sign in. Your name and identity data come from ICP and are not changed here. Profiles are never merged automatically."
     }
   },
   "reps": {
     "title": "Representatives of the establishment",
-    "lead": "Give other verified persons the Agent or Administrator role for this establishment, limited to a service and an end date, and revoke it.",
+    "lead": "Name the persons who act for this establishment. Only the signatory nominates, and each nomination is validated by the corporate authority process before it gives any right.",
     "chooseFirst": "Choose the establishment you act for first.",
     "choose": "Choose establishment",
     "for": "For {establishment}",
-    "grantTitle": "Give a role",
-    "grantLead": "Only verified UAE PASS users can be given a role. An Agent is limited to one service; an Administrator may give roles too.",
+    "grantTitle": "Nominate a representative",
+    "grantLead": "The person signs in with their own verified UAE PASS account (SOP2 or higher). Choose the business tasks and the period.",
     "field": {
       "who": "Person",
       "whoEmpty": "Choose a person",
-      "role": "Role",
       "service": "Limited to",
       "days": "For"
     },
     "days": "{count} days",
-    "role": {
-      "agent": "Agent",
-      "administrator": "Establishment administrator"
-    },
     "service": {
       "all": "Every service",
       "permits": "Import permits",
       "viewFarm": "View farms",
       "manageFarm": "Manage farms"
     },
-    "grant": "Give the role",
     "error": {
-      "who": "Choose the person."
+      "who": "Choose the person.",
+      "self": "You cannot nominate yourself. Nobody grants a right to themself."
     },
+    "revoked": "{name} can no longer act for the establishment.",
+    "notOwner": "Only the signatory of the establishment, established from the company records, nominates representatives. Being a registered owner, a representative or an agent does not give that authority by itself.",
     "granted": {
-      "_": "{name} has the role until {until}.",
-      "title": "Roles given here"
+      "title": "Representatives nominated here",
+      "lead": "A nomination gives nothing until it is validated. After its end date the right cannot be used."
     },
-    "revoked": "{name} no longer has the role.",
-    "notOwner": "Only the owner (signatory) or an establishment administrator may give roles.",
-    "none": "No role given yet.",
+    "none": "No representative nominated yet.",
     "col": {
       "until": "Until",
       "action": "Action",
       "capacity": "Capacity",
-      "case": "Delegation case"
+      "case": "Delegation case",
+      "status": "Status"
     },
     "revoke": "Revoke",
     "fromService": {
       "title": "From the Delegation service",
       "lead": "Read-only here: these come from the Delegation service and are changed there."
-    }
+    },
+    "nominate": "Nominate",
+    "nominated": "{name} is nominated. No right applies until the corporate authority process validates it.",
+    "validated": "{name} may act for the establishment, within the approved tasks, until {until}.",
+    "notActivated": "Not activated: the scope asked for {name} goes beyond your own validated authority.",
+    "changeRequested": "The change of scope for {name} waits for validation. The current scope stays meanwhile.",
+    "scopeChanged": "The new scope of {name} is validated.",
+    "authority": "Your own validated authority covers: {scope} (sample values from the company records). You cannot nominate beyond it.",
+    "rules": "The first signatory comes from the company records, not from another user. A licence, a training or a job at the establishment never gives a right to act by itself.",
+    "status": {
+      "pending": "Waiting for validation",
+      "active": "Active",
+      "notActivated": "Not activated",
+      "revoked": "Removed",
+      "expired": "Expired",
+      "changePending": "change waiting for validation"
+    },
+    "simulateValidation": "Simulate: corporate authority validates",
+    "changeScope": "Change scope",
+    "change": {
+      "title": "Change the scope of {name}",
+      "lead": "The new scope applies only after the corporate authority process validates it.",
+      "send": "Ask for the change"
+    },
+    "removedKeeps": "A removed representative keeps their own customer access and their rights for other companies. The other representatives and the records of the establishment are not affected."
   },
   "licence": {
     "valid": "Licence valid until {date}",
@@ -2906,5 +2948,75 @@
       "why": "Why we need it",
       "who": "Used by"
     }
+  },
+  "udpAccess": {
+    "suspended": {
+      "title": "Your access to the UDP is suspended.",
+      "text": "Your UAE PASS sign-in still works, but every protected operation is refused, acting for a company included. Your profile, records and history are kept. Contact ADAFSA customer service to know why and how to restore it."
+    },
+    "ended": {
+      "title": "Your access to the UDP has ended.",
+      "text": "Protected operations stay unavailable. Your profile, records and history are kept under the ADAFSA retention policy; a new start follows an authorised process."
+    },
+    "recordsKept": "Your records are kept. They are shown again when your access is restored.",
+    "refused": "Refused: your access to the UDP is suspended. Your UAE PASS session does not override it.",
+    "notNow": "Not usable while your access is suspended"
+  },
+  "zadna": {
+    "title": "ZADNA Rating: latest evaluation result",
+    "lead": "Anyone can read the latest published result of a food establishment, without signing in.",
+    "noSignIn": "You are not signed in. This page shows published information only; it creates no profile and gives no right on anything else.",
+    "sampleNote": "Sample establishments and grades. ZADNA Rating and its operations are named in the FRS (UC-16).",
+    "search": {
+      "title": "Find an establishment",
+      "label": "Establishment name or area",
+      "placeholder": "For example: Al Bustan, or Al Ain",
+      "none": "No establishment matches."
+    },
+    "col": {
+      "name": "Establishment",
+      "area": "Area",
+      "action": "Result"
+    },
+    "show": "Show the latest result",
+    "result": {
+      "title": "{name}: latest published result",
+      "lead": "Only what is published. No inspector, owner, history or personal data is returned.",
+      "grade": "Grade",
+      "date": "Published on",
+      "protected": "Sending an inquiry or feedback, and seeing past results, need you to sign in."
+    },
+    "op": {
+      "viewLatest": "View the latest evaluation result",
+      "inquiry": "Send an inquiry",
+      "feedback": "Give feedback",
+      "history": "View past results",
+      "received": "Review inquiries and feedback received"
+    },
+    "exp": {
+      "allowed": "Allowed",
+      "notAllowed": "Not allowed",
+      "allowedControls": "Allowed, subject to the applicable controls",
+      "customerPerms": "Subject to the applicable customer permissions",
+      "noOwner": "No owner access by default",
+      "ownOnly": "Own authorised establishment only"
+    },
+    "exposure": {
+      "title": "Who may do what in ZADNA Rating",
+      "lead": "Only the first operation is declared a public read. Everything else needs a sign-in and the matching rights.",
+      "col": {
+        "op": "Operation",
+        "anonymous": "Visitor, not signed in",
+        "customer": "Registered customer",
+        "owner": "Authorised establishment owner"
+      },
+      "note": "The list of operations each service declares public is decided by ADAFSA."
+    },
+    "signIn": {
+      "title": "Sign in to continue",
+      "lead": "This operation is protected. Sign in with UAE PASS; nothing of it is shown before.",
+      "go": "Sign in with UAE PASS"
+    },
+    "signedIn": "You are signed in. In the real system this opens the ZADNA application with your sign-in; it is not part of this POC."
   }
 }

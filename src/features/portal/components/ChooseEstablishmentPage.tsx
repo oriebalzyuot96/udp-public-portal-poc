@@ -13,6 +13,8 @@ import { CustomerStanding } from '../enums/customer-standing.enum';
 import { useLinkedEstablishments } from '../hooks/use-linked-establishments.hook';
 import { customerStatus } from '../utils/customer-status.util';
 import '../styles/portal.scss';
+import { udpAccessBlocked } from '../utils/udp-access-blocked.util';
+import { UdpAccessSuspendedAlert } from './UdpAccessSuspendedAlert';
 
 const INDIVIDUAL = 'individual';
 
@@ -44,7 +46,9 @@ export function ChooseEstablishmentPage() {
 
   return (
     <Page title={t('establishment.title')} lead={t('establishment.lead')} source="SRS-SS-IAMAUTH 4.5 · FR-EST-01, FR-EST-02" width={PageWidth.Narrow}>
-      {!verified ? (
+      {udpAccessBlocked(person) ? (
+        <UdpAccessSuspendedAlert person={person} />
+      ) : !verified ? (
         <UiInlineAlert tone={UiTone.Warning}>{t('establishment.notVerified')}</UiInlineAlert>
       ) : linked.length === 0 ? (
         <UiEmptyState icon={IconName.Building} text={t('establishment.none')} />

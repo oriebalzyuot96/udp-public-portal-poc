@@ -1,4 +1,4 @@
-// What a public user may do after sign-in (SRS-SS-IAMAUTH 4.4, 4.5, 5.14; FRS-UDP-UM UC-02, UC-03, UC-14).
+// What a public user may do after sign-in (SRS-SS-IAMAUTH 4.4, 4.5, 5.14; FRS-UDP-UM UC-02, UC-03, UC-15, UC-16; FRS-UDP-UM V1.0).
 module.exports = [
 ['publicType.title','What you can do here','ما يمكنك فعله هنا'],
 ['publicType.lead','Signing in gives no access by itself. What you see follows your customer type, set at every sign-in from verified UAE PASS data only, never from what you type.','الدخول وحده لا يمنح أي صلاحية. ما تراه يتبع نوعك كمتعامل، ويُحدَّد عند كل دخول من بيانات UAE PASS الموثّقة فقط، لا مما تكتبه أنت.'],
@@ -43,14 +43,13 @@ module.exports = [
 ['publicType.est.stop','If the delegation is revoked or the licence is no longer valid, access stops within 5 minutes.','إذا أُلغي التفويض أو لم تعد الرخصة سارية، يتوقف الوصول خلال 5 دقائق.'],
 ['publicType.est.external','The public portal offers only actions declared for external users; internal actions are never reachable from here.','البوابة العامة تعرض فقط الإجراءات المعلنة للمستخدمين الخارجيين، ولا يمكن الوصول إلى الإجراءات الداخلية من هنا أبدًا.'],
 ['publicType.legacy.title','Your existing account','حسابك القائم'],
-['publicType.legacy.ownApp','This account reaches only its own application and your records there; the public portal is not part of it.','هذا الحساب يصل إلى تطبيقه وسجلاتك فيه فقط، والبوابة العامة ليست ضمنه.'],
+["publicType.legacy.ownApp","Your old application sign-in is an approved alternative route, only during the transition. It reaches your own application and your records there; the public portal is not part of it.","الدخول بحساب تطبيقك القديم طريق بديل معتمد، وخلال فترة الانتقال فقط. يصل إلى تطبيقك وسجلاتك فيه، والبوابة العامة ليست ضمنه."],
 ['publicType.legacy.noEstablishment','It cannot act for an establishment or do actions that need a verified UAE PASS account.','لا يمكنه التصرف عن منشأة ولا تنفيذ إجراءات تحتاج حساب UAE PASS موثّقًا.'],
-['publicType.legacy.link','Linking to UAE PASS needs proof of both in one session, or a matching verified Emirates ID. Never by name, mobile or e-mail alone.','الربط بـ UAE PASS يحتاج إثبات الحسابين في الجلسة نفسها، أو تطابق هوية إماراتية موثّقة. لا يتم أبدًا بالاسم أو الجوال أو البريد وحدها.'],
+["publicType.legacy.link","Your account is linked to your stable ADAFSA Profile ID only after you prove you hold it and your identity is verified. Your former user name stays as an alias of its application during the transition. Accounts are never merged on an e-mail, a user name or a name alone, and your password is never passed to UDP services.","يُربط حسابك برقم ملفك الثابت في الهيئة فقط بعد أن تثبت أنك تملكه ويُتحقق من هويتك. يبقى اسم المستخدم السابق اسمًا بديلًا في تطبيقه خلال فترة الانتقال. لا تُدمج الحسابات أبدًا بناءً على البريد أو اسم المستخدم أو الاسم وحده، ولا تُمرَّر كلمة مرورك إلى خدمات UDP أبدًا."],
 ['publicType.open.title','Not decided yet in the documents','ما لم يُحسم بعد في الوثائق'],
 ['publicType.open.lead','These points are open with ADAFSA; the POC shows a proposal.','هذه النقاط مفتوحة مع الهيئة، والنموذج يعرض مقترحًا.'],
 ['publicType.open.services','Exactly which services are open to visitors and to basic (SOP1) accounts.','أي الخدمات بالتحديد مفتوحة للزوار ولحسابات SOP1.'],
 ['publicType.open.profile','Whether a customer needs a UDP profile or an onboarding step after the first UAE PASS sign-in.','هل يحتاج المتعامل بروفايلًا في UDP أو خطوة تسجيل بعد أول دخول بـ UAE PASS.'],
-['publicType.open.previousOwner','Open point, not a rule: after a farm is sold, may the previous owner still read the records from their period of ownership? SRS-SS-AUTHZ (AS-OWN-09) and SRS-SS-IAMAUTH (FR-CU-10) say yes, read only; the FRS (AC-UM-27) says no, unless the domain allows consulting history, with each reading recorded. ADAFSA must choose.','نقطة مفتوحة وليست قاعدة: بعد بيع المزرعة، هل يقرأ المالك السابق سجلات فترة ملكيته؟ يقول SRS-SS-AUTHZ ‏(AS-OWN-09) وSRS-SS-IAMAUTH ‏(FR-CU-10) نعم، للقراءة فقط؛ وتقول FRS ‏(AC-UM-27) لا، إلا إن سمح النطاق بالاطلاع على التاريخ مع تسجيل كل قراءة. على الهيئة أن تختار.'],
 ['publicType.open.registration','How new users of the four existing applications register after the cut-over.','كيف يسجّل المستخدمون الجدد للتطبيقات الأربعة القائمة بعد الانتقال.'],
 ['publicType.note','Dummy rules for the POC, from:','قواعد تجريبية للنموذج، مصدرها:'],
 ];

@@ -49,6 +49,8 @@ const RECORD_RULES: RuleLine[] = [
   { key: 'publicType.records.own', sources: ['FR-CU-07', 'FR-CU-08'] },
   { key: 'publicType.records.notFound', sources: ['DR-11', 'VE-005'] },
   { key: 'publicType.records.masked', sources: ['FR-DP-02', 'NFR-09'] },
+  // FRS-UDP-UM V1.0 settles it for User Management: no automatic access; history only if the domain allows it.
+  { key: 'publicType.records.previousOwner', sources: ['UM-FR-045', 'AC-UM-27'] },
 ];
 const ESTABLISHMENT_RULES: RuleLine[] = [
   { key: 'publicType.est.list', sources: ['FR-EST-01'] },
@@ -58,15 +60,14 @@ const ESTABLISHMENT_RULES: RuleLine[] = [
   { key: 'publicType.est.external', sources: ['FR-CH-02'] },
 ];
 const LEGACY_RULES: RuleLine[] = [
-  { key: 'publicType.legacy.ownApp', sources: ['FR-LOC-06', 'BR-UM-17'] },
-  { key: 'publicType.legacy.noEstablishment', sources: ['FR-LOC-06', 'AC-21'] },
-  { key: 'publicType.legacy.link', sources: ['FR-LOC-07', 'AC-22'] },
+  { key: 'publicType.legacy.ownApp', sources: ['FR-LOC-06', 'UM-FR-031', 'UM-FR-064'] },
+  { key: 'publicType.legacy.noEstablishment', sources: ['FR-LOC-06', 'AC-21', 'UM-FR-044'] },
+  { key: 'publicType.legacy.link', sources: ['FR-LOC-07', 'AC-22', 'UM-FR-065', 'UM-FR-066', 'BR-UM-20'] },
+  { key: 'publicType.legacy.shared', sources: ['UM-FR-067', 'UM-FR-068', 'BR-UM-19', 'AC-UM-38'] },
 ];
 const OPEN_POINTS: RuleLine[] = [
   { key: 'publicType.open.services', sources: ['Q-05'] },
   { key: 'publicType.open.profile', sources: ['UM-OP-02', 'UM-FR-034'] },
-  // AS-OWN-09 / FR-CU-10 keep read access; AC-UM-27 / UM-FR-045 refuse it: an open point, never applied as a rule.
-  { key: 'publicType.open.previousOwner', sources: ['AS-OWN-09', 'FR-CU-10', 'AC-UM-27', 'UM-FR-045'] },
   { key: 'publicType.open.registration', sources: ['UM-OP-27', 'Q-LOC-03'] },
 ];
 

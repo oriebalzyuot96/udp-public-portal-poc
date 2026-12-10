@@ -1,4 +1,4 @@
-/** The steps of the sign-in with an existing account of a legacy public application (FRS UC-14). */
+/** The steps of the sign-in with an existing account of a legacy public application (FRS-UDP-UM V1.0 UC-15). */
 export enum AccountStep {
   /** Identifier (username, e-mail or mobile) and password. */
   SignIn = 'sign-in',

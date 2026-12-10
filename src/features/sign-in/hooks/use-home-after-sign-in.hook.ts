@@ -11,7 +11,7 @@ import { customerStatus } from '../../portal/utils/customer-status.util';
 /**
  * Where a public user lands after signing in: a verified customer (SOP2/3) linked to
  * more than one establishment chooses who to act for first (FR-EST-01/02); a local (old application) account on
- * the stand-in for its own application (UC-14, FR-LOC-06); everyone else on the portal.
+ * the stand-in for its own application (FRS-UDP-UM V1.0 UC-15, FR-LOC-06); everyone else on the portal.
  */
 export function useHomeAfterSignIn(): (person: Person) => string {
   const { sel } = useAccessStore();

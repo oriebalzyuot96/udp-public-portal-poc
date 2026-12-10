@@ -20,8 +20,8 @@ import '../styles/sign-in.scss';
 import { PersonaCard } from './PersonaCard';
 
 /**
- * The way in to the public portal (SRS-SS-IAMAUTH 5.14, FRS UC-14): UAE PASS, or the username and password of an
- * existing application account. Below, test personas let a reviewer jump straight in. Staff use the private portal.
+ * The way in to the public portal (SRS-SS-IAMAUTH 5.14, FRS-UDP-UM V1.0 UC-02, UC-15, UC-16): UAE PASS, or, only during
+ * the transition, the approved alternative route of an existing application account; and a public read open without sign-in. Below, test personas let a reviewer jump straight in. Staff use the private portal.
  */
 export function SignInPage() {
   const { t, local } = useI18n();
@@ -51,6 +51,9 @@ export function SignInPage() {
           <div className="sign-in-hero__actions">
             <UaePassButton to={RoutePath.CustomerSignIn} />
             <UiButton variant={UiButtonVariant.Secondary} icon={IconName.Key} to={RoutePath.LocalAccount}>{t('signIn.hero.legacy')}</UiButton>
+          </div>
+          <div className="u-cluster">
+            <UiButton variant={UiButtonVariant.Ghost} icon={IconName.Globe} to={RoutePath.PublicZadna}>{t('signIn.hero.public')}</UiButton>
           </div>
         </div>
         <ol className="sign-in-hero__steps" aria-label={t('signIn.hero.stepsLabel')}>

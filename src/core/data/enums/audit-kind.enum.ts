@@ -27,4 +27,14 @@ export enum AuditKind {
   AccessRestored = 'Access.Restored',
   /** FR-CH-04: a request outside a portal’s group. */
   SecurityChannel = 'Security.ChannelViolation',
+  /** FRS-UDP-UM V1.0 UM-FR-068 / 11.4: corporate representative authority nominated, validated, changed, revoked or not activated. */
+  RepresentativeNominated = 'Representative.Nominated',
+  RepresentativeValidated = 'Representative.Validated',
+  RepresentativeNotActivated = 'Representative.NotActivated',
+  RepresentativeScopeChanged = 'Representative.ScopeChanged',
+  RepresentativeRevoked = 'Representative.Revoked',
+  /** UC-16 / 11.4: a public operation used without sign-in, with its access class; no customer identity is created. */
+  PublicOperationAccessed = 'PublicOperation.Accessed',
+  /** UC-17 / 11.4: an operation refused because the customer’s access to the UDP is suspended or ended. */
+  UdpAccessRefused = 'UdpAccess.Refused',
 }
