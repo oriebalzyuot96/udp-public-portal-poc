@@ -1,6 +1,5 @@
 import { useState } from 'react';
 import { Navigate } from 'react-router';
-import { REGION_LABEL } from '../../../core/authz/constants/labels.constants';
 import { AuditKind } from '../../../core/data/enums/audit-kind.enum';
 import { DelegationStatus } from '../../../core/data/enums/delegation-status.enum';
 import { StoreAction } from '../../../core/data/enums/store-action.enum';
@@ -9,7 +8,7 @@ import { assuranceKey } from '../../../core/data/utils/assurance-label.util';
 import { useI18n } from '../../../core/i18n/providers/I18nProvider';
 import { RoutePath } from '../../../core/routes/enums/route-path.enum';
 import { useSession } from '../../../core/session/providers/SessionProvider';
-import { IconName, UiBadge, UiButton, UiButtonSize, UiButtonVariant, UiConfirmDialog, UiConfirmTone, UiInlineAlert, UiSection, UiTable, UiTag, UiTextarea, UiTone, maskEmiratesId, useToast } from '../../../shared/ui';
+import { IconName, UiBadge, UiButton, UiButtonSize, UiButtonVariant, UiConfirmDialog, UiConfirmTone, UiInlineAlert, UiSection, UiTable, UiTextarea, UiTone, maskEmiratesId, useToast } from '../../../shared/ui';
 import { AidLabel } from '../../layout/components/AidLabel';
 import { Page } from '../../layout/components/Page';
 import { AidKind } from '../../layout/enums/aid-kind.enum';
@@ -59,7 +58,7 @@ export function MyDataPage() {
   const account = person.provider === IdentityProvider.UaePass ? uaePassAccounts.find((a) => a.personId === person.id) : undefined;
   const legacy = person.provider === IdentityProvider.LocalAccount ? LEGACY_ACCOUNTS.find((a) => a.personId === person.id) : undefined;
   const blocked = udpAccessBlocked(person);
-  // FRS-UDP-UM V1.0 UM-FR-019, UM-FR-061, 11.2: the stable ADAFSA Profile ID, the identity-provider subject, the sign-in
+  // FRS-UDP-UM V1.0 UM-FR-061, BR-UM-20, 11.2: the stable ADAFSA Profile ID, the identity-provider subject, the sign-in
   // identifiers and the identity evidence are four different things. Identity data comes from ICP and is not changed here.
   const identity = account?.emiratesId
     ? t('myData.identity.eid', { value: maskEmiratesId(account.emiratesId) })
@@ -76,7 +75,6 @@ export function MyDataPage() {
       : { id: 'signin', label: t('myData.item.signInIds'), value: account ? `${account.email} · +${account.mobile}` : '—', source: fromUaePass, correctable: false },
     { id: 'type', label: t('myData.item.type'), value: local(person.title), source: legacy ? legacy.app : fromUaePass, correctable: false },
     { id: 'loa', label: t('myData.item.loa'), value: t(assuranceKey(person.assurance)), source: t(PROVIDER_LABEL[person.provider]), correctable: false },
-    { id: 'region', label: t('myData.item.region'), value: person.region ? t(REGION_LABEL[person.region]) : '—', source: t('myData.source.you'), correctable: !blocked },
     { id: 'establishments', label: t('myData.item.establishments'), value: blocked ? t('udpAccess.notNow') : establishments.join(t('common.listSeparator')) || '—', source: t('myData.source.delegation'), correctable: false },
   ];
 
@@ -106,7 +104,7 @@ export function MyDataPage() {
   };
 
   return (
-    <Page title={t('myData.title')} lead={t('myData.lead')} source="SRS-SS-IAMAUTH FR-DP-05 · FR-DP-06 · FRS-UDP-UM V1.0 UM-FR-019 · UM-FR-061 · 11.2">
+    <Page title={t('myData.title')} lead={t('myData.lead')} source="SRS-SS-IAMAUTH FR-DP-05 · FR-DP-06 · FRS-UDP-UM V1.0 UM-FR-061 · BR-UM-20 · 11.2">
       {blocked && <UdpAccessSuspendedAlert person={person} />}
       <UiSection title={t('myData.held')} icon={IconName.User}>
         <UiTable<MyDataRow>
@@ -126,7 +124,7 @@ export function MyDataPage() {
           ]}
         />
         <UiInlineAlert icon={IconName.Info}>
-          {t('myData.ids.note')} <UiTag>UM-FR-019</UiTag> <UiTag>UM-FR-061</UiTag> <UiTag>BR-UM-20</UiTag>
+          {t('myData.ids.note')}
         </UiInlineAlert>
         <div className="u-cluster">
           <UiButton variant={UiButtonVariant.Ghost} icon={IconName.Minus} onClick={() => setDeleting(true)}>{t('myData.deletion.button')}</UiButton>
