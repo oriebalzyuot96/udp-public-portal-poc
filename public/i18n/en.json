@@ -2880,5 +2880,31 @@
     "markReviewed": "Mark reviewed",
     "reviewed": "Reviewed",
     "aid": "Not a wireframe of the SRS: it shows FR-WF-06 and BR-12, which the real system does in DGE privileged access"
+  },
+  "consent": {
+    "purpose": {
+      "name": "To address you and show your name on records.",
+      "idn": "To find the farms, permits and records that are yours.",
+      "nationality": "Some permits depend on nationality.",
+      "mobile": "To send you notices about your requests.",
+      "email": "To send you notices and copies of decisions.",
+      "userType": "To know which services your account level can open."
+    },
+    "used": {
+      "all": "Every service",
+      "records": "Farms, vaccinations, permits",
+      "permits": "Import and export permits only",
+      "notices": "Notices only; never shared with partners",
+      "level": "Sign-in and access checks"
+    },
+    "mine": {
+      "title": "What we asked UAE PASS for, and why",
+      "lead": "ADAFSA asks only for what its services need. Each item has a purpose; a service that does not need an item does not receive it."
+    },
+    "col": {
+      "what": "Data",
+      "why": "Why we need it",
+      "who": "Used by"
+    }
   }
 }

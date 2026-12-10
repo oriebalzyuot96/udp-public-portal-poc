@@ -7,12 +7,15 @@ export const RETURN_STEP_MS = 700;
 /** Time to read the phone's "done" screen before the page moves on. */
 export const PHONE_DONE_MS = 900;
 
-/** What ADAFSA asks UAE PASS to share (the consent screen). */
-export const CONSENT_FIELDS: TranslationKey[] = [
-  'uaePass.consent.name',
-  'uaePass.consent.idn',
-  'uaePass.consent.nationality',
-  'uaePass.consent.mobile',
-  'uaePass.consent.email',
-  'uaePass.consent.userType',
+/**
+ * FR-DP-03: what ADAFSA asks UAE PASS to share, why each attribute is needed, and which services use it. Only these are
+ * requested; a service that needs none of an attribute does not receive it.
+ */
+export const CONSENT_FIELDS: { label: TranslationKey; purpose: TranslationKey; usedBy: TranslationKey }[] = [
+  { label: 'uaePass.consent.name', purpose: 'consent.purpose.name', usedBy: 'consent.used.all' },
+  { label: 'uaePass.consent.idn', purpose: 'consent.purpose.idn', usedBy: 'consent.used.records' },
+  { label: 'uaePass.consent.nationality', purpose: 'consent.purpose.nationality', usedBy: 'consent.used.permits' },
+  { label: 'uaePass.consent.mobile', purpose: 'consent.purpose.mobile', usedBy: 'consent.used.notices' },
+  { label: 'uaePass.consent.email', purpose: 'consent.purpose.email', usedBy: 'consent.used.notices' },
+  { label: 'uaePass.consent.userType', purpose: 'consent.purpose.userType', usedBy: 'consent.used.level' },
 ];

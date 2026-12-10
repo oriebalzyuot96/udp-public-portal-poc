@@ -378,6 +378,12 @@
     }
   }
 
+  &__purpose {
+    display: block;
+    @include text(12);
+    opacity: 0.75;
+  }
+
   &__consent {
     @include reset-list;
     @include stack(2);

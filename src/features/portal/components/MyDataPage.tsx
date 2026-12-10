@@ -20,6 +20,7 @@ import type { DataShare } from '../interfaces/data-share.interface';
 import type { MyDataRow } from '../interfaces/my-data-row.interface';
 import { MyActedFor } from './MyActedFor';
 import { MyContactPreferences } from './MyContactPreferences';
+import { CONSENT_FIELDS } from '../../sign-in/constants/sign-in-flow.constants';
 
 /**
  * FR-DP-05: the personal data UDP holds about the customer, with a correction request per item and a deletion request
@@ -103,6 +104,19 @@ export function MyDataPage() {
         <div className="u-cluster">
           <UiButton variant={UiButtonVariant.Ghost} icon={IconName.Minus} onClick={() => setDeleting(true)}>{t('myData.deletion.button')}</UiButton>
         </div>
+      </UiSection>
+
+      <UiSection title={t('consent.mine.title')} icon={IconName.Shield} lead={t('consent.mine.lead')}>
+        <UiTable<(typeof CONSENT_FIELDS)[number]>
+          caption={t('consent.mine.title')}
+          rows={CONSENT_FIELDS}
+          rowKey={(f) => f.label}
+          columns={[
+            { id: 'what', header: t('consent.col.what'), rowHeader: true, primary: true, cell: (f) => t(f.label) },
+            { id: 'why', header: t('consent.col.why'), cell: (f) => t(f.purpose) },
+            { id: 'who', header: t('consent.col.who'), cell: (f) => t(f.usedBy) },
+          ]}
+        />
       </UiSection>
 
       <MyContactPreferences person={person} />

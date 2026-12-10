@@ -47,7 +47,7 @@ export function UaePassPhone({ personName, screen, seconds, choices, onPick, onA
             <p className="phone__eyebrow">{t('uaePass.consent.eyebrow')}</p>
             <p className="phone__title">{t('uaePass.consent.title')}</p>
             <ul className="phone__consent">
-              {CONSENT_FIELDS.map((key) => <li key={key}><UiIcon name={IconName.Check} />{t(key)}</li>)}
+              {CONSENT_FIELDS.map((f) => <li key={f.label}><UiIcon name={IconName.Check} /><span><span>{t(f.label)}</span><span className="phone__purpose">{t(f.purpose)}</span></span></li>)}
             </ul>
             <div className="phone__actions">
               <UiButton fullWidth onClick={onAllow}>{t('uaePass.consent.allow')}</UiButton>
