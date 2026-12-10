@@ -289,8 +289,6 @@
       "yes": "Sign in",
       "role": "Role"
     },
-    "claims": "Token claims",
-    "claimsNote": "Services read these from the token. Permissions are never in the token.",
     "provider": {
       "dge": "DGE Entra ID",
       "uaePass": "UAE PASS",

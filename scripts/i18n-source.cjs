@@ -351,8 +351,6 @@ const T = [
 ["builder.noCreate.title","You cannot create roles","لا يمكنك إنشاء أدوار"],
 ["builder.noCreate.text","Creating a role needs the permission {permission}. Ask a domain administrator for it.","إنشاء دور يحتاج إلى الصلاحية {permission}. اطلبها من مدير النطاق."],
 ["builder.noCreate.back","Back to roles","العودة إلى الأدوار"],
-['signIn.claims','Token claims','بيانات الرمز'],
-['signIn.claimsNote','Services read these from the token. Permissions are never in the token.','تقرأ الخدمات هذه البيانات من الرمز. الصلاحيات لا تُوضع في الرمز أبدًا.'],
 ['signIn.provider.dge','DGE Entra ID','DGE Entra ID'],
 ['signIn.provider.uaePass','UAE PASS','الهوية الرقمية UAE PASS'],
 ['signIn.provider.local','Local account','حساب محلي'],

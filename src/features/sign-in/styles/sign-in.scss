@@ -247,23 +247,6 @@
   }
 }
 
-.claims {
-  @include stack(2);
-
-  summary {
-    display: flex;
-    align-items: center;
-    min-block-size: size(control-sm);
-    color: color(link);
-    @include text(14, 600);
-    cursor: pointer;
-
-    @include touch {
-      min-block-size: size(tap);
-    }
-  }
-}
-
 // The "sign in as…" confirmation: the person's picture, then what they can do.
 .sign-in-confirm {
   display: grid;
