@@ -115,6 +115,14 @@
       max-inline-size: 54rem;
     }
   }
+
+  // A step with one card only (no guide beside it): one column, so the card sits in the middle of the screen.
+  &:has(> :only-child) {
+    @include desktop-up {
+      grid-template-columns: minmax(0, 1fr);
+      max-inline-size: 30rem;
+    }
+  }
 }
 
 .flow-card {
