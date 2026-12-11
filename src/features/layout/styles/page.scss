@@ -38,3 +38,22 @@
   @include text(13);
   color: color(text-muted);
 }
+
+// A section placed straight on the page is one container: its heading, its note and its content sit together on a
+// card, so a heading never floats on the page background. Sections that are already cards keep their own frame.
+.page > .ui-section:not(.ui-section--card):not(.ui-section--collapsible),
+.page-split > .ui-section:not(.ui-section--card):not(.ui-section--collapsible),
+.ui-tabs__panel > .ui-section:not(.ui-section--card):not(.ui-section--collapsible) {
+  @include card-surface(4);
+
+  @include tablet-up {
+    padding: space(5);
+  }
+
+  // A table or card list inside the container needs no lift of its own.
+  .ui-table,
+  .ui-toolbar__row,
+  .ui-cards__card {
+    box-shadow: none;
+  }
+}

@@ -1,170 +1,155 @@
 @use 'abstracts' as *;
 
-// ---------- Hero: walk the real sign-in ----------
+// ---------- The way in: one card, the choice on one side and what happens next on the other ----------
 
 .sign-in-hero {
-  position: relative;
   display: grid;
-  // The column may shrink below its content, so nothing is cut at the card's edge on a phone.
+  // The columns may shrink below their content, so nothing is cut at the card's edge on a phone.
   grid-template-columns: minmax(0, 1fr);
-  gap: space(5);
-  padding: space(4);
   overflow: hidden;
-
-  @include tablet-up {
-    padding: space(5);
-  }
-
-  isolation: isolate;
+  background: color(surface);
+  border: var(--border-width) solid color(border);
   border-radius: radius(lg);
-  box-shadow: color(shadow-lg);
-  @include brand-gradient;
-
-  // In the dark theme the band uses the theme's own slate blue, not the saturated logo blue.
-  :root[data-theme='dark'] & {
-    background: linear-gradient(135deg, #1d2a4a, #171c27);
-    border: var(--border-width) solid color(border);
-  }
-
-  // Soft rings in the corner, echoing the logo's curves.
-  &::before,
-  &::after {
-    content: '';
-    position: absolute;
-    z-index: -1;
-    border-radius: 50%;
-    pointer-events: none;
-  }
-
-  &::before {
-    inset-block-start: -40%;
-    inset-inline-end: -12%;
-    inline-size: 28rem;
-    block-size: 28rem;
-    background: radial-gradient(circle, rgba(255, 255, 255, 0.16), transparent 65%);
-  }
-
-  &::after {
-    inset-block-end: -55%;
-    inset-inline-start: 30%;
-    inline-size: 22rem;
-    block-size: 22rem;
-    border: 2.5rem solid rgba(255, 255, 255, 0.06);
-  }
+  box-shadow: color(shadow);
+  @include animate(ui-rise);
 
   @include desktop-up {
-    grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
-    align-items: center;
-    padding: space(6) space(6);
+    grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
   }
 
-  &__text {
-    @include stack(3);
-    align-items: flex-start;
+  &__main {
+    @include stack(4);
     min-inline-size: 0;
-  }
+    padding: space(5) space(4);
 
-  &__eyebrow {
-    @include cluster(1);
-    @include text(12, 700);
-    padding: space(1) space(2);
-    text-transform: uppercase;
-    letter-spacing: 0.06em;
-    background: rgba(255, 255, 255, 0.14);
-    border-radius: radius(pill);
+    @include tablet-up {
+      padding: space(6);
+    }
   }
 
   &__title {
-    @include text(24, 800);
+    @include text(24, 700);
     line-height: 1.25;
+    letter-spacing: -0.01em;
     text-wrap: balance;
 
     @include tablet-up {
       font-size: fs(30);
     }
-
-    max-inline-size: 22ch;
   }
 
   &__lead {
     @include text(16);
     max-inline-size: 52ch;
-    opacity: 0.9;
+    color: color(text-muted);
+    text-wrap: pretty;
   }
 
   &__actions {
-    // Two buttons of the same width and height, side by side, one under the other on a narrow screen.
-    // The text column centres its children at their own width; the buttons need the whole column to sit side by side.
-    align-self: stretch;
-    inline-size: 100%;
+    // Two buttons of the same width and height, side by side; one under the other on a narrow screen.
     display: flex;
     flex-wrap: wrap;
     gap: space(3);
-    margin-block-start: space(2);
 
     .uae-btn,
     .ui-btn {
       flex: 1 1 14rem;
       inline-size: auto;
       min-inline-size: 0;
-      padding-inline: space(4);
-      white-space: normal;
       min-block-size: 3.5rem;
+      padding-inline: space(4);
       justify-content: center;
+      white-space: normal;
       border-radius: radius(btn);
-      @include text(16, 700);
+      @include text(16, 600);
+    }
+  }
+
+  &__public {
+    margin: 0;
+    padding-block-start: space(3);
+    border-block-start: var(--border-width) solid color(border);
+
+    .ui-btn {
+      margin-inline-start: calc(-1 * #{space(3)});
+      color: color(link);
+      white-space: normal;
+      text-align: start;
+    }
+  }
+
+  // The brand panel: the four steps as one line with numbered stops.
+  &__aside {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    @include stack(4);
+    min-inline-size: 0;
+    padding: space(5) space(4);
+    @include brand-gradient;
+
+    @include tablet-up {
+      padding: space(6);
     }
 
-    // The old-account button: outlined on the band, and it keeps its white text when hovered or focused.
-    .ui-btn--secondary {
-      color: #ffffff;
-      background: transparent;
-      border: 1.5px solid rgba(255, 255, 255, 0.7);
-
-      // As specific as the shared hover rule (which also has the :not() parts), so this one wins on the band.
-      &:hover:not(:disabled):not([aria-disabled='true']),
-      &:focus-visible,
-      &:active {
-        color: #ffffff;
-        background: rgba(255, 255, 255, 0.18);
-        border-color: #ffffff;
-      }
+    // A soft ring in the corner, echoing the logo's curves.
+    &::after {
+      content: '';
+      position: absolute;
+      z-index: -1;
+      inset-block-end: -9rem;
+      inset-inline-end: -7rem;
+      inline-size: 20rem;
+      block-size: 20rem;
+      border: 2.5rem solid rgba(255, 255, 255, 0.07);
+      border-radius: 50%;
+      pointer-events: none;
     }
+
+    // In the dark theme the panel uses the theme's own slate blue, not the saturated logo blue.
+    :root[data-theme='dark'] & {
+      background: linear-gradient(135deg, #1d2a4a, #171c27);
+    }
+  }
+
+  &__aside-title {
+    @include text(13, 700);
+    letter-spacing: 0.02em;
+    opacity: 0.85;
   }
 
   &__steps {
     @include reset-list;
     display: grid;
-    gap: space(2);
-    counter-reset: none;
 
     li {
+      position: relative;
       display: flex;
       align-items: center;
       gap: space(3);
-      padding: space(2) space(3);
+      min-block-size: 3.25rem;
       @include text(14, 600);
-      background: rgba(255, 255, 255, 0.1);
-      border: 1px solid rgba(255, 255, 255, 0.18);
-      border-radius: radius(md);
-      backdrop-filter: blur(6px);
-      @include animate(ui-rise);
 
-      @for $i from 1 through 4 {
-        &:nth-child(#{$i}) {
-          animation-delay: calc(#{$i * 70ms} * var(--motion, 1));
-          animation-fill-mode: both;
-        }
+      // The line that joins one stop to the next.
+      &:not(:last-child)::before {
+        content: '';
+        position: absolute;
+        inset-block: 50% -50%;
+        inset-inline-start: calc(1rem - 1px);
+        inline-size: 2px;
+        background: rgba(255, 255, 255, 0.28);
       }
     }
 
     span {
+      position: relative;
       @include flex-center;
       flex: none;
-      inline-size: 1.75rem;
-      block-size: 1.75rem;
+      inline-size: 2rem;
+      block-size: 2rem;
       color: brand(deep);
-      font-weight: 800;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
       background: #ffffff;
       border-radius: 50%;
     }
@@ -172,102 +157,27 @@
 
   // High contrast and yellow: no gradient, plain strong colours.
   @include strong-contrast {
-    background: color(surface);
-    color: color(text);
     border: 2px solid color(text);
 
-    &::before,
-    &::after {
-      display: none;
+    &__aside {
+      color: color(text);
+      background: color(surface);
+      border-block-start: 2px solid color(text);
+
+      &::after {
+        display: none;
+      }
     }
 
-    &__steps li {
-      background: transparent;
-      border-color: color(text);
+    &__steps li:not(:last-child)::before {
+      background: color(text);
+    }
+
+    &__steps span {
+      color: color(surface);
+      background: color(text);
     }
   }
-}
-
-// ---------- Persona cards ----------
-
-.persona-grid {
-  @include reset-list;
-  @include auto-grid(17rem, 4);
-}
-
-.persona {
-  @include card-surface(4);
-  @include stack(3);
-  @include transition(transform, box-shadow, border-color);
-  position: relative;
-  overflow: hidden;
-
-  // A thin brand line on top.
-  &::before {
-    content: '';
-    position: absolute;
-    inset-block-start: 0;
-    inset-inline: 0;
-    block-size: 3px;
-    @include brand-gradient;
-    opacity: 0;
-    @include transition(opacity);
-  }
-
-  &:hover,
-  &:focus-within {
-    border-color: color(border-strong);
-    box-shadow: color(shadow-lg);
-    transform: translateY(calc(-2px * var(--motion, 1)));
-
-    &::before {
-      opacity: 1;
-    }
-  }
-
-  &__head {
-    display: flex;
-    align-items: center;
-    gap: space(3);
-  }
-
-  &__who {
-    @include stack(1);
-    min-inline-size: 0;
-  }
-
-  &__name {
-    @include text(16, 700);
-  }
-
-  &__role {
-    @include text(14);
-    color: color(text-muted);
-  }
-
-  &__meta {
-    @include flex-between;
-    flex-wrap: wrap;
-    gap: space(2);
-    padding-block-start: space(3);
-    border-block-start: 1px dashed color(border);
-    @include text(14, 600);
-  }
-
-  &__go {
-    margin-block-start: auto;
-  }
-
-  .ui-avatar {
-    box-shadow: 0 0 0 3px color(surface), 0 0 0 5px color(primary-soft);
-  }
-}
-
-// The "sign in as…" confirmation: the person's picture, then what they can do.
-.sign-in-confirm {
-  display: grid;
-  justify-items: center;
-  gap: space(4);
 }
 
 // First question on the page: internal (staff) or external (customer, partner).

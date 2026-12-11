@@ -114,3 +114,29 @@ $cursors: (
 :root[data-motion='reduce'] {
   --motion: 0;
 }
+
+// ---------- Touch targets ----------
+// On a touch screen every link or button that stands alone is at least 2.25rem tall, so a finger does not miss it.
+// The visible size stays the same: the extra height is inside the control.
+@include touch {
+  .ui-breadcrumb__link,
+  .ui-row__title,
+  .ui-table__table td a,
+  .ui-cards__title a,
+  .ui-cards__item dd a {
+    display: inline-flex;
+    align-items: center;
+    min-block-size: 2.25rem;
+  }
+
+  .ui-tree__twisty {
+    inline-size: 2.25rem;
+    block-size: 2.25rem;
+  }
+
+  .ui-tree__action,
+  .ui-dp__clear {
+    min-block-size: 2.25rem;
+    min-inline-size: 2.25rem;
+  }
+}

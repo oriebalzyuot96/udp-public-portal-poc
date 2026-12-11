@@ -262,32 +262,16 @@
       "_": "ADAFSA staff",
       "lead": "Sign in with DGE Entra ID; MFA is needed for sensitive actions."
     },
-    "customers": {
-      "_": "Customers",
-      "lead": "Sign in with UAE PASS. The customer type comes from verified data: citizen, resident, visitor or basic."
-    },
-    "legacy": {
-      "_": "Old public application accounts",
-      "lead": "Only during the transition: the approved alternative route for an existing application account. Your password stays with the identity service; UDP services never receive it."
-    },
     "hero": {
-      "eyebrow": "Try it as a real person",
-      "title": "Walk the customer sign-in, step by step",
-      "lead": "Go through ADAFSA sign-in, a simulated UAE PASS with its phone approval, and the checks that run when you come back. Or skip it all and pick a persona below.",
-      "customer": "Start the customer sign-in",
+      "title": "Sign in to ADAFSA services",
+      "lead": "One sign-in for permits, certificates, fees and your records. New customers use UAE PASS; an existing application account still works during the transition.",
       "legacy": "Old account with a password",
-      "stepsLabel": "What happens",
+      "stepsLabel": "How sign-in works",
       "step1": "ADAFSA sign-in page",
       "step2": "UAE PASS: Emirates ID, email or phone",
       "step3": "Approve on the phone and share data",
       "step4": "ICP check, customer type, session",
       "public": "Look up a ZADNA Rating result, no sign-in needed"
-    },
-    "confirm": {
-      "title": "Sign in as {name}?",
-      "lead": "You will see the system the way this person does, with their access only.",
-      "yes": "Sign in",
-      "role": "Role"
     },
     "provider": {
       "dge": "DGE Entra ID",
@@ -298,7 +282,7 @@
   },
   "flow": {
     "simulated": "Simulation",
-    "backToPersonas": "Back to the test personas",
+    "backToPersonas": "Back to the sign-in page",
     "testAccounts": "Test accounts"
   },
   "customer": {

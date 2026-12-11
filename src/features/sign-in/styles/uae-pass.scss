@@ -1,7 +1,9 @@
 @use 'abstracts' as *;
 
 // The colours and sizes below are read from the real UAE PASS sign-in page (ids.uaepass.ae).
-$uae-grey: #78849e;
+// Text greys and greens are a shade darker than the provider's page, so small text reaches 4.5:1 on white.
+$uae-grey: #5d6880;
+$uae-green-text: #007a53;
 $uae-ink: #454f63;
 $uae-green: #00ac75;
 $uae-line: #00a36a;
@@ -154,7 +156,7 @@ $uae-line: #00a36a;
     cursor: pointer;
 
     &:hover {
-      background: #66718a;
+      background: #4d576d;
     }
 
     &:focus-visible {
@@ -176,7 +178,7 @@ $uae-line: #00a36a;
   }
 
   &__green {
-    color: $uae-green;
+    color: $uae-green-text;
     font-size: 0.95rem;
   }
 
@@ -276,6 +278,10 @@ $uae-line: #00a36a;
     a,
     button {
       @include reset-button;
+      display: inline-flex;
+      align-items: center;
+      min-block-size: 2.25rem;
+      padding-inline: space(1);
       color: #0050d0;
       cursor: pointer;
       text-decoration: underline;

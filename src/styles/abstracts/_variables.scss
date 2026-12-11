@@ -61,7 +61,7 @@ $font-sizes: (
 );
 
 $fonts: (
-  body: ('Segoe UI', system-ui, -apple-system, 'Noto Sans Arabic', 'Noto Sans', sans-serif),
+  body: ('IBM Plex Sans Arabic', 'Segoe UI', system-ui, -apple-system, 'Noto Sans Arabic', 'Noto Sans', sans-serif),
   readable: (Verdana, 'Atkinson Hyperlegible', Tahoma, 'Noto Sans Arabic', sans-serif),
   cairo: (Cairo, 'Noto Kufi Arabic', 'Segoe UI', sans-serif),
   // Arabic has no good monospace face: Arabic words inside a code value fall back to the body faces, not to a typewriter one.

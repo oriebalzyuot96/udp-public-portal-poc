@@ -89,12 +89,20 @@
     align-items: center;
     gap: space(1);
 
+    // A drawn chevron that points the way the path reads. The characters ‹ and › are mirrored by the browser in
+    // Arabic text, so they ended up pointing backwards.
     &:not(:last-child)::after {
-      content: '›';
-      color: color(text-muted);
+      content: '';
+      flex: none;
+      inline-size: 0.4em;
+      block-size: 0.4em;
+      margin-inline: space(1);
+      border-block-start: 1.5px solid color(text-muted);
+      border-inline-end: 1.5px solid color(text-muted);
+      transform: rotate(45deg);
 
       [dir='rtl'] & {
-        content: '‹';
+        transform: rotate(-45deg);
       }
     }
   }

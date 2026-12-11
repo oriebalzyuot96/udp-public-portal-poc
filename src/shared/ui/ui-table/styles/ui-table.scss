@@ -126,18 +126,14 @@
     flex: 1 1 16rem;
     min-inline-size: 0;
 
-    // The search is the bar's main field: tinted, frameless, and it lights up when focused.
+    // The search is the bar's main field: white with a frame, like every other field.
     .ui-search__input {
       min-block-size: 2.5rem;
-      background: color(surface-2);
-      border-color: transparent;
+      background: color(surface);
+      border-color: color(border-strong);
 
-      &:hover {
-        border-color: color(border-strong);
-      }
-
+      &:hover,
       &:focus-visible {
-        background: color(surface);
         border-color: color(primary);
       }
     }
@@ -467,4 +463,12 @@
     overflow-wrap: normal;
     word-break: keep-all;
   }
+}
+
+// A single action button in a cell: every row gets the same width, so the column reads as one tidy line of buttons.
+.ui-table__table td > .ui-btn,
+.ui-cards__item dd > .ui-btn {
+  inline-size: 10.5rem;
+  max-inline-size: 100%;
+  white-space: normal;
 }
